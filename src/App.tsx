@@ -58,18 +58,18 @@ const DashboardShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f9f6] text-[#0f1714] flex relative overflow-x-clip ks-arch-grid">
+    <div className="min-h-screen bg-[#f3f9f7] text-[#0f2420] flex relative overflow-x-clip ks-arch-grid">
       <a
         href="#workspace-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[150] focus:px-4 focus:py-2 focus:rounded-full focus:bg-emerald-500 focus:text-white focus:text-xs focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[150] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#14967f] focus:text-white focus:text-xs focus:font-semibold"
       >
         Skip to workspace content
       </a>
 
-      {/* Emerald top hairline */}
+      {/* Top mint-teal hairline matching reference Slides 2–9 */}
       <div
-        className="pointer-events-none fixed top-0 left-0 w-full h-[1px] z-50 opacity-70"
-        style={{ background: 'linear-gradient(to right, #10b981, transparent 55%)' }}
+        className="pointer-events-none fixed top-0 left-0 w-full h-[2px] z-50 opacity-85"
+        style={{ background: 'linear-gradient(to right, #2ec4a6, #14967f 45%, transparent 80%)' }}
         aria-hidden="true"
       />
 
@@ -81,21 +81,21 @@ const DashboardShell: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-[#0f1714]/40 backdrop-blur-sm z-40 lg:hidden"
+            className="fixed inset-0 bg-[#06241e]/35 backdrop-blur-sm z-40 lg:hidden"
             onClick={() => setMobileMenuOpen(false)}
           />
         )}
       </AnimatePresence>
 
-      {/* ── SIDEBAR — Crisp White + Emerald Active Rail ── */}
+      {/* ── LIGHT SIDEBAR — Crisp White + Mint-Ice Active Rail + Hexagonal Icons ── */}
       <aside
         aria-label="Workspace navigation sidebar"
-        className={`no-print fixed lg:static inset-y-0 left-0 z-50 shrink-0 bg-white text-[#0f1714] flex flex-col transition-[width,transform] duration-250 ease-out lg:translate-x-0 border-r border-[#0f1714]/[0.08] shadow-[4px_0_24px_rgba(15,23,20,0.05)] ${
-          sidebarCollapsed ? 'lg:w-[74px] w-64' : 'w-72'
+        className={`no-print fixed lg:static inset-y-0 left-0 z-50 shrink-0 bg-white text-[#0f2420] flex flex-col transition-[width,transform] duration-250 ease-out lg:translate-x-0 border-r border-[#0b3b34]/10 shadow-[4px_0_24px_rgba(11,59,52,0.05)] ${
+          sidebarCollapsed ? 'lg:w-[76px] w-72' : 'w-72'
         } ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
         <div
-          className={`h-16 bg-[#f7fbf9] border-b border-[#0f1714]/[0.08] flex items-center shrink-0 ${
+          className={`h-16 bg-[#f7fbf9] border-b border-[#0b3b34]/10 flex items-center shrink-0 ${
             sidebarCollapsed ? 'lg:justify-center px-3 justify-between' : 'justify-between px-4'
           }`}
         >
@@ -108,14 +108,14 @@ const DashboardShell: React.FC = () => {
             type="button"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close navigation menu"
-            className="lg:hidden p-1.5 text-[#4a5c53] hover:text-emerald-700 transition-colors"
+            className="lg:hidden p-1.5 text-[#5c7671] hover:text-[#0f766e] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <nav
-          className="flex-1 py-3 px-2.5 space-y-1 overflow-y-auto overflow-x-hidden"
+          className="flex-1 py-3.5 px-2.5 space-y-1.5 overflow-y-auto overflow-x-hidden"
           aria-label="Primary Workspace Navigation"
         >
           {NAV_ITEMS.map((item) => {
@@ -132,48 +132,51 @@ const DashboardShell: React.FC = () => {
                   sidebarCollapsed ? 'lg:justify-center lg:px-2 px-3 gap-3' : 'px-3 gap-3'
                 } ${
                   isActive
-                    ? 'text-emerald-950'
-                    : 'text-[#4a5c53] hover:text-[#0f1714] hover:bg-emerald-950/[0.04]'
+                    ? 'text-[#06241e]'
+                    : 'text-[#3d5752] hover:text-[#0f2420] hover:bg-[#e8f5f1]/60'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="sidebar-active-step"
                     transition={{ duration: 0.22, ease: EASE_EXPO_OUT }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-500/15 via-emerald-500/8 to-emerald-50/40 border border-emerald-600/25 shadow-[0_2px_10px_rgba(5,150,105,0.08)]"
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#e8f5f1] via-[#f3f9f7] to-white border border-[#14967f]/35 shadow-[0_3px_12px_rgba(15,118,110,0.08)]"
                     aria-hidden="true"
                   />
                 )}
 
                 {!sidebarCollapsed && (
                   <span
-                    className={`relative z-10 font-mono text-[11px] font-semibold tabular-nums w-5 shrink-0 ${
-                      isActive ? 'text-emerald-700' : 'text-[#5b6e64]'
+                    className={`relative z-10 font-mono text-[11px] font-bold tabular-nums w-5 shrink-0 ${
+                      isActive ? 'text-[#0f766e]' : 'text-[#5c7671]'
                     }`}
                   >
                     {item.index}
                   </span>
                 )}
 
-                <Icon
-                  className={`relative z-10 w-4 h-4 shrink-0 transition-transform duration-150 group-hover:scale-110 ${
-                    isActive ? 'text-emerald-700' : 'text-[#5b6e64]'
+                <span
+                  className={`relative z-10 w-8 h-7 flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${
+                    isActive
+                      ? 'ks-hex-badge text-white shadow-sm'
+                      : 'ks-hex-badge-soft text-[#0f766e]'
                   }`}
-                  aria-hidden="true"
-                />
+                >
+                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
 
                 {!sidebarCollapsed && (
                   <div className="relative z-10 min-w-0">
                     <div
                       className={`text-xs font-semibold truncate ${
-                        isActive ? 'text-[#0f1714]' : ''
+                        isActive ? 'text-[#0f2420]' : ''
                       }`}
                     >
                       {item.label}
                     </div>
                     <div
                       className={`text-[11px] truncate ${
-                        isActive ? 'text-emerald-700' : 'text-[#5b6e64]'
+                        isActive ? 'text-[#0f766e] font-medium' : 'text-[#5c7671]'
                       }`}
                     >
                       {item.subtitle}
@@ -185,18 +188,18 @@ const DashboardShell: React.FC = () => {
           })}
         </nav>
 
-        <div className="p-3.5 border-t border-[#0f1714]/[0.08] bg-[#f7fbf9] space-y-3 text-xs">
+        <div className="p-3.5 border-t border-[#0b3b34]/10 bg-[#f7fbf9] space-y-3 text-xs">
           {!sidebarCollapsed && (
             <div className="space-y-1.5 px-1">
-              <div className="flex items-center justify-between text-[#4a5c53]">
+              <div className="flex items-center justify-between text-[#5c7671]">
                 <span>Study Area</span>
-                <span className="text-[#0f1714] font-semibold">Chennai District</span>
+                <span className="text-[#0f2420] font-semibold">Chennai District</span>
               </div>
-              <div className="flex items-center justify-between text-[#4a5c53]">
+              <div className="flex items-center justify-between text-[#5c7671]">
                 <span>Red Zones</span>
                 <span
                   className={`font-mono tabular-nums font-bold ${
-                    redZoneCount > 0 ? 'text-red-600' : 'text-emerald-700'
+                    redZoneCount > 0 ? 'text-red-600' : 'text-[#0f766e]'
                   }`}
                 >
                   <AnimatedCounter value={redZoneCount} /> / {habitations.length}
@@ -208,7 +211,7 @@ const DashboardShell: React.FC = () => {
           {!sidebarCollapsed && (
             <div
               className="h-px"
-              style={{ background: 'linear-gradient(to right, rgba(5,150,105,0.35), transparent)' }}
+              style={{ background: 'linear-gradient(to right, rgba(20,150,127,0.35), transparent)' }}
             />
           )}
 
@@ -225,19 +228,21 @@ const DashboardShell: React.FC = () => {
                       src={session.photoUrl}
                       alt={session.fullName}
                       referrerPolicy="no-referrer"
-                      className="w-7 h-7 rounded-full object-cover border border-emerald-600/35 shrink-0"
+                      className="w-7 h-7 rounded-full object-cover border border-[#14967f]/40 shrink-0"
                     />
                   ) : (
                     <div
-                      className="w-7 h-7 rounded-full bg-emerald-100 border border-emerald-600/30 text-emerald-800 font-display font-bold text-xs flex items-center justify-center shrink-0"
+                      className="w-7 h-7 rounded-full bg-[#e8f5f1] border border-[#14967f]/35 text-[#0b3b34] font-display font-bold text-xs flex items-center justify-center shrink-0"
                       aria-hidden="true"
                     >
                       {session.fullName.charAt(0).toUpperCase()}
                     </div>
                   )}
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#0f1714] truncate">{session.fullName}</div>
-                    <div className="text-[11px] text-[#4a5c53] truncate">{session.role}</div>
+                    <div className="text-xs font-semibold text-[#0f2420] truncate">
+                      {session.fullName}
+                    </div>
+                    <div className="text-[11px] text-[#5c7671] truncate">{session.role}</div>
                   </div>
                 </div>
               )}
@@ -246,7 +251,7 @@ const DashboardShell: React.FC = () => {
                 onClick={() => void logout()}
                 title="Sign out"
                 aria-label="Sign out"
-                className="p-2 rounded-xl border border-[#0f1714]/12 bg-white text-[#4a5c53] hover:border-emerald-600/40 hover:text-emerald-700 hover:bg-emerald-50 transition-all duration-150 shrink-0 active:scale-95 cursor-pointer"
+                className="p-2 rounded-xl border border-[#0b3b34]/12 bg-white text-[#5c7671] hover:border-[#14967f]/45 hover:text-[#0f766e] hover:bg-[#e8f5f1] transition-all duration-150 shrink-0 active:scale-95 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -255,15 +260,15 @@ const DashboardShell: React.FC = () => {
         </div>
       </aside>
 
-      {/* ── MAIN CONTENT SHELL ── */}
+      {/* ── MAIN WORKSPACE CONTENT SHELL ── */}
       <div className="flex-1 min-w-0 flex flex-col relative z-10">
-        <header className="no-print h-16 px-4 sm:px-6 border-b border-[#0f1714]/[0.08] bg-white/90 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">
+        <header className="no-print h-16 px-4 sm:px-6 border-b border-[#0b3b34]/10 bg-white/95 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-1.5 rounded-lg border border-[#0f1714]/12 bg-white text-[#2d3b34] hover:text-emerald-700 hover:border-emerald-600/35 transition-colors"
+              className="lg:hidden p-1.5 rounded-lg border border-[#0b3b34]/12 bg-white text-[#3d5752] hover:text-[#0f766e] hover:border-[#14967f]/40 transition-colors"
             >
               <Menu className="w-4 h-4" />
             </button>
@@ -274,7 +279,7 @@ const DashboardShell: React.FC = () => {
               type="button"
               onClick={() => setSidebarCollapsed((c) => !c)}
               aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              className="hidden lg:flex p-1.5 rounded-lg border border-[#0f1714]/12 bg-white text-[#2d3b34] hover:text-emerald-700 hover:border-emerald-600/35 transition-colors cursor-pointer"
+              className="hidden lg:flex p-1.5 rounded-lg border border-[#0b3b34]/12 bg-white text-[#3d5752] hover:text-[#0f766e] hover:border-[#14967f]/40 transition-colors cursor-pointer"
             >
               {sidebarCollapsed ? (
                 <PanelLeftOpen className="w-4 h-4" />
@@ -293,17 +298,17 @@ const DashboardShell: React.FC = () => {
                 className="flex items-center gap-3 min-w-0"
                 aria-live="polite"
               >
-                <span className="font-mono text-sm font-bold text-emerald-700 tabular-nums shrink-0">
+                <span className="font-mono text-sm font-bold text-[#0f766e] tabular-nums shrink-0">
                   {activeNav.index}
-                  <span className="text-[#5b6e64] font-normal">
+                  <span className="text-[#5c7671] font-normal">
                     /{NAV_ITEMS.length.toString().padStart(2, '0')}
                   </span>
                 </span>
 
-                <div className="text-xs text-[#4a5c53] truncate pl-3 border-l border-[#0f1714]/10">
+                <div className="text-xs text-[#5c7671] truncate pl-3 border-l border-[#0b3b34]/10">
                   <span className="hidden md:inline">KaraiSer Flood Intelligent System</span>
-                  <span className="mx-2 text-[#73857b] hidden md:inline" aria-hidden="true">/</span>
-                  <span className="text-[#0f1714] font-semibold">{activeNav.label}</span>
+                  <span className="mx-2 text-[#6e8782] hidden md:inline" aria-hidden="true">/</span>
+                  <span className="text-[#0f2420] font-semibold">{activeNav.label}</span>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -329,8 +334,8 @@ const DashboardShell: React.FC = () => {
           </div>
         </header>
 
-        <div className="no-print px-4 sm:px-6 py-2 bg-[#eaf4ee] border-b border-emerald-900/10 flex items-center gap-2 text-xs text-[#2d3b34]">
-          <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
+        <div className="no-print px-4 sm:px-6 py-2 bg-[#e8f5f1] border-b border-[#14967f]/15 flex items-center gap-2 text-xs text-[#3d5752]">
+          <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-[#0f766e]" aria-hidden="true" />
           <span className="text-[11px]">{DEMO_DATA_DISCLAIMER}</span>
         </div>
 
@@ -462,12 +467,12 @@ class AppErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#f4f9f6] text-[#0f1714] flex items-center justify-center p-6">
+        <div className="min-h-screen bg-[#f3f9f7] text-[#0f2420] flex items-center justify-center p-6">
           <div className="ks-glass-card max-w-md w-full p-7 text-center space-y-4">
-            <h1 className="font-display text-xl font-bold text-[#0f1714]">
+            <h1 className="font-display text-xl font-bold text-[#0f2420]">
               KaraiSer Flood Intelligent System
             </h1>
-            <p className="text-sm text-[#4a5c53]">
+            <p className="text-sm text-[#3d5752]">
               An unexpected interface error occurred. Reload to restore the operations workspace.
             </p>
             <button

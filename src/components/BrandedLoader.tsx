@@ -23,10 +23,14 @@ export const BrandedLoader: React.FC<BrandedLoaderProps> = ({
       aria-live="polite"
       aria-label={message}
     >
-      {/* Emerald ambient radial glow */}
+      {/* Reference geometric corner dot-matrix accents */}
+      <div className="pointer-events-none absolute top-8 left-8 w-24 h-24 ks-dot-matrix opacity-70" aria-hidden="true" />
+      <div className="pointer-events-none absolute bottom-8 right-8 w-24 h-24 ks-dot-matrix opacity-70" aria-hidden="true" />
+
+      {/* Mint-teal ambient glow */}
       <div
         className="pointer-events-none absolute w-[480px] h-[480px] rounded-full opacity-25 blur-[120px]"
-        style={{ background: 'radial-gradient(circle, #10b981 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, #2ec4a6 0%, transparent 70%)' }}
         aria-hidden="true"
       />
 
@@ -36,28 +40,31 @@ export const BrandedLoader: React.FC<BrandedLoaderProps> = ({
         transition={{ duration: 0.4, ease: EASE_EXPO_OUT }}
         className="relative z-10 flex flex-col items-center text-center max-w-sm w-full"
       >
-        {/* PPT Squircle Emblem Frame */}
-        <div className="relative w-24 h-24 flex items-center justify-center mb-6">
+        {/* Concentric mint ring + white hexagonal emblem container matching reference Slides 3/6 */}
+        <div className="relative w-28 h-28 flex items-center justify-center mb-6">
           {!prefersReduced && (
             <motion.span
               aria-hidden="true"
-              animate={{ scale: [0.94, 1.16, 0.94], opacity: [0.45, 0.1, 0.45] }}
+              animate={{ scale: [0.94, 1.12, 0.94], opacity: [0.5, 0.15, 0.5] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute inset-0 rounded-2xl border border-emerald-500/45"
+              className="absolute inset-0 rounded-full border-2 border-[#2ec4a6]/45"
             />
           )}
-          <div className="w-20 h-20 rounded-2xl bg-white border border-emerald-600/25 flex items-center justify-center shadow-[0_16px_38px_rgba(5,150,105,0.16)]">
-            <KaraiSerLogo compact size="lg" animated={false} />
+          <div className="w-22 h-22 rounded-full bg-[#e8f5f1] border border-[#14967f]/25 flex items-center justify-center shadow-[0_16px_38px_rgba(11,59,52,0.12)]">
+            <div className="w-16 h-16 rounded-2xl bg-white border border-[#14967f]/20 flex items-center justify-center shadow-sm">
+              <KaraiSerLogo compact size="md" animated={false} />
+            </div>
           </div>
         </div>
 
         <KaraiSerLogo size="md" animated={false} className="mb-2" />
-        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700 mb-6">
+        <div className="ks-heading-rule mx-auto my-2.5" aria-hidden="true" />
+        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0f766e] mb-6">
           KaraiSer Flood Intelligent System
         </div>
 
-        {/* Capsule emerald progress bar */}
-        <div className="w-52 h-1.5 rounded-full bg-emerald-950/10 overflow-hidden mb-4">
+        {/* Teal progress track */}
+        <div className="w-52 h-1.5 rounded-full bg-[#0b3b34]/10 overflow-hidden mb-4">
           {prefersReduced ? (
             <div className="h-full w-full ks-pill-bar" />
           ) : (
@@ -65,12 +72,12 @@ export const BrandedLoader: React.FC<BrandedLoaderProps> = ({
               initial={{ x: '-100%' }}
               animate={{ x: '340%' }}
               transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
-              className="h-full w-1/3 rounded-full bg-gradient-to-r from-emerald-400 via-emerald-600 to-emerald-700"
+              className="h-full w-1/3 rounded-full bg-gradient-to-r from-[#2ec4a6] via-[#14967f] to-[#0b3b34]"
             />
           )}
         </div>
 
-        <p className="text-xs font-medium tracking-wide text-[#4a5c53]">
+        <p className="text-xs font-medium tracking-wide text-[#3d5752]">
           {message}
         </p>
       </motion.div>

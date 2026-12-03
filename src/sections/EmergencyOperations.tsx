@@ -331,7 +331,7 @@ export const EmergencyOperations: React.FC = () => {
     <div className="space-y-6">
       <div className="no-print ks-glass-card p-3 flex flex-wrap items-center justify-between gap-4">
         <div
-          className="flex flex-wrap items-center gap-1 rounded-full bg-[#eaf4ee] p-1 border border-[#0f1714]/[0.08]"
+          className="flex flex-wrap items-center gap-1 rounded-full bg-[#e8f5f1] p-1 border border-[#0b3b34]/10"
           role="tablist"
           aria-label="Emergency operations views"
         >
@@ -346,14 +346,14 @@ export const EmergencyOperations: React.FC = () => {
                 aria-selected={isActive}
                 onClick={() => setOpsTab(tab.id)}
                 className={`relative px-4 py-2 rounded-full text-xs font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
-                  isActive ? 'text-white' : 'text-[#4a5c53] hover:text-[#0f1714]'
+                  isActive ? 'text-white' : 'text-[#3d5752] hover:text-[#0f2420]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="ops-subtab-pill"
                     transition={{ duration: 0.22, ease: EASE_EXPO_OUT }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700 shadow-sm"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#14967f] to-[#0b3b34] shadow-sm"
                     aria-hidden="true"
                   />
                 )}
@@ -364,9 +364,9 @@ export const EmergencyOperations: React.FC = () => {
           })}
         </div>
 
-        <div className="text-xs text-[#4a5c53] font-mono tabular-nums pr-2">
+        <div className="text-xs text-[#5c7671] font-mono tabular-nums pr-2">
           Passes Issued:{' '}
-          <span className="text-[#0f1714] font-semibold">
+          <span className="text-[#0f2420] font-semibold">
             <AnimatedCounter value={issuedPasses.length} />
           </span>{' '}
           · Offline Queue:{' '}
@@ -374,7 +374,7 @@ export const EmergencyOperations: React.FC = () => {
             <AnimatedCounter value={offlineQueue.length} />
           </span>{' '}
           · Synced:{' '}
-          <span className="text-emerald-700 font-semibold">
+          <span className="text-[#0f766e] font-semibold">
             <AnimatedCounter value={syncedLedger.length} />
           </span>
         </div>
@@ -387,20 +387,20 @@ export const EmergencyOperations: React.FC = () => {
               {/* ── LEFT COLUMN: ISSUE & DISPLAY DIGITAL RELOCATION PASS ── */}
               <div className="xl:col-span-6 ks-glass-card p-5 sm:p-6 space-y-6">
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-700">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0f766e]">
                     KaraiSer Flood Intelligent System
                   </div>
-                  <h3 className="font-display text-base font-bold uppercase tracking-[0.04em] text-[#0f1714] mt-0.5">
+                  <h3 className="font-display text-base font-bold uppercase tracking-[0.04em] text-[#0f2420] mt-0.5">
                     Issue Digital QR Relocation Pass
                   </h3>
-                  <p className="text-xs text-[#4a5c53] mt-1">
+                  <p className="text-xs text-[#5c7671] mt-1">
                     Generates a signed offline evacuation pass with instant shelter reservation and gate verification.
                   </p>
                 </div>
 
                 <form onSubmit={handleGeneratePass} className="space-y-3.5 text-xs">
                   <div>
-                    <label htmlFor="pass-holder-name" className="block text-[#2d3b34] font-medium mb-1">
+                    <label htmlFor="pass-holder-name" className="block text-[#3d5752] font-medium mb-1">
                       Evacuee / Household Lead Name
                     </label>
                     <input
@@ -418,7 +418,7 @@ export const EmergencyOperations: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
-                      <label htmlFor="pass-origin-hab" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="pass-origin-hab" className="block text-[#3d5752] font-medium mb-1">
                         Origin Habitation
                       </label>
                       <select
@@ -438,7 +438,7 @@ export const EmergencyOperations: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="pass-target-shelter" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="pass-target-shelter" className="block text-[#3d5752] font-medium mb-1">
                         Assigned Shelter
                       </label>
                       <select
@@ -458,7 +458,7 @@ export const EmergencyOperations: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="pass-headcount" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="pass-headcount" className="block text-[#3d5752] font-medium mb-1">
                         Party Size
                       </label>
                       <input
@@ -514,12 +514,12 @@ export const EmergencyOperations: React.FC = () => {
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.97, y: -6 }}
                       transition={{ duration: 0.25, ease: EASE_EXPO_OUT }}
-                      className="rounded-2xl border border-emerald-600/25 bg-gradient-to-br from-white to-[#f2faf5] overflow-hidden shadow-[0_14px_34px_rgba(15,23,20,0.08)]"
+                      className="rounded-2xl border border-[#14967f]/25 bg-gradient-to-br from-white to-[#f3f9f7] overflow-hidden shadow-[0_14px_34px_rgba(11,59,52,0.09)]"
                     >
-                      {/* Pass Top Header Bar */}
-                      <div className="px-4 py-3 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white flex flex-wrap items-center justify-between gap-2">
+                      {/* Pass Top Header Bar — Reference Pine-Teal Gradient */}
+                      <div className="px-4 py-3 bg-gradient-to-r from-[#0b3b34] via-[#125e53] to-[#14967f] text-white flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-emerald-100" aria-hidden="true" />
+                          <ShieldCheck className="w-4 h-4 text-[#2ec4a6]" aria-hidden="true" />
                           <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
                             KaraiSer Flood Intelligent System · Official Pass
                           </span>
@@ -527,10 +527,10 @@ export const EmergencyOperations: React.FC = () => {
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                             activePassCheckedIn
-                              ? 'bg-white text-emerald-800'
+                              ? 'bg-[#2ec4a6] text-[#06241e]'
                               : justGeneratedId === activePass.payload.passId
                               ? 'bg-white/20 text-white border border-white/30'
-                              : 'bg-white/15 text-emerald-50 border border-white/20'
+                              : 'bg-white/15 text-[#c8e6df] border border-white/20'
                           }`}
                         >
                           {activePassCheckedIn ? 'Checked In at Shelter' : 'Newly Signed QR Pass'}
@@ -547,18 +547,18 @@ export const EmergencyOperations: React.FC = () => {
                             onClick={() => setQrModalOpen(true)}
                             title="Enlarge QR pass for gate scanning"
                             aria-label={`Enlarge QR code for pass ${activePass.payload.passId}`}
-                            className="group relative bg-white p-2.5 rounded-2xl border border-emerald-600/20 shadow-md cursor-pointer"
+                            className="group relative bg-white p-2.5 rounded-2xl border border-[#14967f]/25 shadow-md cursor-pointer"
                           >
                             <img
                               src={activePass.qrDataUrl}
                               alt={`Scannable QR code for relocation pass ${activePass.payload.passId}`}
                               className="w-36 h-36 block"
                             />
-                            <span className="absolute bottom-2 right-2 p-1.5 rounded-lg bg-[#0f1714]/85 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span className="absolute bottom-2 right-2 p-1.5 rounded-lg bg-[#0b3b34]/90 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                               <Maximize2 className="w-3 h-3" aria-hidden="true" />
                             </span>
                           </motion.button>
-                          <span className="text-[11px] text-[#4a5c53] text-center">
+                          <span className="text-[11px] text-[#5c7671] text-center">
                             Click QR to enlarge for scanner
                           </span>
                         </div>
@@ -567,10 +567,10 @@ export const EmergencyOperations: React.FC = () => {
                         <div className="flex-1 min-w-0 w-full space-y-3 text-xs">
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <div>
-                              <div className="text-[11px] uppercase tracking-[0.1em] text-[#5b6e64]">
+                              <div className="text-[11px] uppercase tracking-[0.1em] text-[#5c7671]">
                                 Pass Reference
                               </div>
-                              <div className="font-mono text-sm font-bold text-emerald-700">
+                              <div className="font-mono text-sm font-bold text-[#0f766e]">
                                 {activePass.payload.passId}
                               </div>
                             </div>
@@ -583,62 +583,62 @@ export const EmergencyOperations: React.FC = () => {
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#0f1714]/[0.08]">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#0b3b34]/10">
                             <div className="flex items-start gap-2">
-                              <Users className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                              <Users className="w-3.5 h-3.5 text-[#14967f] shrink-0 mt-0.5" aria-hidden="true" />
                               <div className="min-w-0">
-                                <div className="text-[11px] text-[#5b6e64]">Household Lead</div>
-                                <div className="text-[#0f1714] font-semibold truncate">
+                                <div className="text-[11px] text-[#5c7671]">Household Lead</div>
+                                <div className="text-[#0f2420] font-semibold truncate">
                                   {activePass.payload.holderName}
                                 </div>
                               </div>
                             </div>
 
                             <div className="flex items-start gap-2">
-                              <UserCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                              <UserCheck className="w-3.5 h-3.5 text-[#14967f] shrink-0 mt-0.5" aria-hidden="true" />
                               <div>
-                                <div className="text-[11px] text-[#5b6e64]">Party Size</div>
-                                <div className="text-[#0f1714] font-mono tabular-nums font-semibold">
+                                <div className="text-[11px] text-[#5c7671]">Party Size</div>
+                                <div className="text-[#0f2420] font-mono tabular-nums font-semibold">
                                   {activePass.payload.headcount} person(s)
                                 </div>
                               </div>
                             </div>
 
                             <div className="flex items-start gap-2">
-                              <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                              <MapPin className="w-3.5 h-3.5 text-[#14967f] shrink-0 mt-0.5" aria-hidden="true" />
                               <div className="min-w-0">
-                                <div className="text-[11px] text-[#5b6e64]">Origin Zone</div>
-                                <div className="text-[#2d3b34] font-medium truncate">
+                                <div className="text-[11px] text-[#5c7671]">Origin Zone</div>
+                                <div className="text-[#3d5752] font-medium truncate">
                                   {activePass.payload.habitationName}
                                 </div>
                               </div>
                             </div>
 
                             <div className="flex items-start gap-2">
-                              <Building2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                              <Building2 className="w-3.5 h-3.5 text-[#14967f] shrink-0 mt-0.5" aria-hidden="true" />
                               <div className="min-w-0">
-                                <div className="text-[11px] text-[#5b6e64]">Assigned Shelter</div>
-                                <div className="text-[#2d3b34] font-medium truncate">
+                                <div className="text-[11px] text-[#5c7671]">Assigned Shelter</div>
+                                <div className="text-[#3d5752] font-medium truncate">
                                   {activePass.payload.shelterName}
                                 </div>
                               </div>
                             </div>
 
                             <div className="flex items-start gap-2">
-                              <CalendarClock className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                              <CalendarClock className="w-3.5 h-3.5 text-[#14967f] shrink-0 mt-0.5" aria-hidden="true" />
                               <div>
-                                <div className="text-[11px] text-[#5b6e64]">Issued Time</div>
-                                <div className="text-[#2d3b34] font-mono text-[11px]">
+                                <div className="text-[11px] text-[#5c7671]">Issued Time</div>
+                                <div className="text-[#3d5752] font-mono text-[11px]">
                                   {new Date(activePass.payload.issuedAt).toLocaleString()}
                                 </div>
                               </div>
                             </div>
 
                             <div className="flex items-start gap-2">
-                              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                              <ShieldCheck className="w-3.5 h-3.5 text-[#14967f] shrink-0 mt-0.5" aria-hidden="true" />
                               <div>
-                                <div className="text-[11px] text-[#5b6e64]">Signature Standard</div>
-                                <div className="text-emerald-700 font-semibold">
+                                <div className="text-[11px] text-[#5c7671]">Signature Standard</div>
+                                <div className="text-[#0f766e] font-semibold">
                                   {activePass.payload.sigAlg === 'Ed25519'
                                     ? 'Ed25519 Cryptographic'
                                     : 'Verified Local SHA-256'}
@@ -647,7 +647,7 @@ export const EmergencyOperations: React.FC = () => {
                             </div>
                           </div>
 
-                          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#0f1714]/[0.08]">
+                          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#0b3b34]/10">
                             <button
                               type="button"
                               onClick={() => downloadQrImage(activePass)}
@@ -683,7 +683,7 @@ export const EmergencyOperations: React.FC = () => {
                               }
                               className="ks-btn-outline px-3 py-1.5 text-[11px] inline-flex items-center gap-1.5 cursor-pointer"
                             >
-                              <Radio className="w-3 h-3 text-emerald-700" aria-hidden="true" />
+                              <Radio className="w-3 h-3 text-[#0f766e]" aria-hidden="true" />
                               <span>Wi-Fi Direct</span>
                             </button>
                           </div>
@@ -697,28 +697,28 @@ export const EmergencyOperations: React.FC = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.2, ease: EASE_EXPO_OUT }}
-                      className="rounded-2xl border border-dashed border-emerald-600/35 bg-[#f4f9f6] p-5 flex flex-col sm:flex-row items-center gap-5"
+                      className="rounded-2xl border border-dashed border-[#14967f]/35 bg-[#f3f9f7] p-5 flex flex-col sm:flex-row items-center gap-5"
                     >
-                      <div className="w-32 h-32 rounded-2xl border border-emerald-600/20 bg-white shadow-sm flex flex-col items-center justify-center gap-2 shrink-0 text-center p-3">
-                        <QrCode className="w-10 h-10 text-emerald-600" aria-hidden="true" />
-                        <span className="text-[11px] font-semibold text-[#2d3b34] leading-tight">
+                      <div className="w-32 h-32 rounded-2xl border border-[#14967f]/25 bg-white shadow-sm flex flex-col items-center justify-center gap-2 shrink-0 text-center p-3">
+                        <QrCode className="w-10 h-10 text-[#14967f]" aria-hidden="true" />
+                        <span className="text-[11px] font-semibold text-[#3d5752] leading-tight">
                           QR Ready to Mint
                         </span>
                       </div>
 
                       <div className="flex-1 min-w-0 space-y-2 text-xs text-center sm:text-left">
-                        <div className="font-display text-sm font-bold text-[#0f1714]">
+                        <div className="font-display text-sm font-bold text-[#0f2420]">
                           Click &ldquo;Generate Signed QR Pass&rdquo; to Create Pass
                         </div>
-                        <p className="text-[#4a5c53] leading-relaxed">
+                        <p className="text-[#5c7671] leading-relaxed">
                           QR codes are generated only on demand. Pending configuration:{' '}
-                          <span className="text-[#0f1714] font-semibold">{holderName || 'Household'}</span> ({headcount}{' '}
+                          <span className="text-[#0f2420] font-semibold">{holderName || 'Household'}</span> ({headcount}{' '}
                           person{headcount === 1 ? '' : 's'}) from{' '}
-                          <span className="text-emerald-700 font-semibold">
+                          <span className="text-[#0f766e] font-semibold">
                             {selectedDraftHab?.name ?? passHabId}
                           </span>{' '}
                           to{' '}
-                          <span className="text-emerald-700 font-semibold">
+                          <span className="text-[#0f766e] font-semibold">
                             {selectedDraftShelter?.area ?? passShelterId}
                           </span>
                           .
@@ -732,21 +732,21 @@ export const EmergencyOperations: React.FC = () => {
               {/* ── RIGHT COLUMN: USER-FRIENDLY SHELTER GATE VERIFICATION & CHECK-IN ── */}
               <div className="xl:col-span-6 ks-glass-card p-5 sm:p-6 space-y-5">
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-700">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0f766e]">
                     Shelter Intake Desk
                   </div>
-                  <h3 className="font-display text-base font-bold uppercase tracking-[0.04em] text-[#0f1714] mt-0.5">
+                  <h3 className="font-display text-base font-bold uppercase tracking-[0.04em] text-[#0f2420] mt-0.5">
                     Gate Pass Verification &amp; Check-In
                   </h3>
-                  <p className="text-xs text-[#4a5c53] mt-1">
+                  <p className="text-xs text-[#5c7671] mt-1">
                     Select an issued evacuation pass or enter a Pass ID to verify authenticity, enforce shelter capacity, and record arrival offline.
                   </p>
                 </div>
 
-                {/* Step 1: Select or Scan Pass ID (Zero Raw JSON) */}
+                {/* Step 1: Select or Scan Pass ID */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label htmlFor="verify-select-pass" className="block text-[#2d3b34] font-medium mb-1">
+                    <label htmlFor="verify-select-pass" className="block text-[#3d5752] font-medium mb-1">
                       Select Issued Pass ({issuedPasses.length})
                     </label>
                     <select
@@ -772,7 +772,7 @@ export const EmergencyOperations: React.FC = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="verify-scan-id" className="block text-[#2d3b34] font-medium mb-1">
+                    <label htmlFor="verify-scan-id" className="block text-[#3d5752] font-medium mb-1">
                       Or Enter / Scan Pass ID
                     </label>
                     <div className="relative ks-field-group">
@@ -798,7 +798,7 @@ export const EmergencyOperations: React.FC = () => {
                 {/* Quick-Select Interactive Pass Registry */}
                 {issuedPasses.length > 0 && (
                   <div className="space-y-1.5 text-xs">
-                    <div className="text-[11px] text-[#5b6e64]">Recent Issued Passes — click to inspect</div>
+                    <div className="text-[11px] text-[#5c7671]">Recent Issued Passes — click to inspect</div>
                     <div className="flex flex-wrap gap-1.5">
                       {issuedPasses.slice(0, 5).map((p) => {
                         const isPicked = selectedVerifyPass?.payload.passId === p.payload.passId;
@@ -818,13 +818,13 @@ export const EmergencyOperations: React.FC = () => {
                             }}
                             className={`px-3 py-1.5 rounded-lg border text-[11px] font-mono transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
                               isPicked
-                                ? 'bg-emerald-50 border-emerald-600/45 text-emerald-900 font-semibold'
-                                : 'bg-[#f4f9f6] border-[#0f1714]/12 text-[#2d3b34] hover:border-emerald-600/35'
+                                ? 'bg-[#e8f5f1] border-[#14967f]/50 text-[#0b3b34] font-semibold'
+                                : 'bg-[#f3f9f7] border-[#0b3b34]/12 text-[#3d5752] hover:border-[#14967f]/40'
                             }`}
                           >
                             <span>{p.payload.passId}</span>
                             {isArrived && (
-                              <CheckCircle2 className="w-3 h-3 text-emerald-700" aria-hidden="true" />
+                              <CheckCircle2 className="w-3 h-3 text-[#0f766e]" aria-hidden="true" />
                             )}
                           </motion.button>
                         );
@@ -835,20 +835,20 @@ export const EmergencyOperations: React.FC = () => {
 
                 {/* Step 2: Structured Pass Verification Card */}
                 {selectedVerifyPass ? (
-                  <div className="rounded-2xl border border-[#0f1714]/[0.1] bg-[#f7fbf9] p-4 space-y-3 text-xs">
+                  <div className="rounded-2xl border border-[#0b3b34]/10 bg-[#f7fbf9] p-4 space-y-3 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <div className="text-[11px] uppercase tracking-[0.1em] text-[#5b6e64]">
+                        <div className="text-[11px] uppercase tracking-[0.1em] text-[#5c7671]">
                           Selected Pass Summary
                         </div>
-                        <div className="text-sm font-bold text-[#0f1714] mt-0.5">
+                        <div className="text-sm font-bold text-[#0f2420] mt-0.5">
                           {selectedVerifyPass.payload.holderName}
                         </div>
                       </div>
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                           selectedVerifyCheckedIn
-                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                            ? 'bg-[#e8f5f1] text-[#0b3b34] border border-[#14967f]/35'
                             : 'bg-amber-100 text-amber-800 border border-amber-300'
                         }`}
                       >
@@ -856,47 +856,47 @@ export const EmergencyOperations: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#0f1714]/[0.08]">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#0b3b34]/10">
                       <div>
-                        <div className="text-[#5b6e64]">Pass ID</div>
-                        <div className="font-mono text-emerald-700 font-semibold mt-0.5 truncate">
+                        <div className="text-[#5c7671]">Pass ID</div>
+                        <div className="font-mono text-[#0f766e] font-semibold mt-0.5 truncate">
                           {selectedVerifyPass.payload.passId}
                         </div>
                       </div>
                       <div>
-                        <div className="text-[#5b6e64]">Origin Zone</div>
-                        <div className="text-[#0f1714] font-medium mt-0.5 truncate">
+                        <div className="text-[#5c7671]">Origin Zone</div>
+                        <div className="text-[#0f2420] font-medium mt-0.5 truncate">
                           {selectedVerifyPass.payload.habitationName}
                         </div>
                       </div>
                       <div>
-                        <div className="text-[#5b6e64]">Target Shelter</div>
-                        <div className="text-[#0f1714] font-medium mt-0.5 truncate">
+                        <div className="text-[#5c7671]">Target Shelter</div>
+                        <div className="text-[#0f2420] font-medium mt-0.5 truncate">
                           {selectedVerifyPass.payload.shelterName}
                         </div>
                       </div>
                       <div>
-                        <div className="text-[#5b6e64]">Evacuees</div>
-                        <div className="font-mono text-[#0f1714] font-semibold mt-0.5">
+                        <div className="text-[#5c7671]">Evacuees</div>
+                        <div className="font-mono text-[#0f2420] font-semibold mt-0.5">
                           {selectedVerifyPass.payload.headcount} person(s)
                         </div>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-[#0f1714]/[0.08] bg-[#f7fbf9] p-4 text-xs text-[#4a5c53]">
+                  <div className="rounded-xl border border-[#0b3b34]/10 bg-[#f7fbf9] p-4 text-xs text-[#5c7671]">
                     No relocation pass selected. Issue a new pass on the left or pick an existing pass above.
                   </div>
                 )}
 
                 {/* Step 3: Gate Instructions + Relay Mode + Actions */}
-                <div className="rounded-xl border border-emerald-600/20 bg-emerald-50 p-3 text-xs text-[#2d3b34]">
-                  <span className="font-semibold text-emerald-800">Gate Procedure:</span> Confirm the household lead name and party size match the QR pass before clicking Check In at Shelter.
+                <div className="rounded-xl border border-[#14967f]/25 bg-[#e8f5f1] p-3 text-xs text-[#3d5752]">
+                  <span className="font-semibold text-[#0b3b34]">Gate Procedure:</span> Confirm the household lead name and party size match the QR pass before clicking Check In at Shelter.
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2">
-                    <label htmlFor="gate-relay-mode" className="text-[#4a5c53] font-medium">
+                    <label htmlFor="gate-relay-mode" className="text-[#5c7671] font-medium">
                       Relay Channel:
                     </label>
                     <select
@@ -944,12 +944,12 @@ export const EmergencyOperations: React.FC = () => {
                       role={verifyBanner.ok ? 'status' : 'alert'}
                       className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 ${
                         verifyBanner.ok
-                          ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                          ? 'border-[#14967f]/35 bg-[#e8f5f1] text-[#0b3b34]'
                           : 'border-red-300 bg-red-50 text-red-950'
                       }`}
                     >
                       {verifyBanner.ok ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0f766e] shrink-0 mt-0.5" aria-hidden="true" />
                       ) : (
                         <ShieldAlert className="w-4 h-4 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
                       )}
@@ -959,17 +959,17 @@ export const EmergencyOperations: React.FC = () => {
                 </AnimatePresence>
 
                 {checkedInPassIds.length > 0 && (
-                  <div className="pt-2 border-t border-[#0f1714]/[0.08] text-xs">
-                    <div className="text-[#4a5c53] mb-2">
+                  <div className="pt-2 border-t border-[#0b3b34]/10 text-xs">
+                    <div className="text-[#5c7671] mb-2">
                       Verified Shelter Arrivals ({checkedInPassIds.length})
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {checkedInPassIds.map((pid) => (
                         <span
                           key={pid}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-600/25 font-mono text-[11px] text-emerald-800"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#e8f5f1] border border-[#14967f]/25 font-mono text-[11px] text-[#0b3b34]"
                         >
-                          <CheckCircle2 className="w-3 h-3 text-emerald-700" aria-hidden="true" />
+                          <CheckCircle2 className="w-3 h-3 text-[#0f766e]" aria-hidden="true" />
                           <span>{pid}</span>
                         </span>
                       ))}
@@ -981,12 +981,12 @@ export const EmergencyOperations: React.FC = () => {
 
             {/* ── OFFLINE EVENT QUEUE & SYNC ── */}
             <div className="ks-glass-card overflow-hidden">
-              <div className="px-4 py-3.5 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-4 py-3.5 border-b border-[#0b3b34]/10 bg-[#f7fbf9] flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f1714]">
+                  <h3 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f2420]">
                     Offline Event Queue &amp; Synchronization Simulator
                   </h3>
-                  <p className="text-xs text-[#4a5c53]">
+                  <p className="text-xs text-[#5c7671]">
                     Events persist locally offline. Simulated BLE and Wi-Fi Direct relays enforce duplicate event suppression.
                   </p>
                 </div>
@@ -1008,20 +1008,20 @@ export const EmergencyOperations: React.FC = () => {
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.2 }}
                     role="status"
-                    className="px-4 py-2.5 bg-emerald-50 border-b border-emerald-200 text-xs text-emerald-900"
+                    className="px-4 py-2.5 bg-[#e8f5f1] border-b border-[#14967f]/25 text-xs text-[#0b3b34]"
                   >
                     {syncBanner}
                   </motion.div>
                 )}
               </AnimatePresence>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#0f1714]/[0.08]">
+              <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#0b3b34]/10">
                 <div className="p-4">
-                  <div className="text-xs font-semibold text-[#2d3b34] mb-2">
+                  <div className="text-xs font-semibold text-[#3d5752] mb-2">
                     Pending Offline Queue ({offlineQueue.length})
                   </div>
                   {offlineQueue.length === 0 ? (
-                    <p className="text-xs text-[#5b6e64]">
+                    <p className="text-xs text-[#5c7671]">
                       No pending offline events. Issue a pass, relay via BLE, or check in an evacuee.
                     </p>
                   ) : (
@@ -1029,13 +1029,13 @@ export const EmergencyOperations: React.FC = () => {
                       {offlineQueue.map((ev) => (
                         <div
                           key={ev.eventId}
-                          className="p-2.5 rounded-xl bg-[#f7fbf9] border border-[#0f1714]/[0.08] flex items-center justify-between gap-2"
+                          className="p-2.5 rounded-xl bg-[#f7fbf9] border border-[#0b3b34]/10 flex items-center justify-between gap-2"
                         >
                           <div>
-                            <div className="font-mono text-[#0f1714] font-medium">
+                            <div className="font-mono text-[#0f2420] font-medium">
                               {ev.eventId} · {ev.eventType}
                             </div>
-                            <div className="text-[#4a5c53]">
+                            <div className="text-[#5c7671]">
                               Pass {ev.passId} → {ev.shelterName} ({ev.relayChannel})
                             </div>
                           </div>
@@ -1047,11 +1047,11 @@ export const EmergencyOperations: React.FC = () => {
                 </div>
 
                 <div className="p-4">
-                  <div className="text-xs font-semibold text-emerald-700 mb-2">
+                  <div className="text-xs font-semibold text-[#0f766e] mb-2">
                     Synchronized Command Ledger ({syncedLedger.length})
                   </div>
                   {syncedLedger.length === 0 ? (
-                    <p className="text-xs text-[#5b6e64]">
+                    <p className="text-xs text-[#5c7671]">
                       Synchronized events will appear here after running the Sync Simulator.
                     </p>
                   ) : (
@@ -1059,19 +1059,19 @@ export const EmergencyOperations: React.FC = () => {
                       {syncedLedger.map((ev) => (
                         <div
                           key={ev.eventId}
-                          className="p-2.5 rounded-xl bg-[#f7fbf9] border border-[#0f1714]/[0.08] flex items-center justify-between gap-2"
+                          className="p-2.5 rounded-xl bg-[#f7fbf9] border border-[#0b3b34]/10 flex items-center justify-between gap-2"
                         >
                           <div>
-                            <div className="font-mono text-[#0f1714] font-medium">
+                            <div className="font-mono text-[#0f2420] font-medium">
                               {ev.eventId} · {ev.eventType}
                             </div>
-                            <div className="text-[#4a5c53]">
+                            <div className="text-[#5c7671]">
                               Pass {ev.passId} → {ev.shelterName} ({ev.relayChannel})
                             </div>
                           </div>
                           <span
                             className={`font-mono font-semibold text-[11px] ${
-                              ev.status === 'SYNCED' ? 'text-emerald-700' : 'text-amber-700'
+                              ev.status === 'SYNCED' ? 'text-[#0f766e]' : 'text-amber-700'
                             }`}
                           >
                             {ev.status}
@@ -1090,10 +1090,10 @@ export const EmergencyOperations: React.FC = () => {
           <div className="space-y-6">
             <div className="no-print ks-glass-card p-4 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h3 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f1714]">
+                <h3 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f2420]">
                   KaraiSer Flood Intelligent System · Situation &amp; Relocation Report
                 </h3>
-                <p className="text-xs text-[#4a5c53] mt-0.5">{DEMO_DATA_DISCLAIMER}</p>
+                <p className="text-xs text-[#5c7671] mt-0.5">{DEMO_DATA_DISCLAIMER}</p>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -1116,15 +1116,15 @@ export const EmergencyOperations: React.FC = () => {
             </div>
 
             <div className="print-surface ks-cream p-6 space-y-6 text-xs">
-              <div className="border-b border-[#0f1714]/12 pb-4 flex flex-wrap items-center justify-between gap-4">
+              <div className="border-b border-[#0b3b34]/12 pb-4 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-700">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0f766e]">
                     KaraiSer Flood Intelligent System
                   </div>
-                  <h2 className="font-display text-2xl font-extrabold uppercase tracking-[0.04em] text-[#0f1714] mt-0.5">
+                  <h2 className="font-display text-2xl font-extrabold uppercase tracking-[0.04em] text-[#0f2420] mt-0.5">
                     Chennai District Flood Operations Report
                   </h2>
-                  <p className="text-[#3f4f46] mt-1">
+                  <p className="text-[#3d5752] mt-1">
                     {DEMO_DATA_DISCLAIMER} · Snapshot Timestamp:{' '}
                     <span className="font-mono">{new Date().toLocaleString()}</span>
                   </p>
@@ -1138,13 +1138,13 @@ export const EmergencyOperations: React.FC = () => {
               </div>
 
               <div>
-                <h4 className="font-display text-sm font-bold text-[#0f1714] mb-2">
+                <h4 className="font-display text-sm font-bold text-[#0f2420] mb-2">
                   1. Red Zone, Vulnerability &amp; Relocation Priority Summary
                 </h4>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#0f1714]/15 text-[#3f4f46]">
+                      <tr className="border-b border-[#0b3b34]/15 text-[#3d5752]">
                         <th className="py-2 px-2">Habitation</th>
                         <th className="py-2 px-2 text-right">Risk</th>
                         <th className="py-2 px-2">Category</th>
@@ -1153,10 +1153,10 @@ export const EmergencyOperations: React.FC = () => {
                         <th className="py-2 px-2 text-right">Demand</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#0f1714]/10">
+                    <tbody className="divide-y divide-[#0b3b34]/10">
                       {habitations.map((h) => (
                         <tr key={h.id}>
-                          <td className="py-2 px-2 font-semibold text-[#0f1714]">{h.name}</td>
+                          <td className="py-2 px-2 font-semibold text-[#0f2420]">{h.name}</td>
                           <td className="py-2 px-2 text-right font-mono tabular-nums">{h.riskScore}</td>
                           <td className={`py-2 px-2 font-medium ${getRiskTextClass(h.riskCategory, true)}`}>
                             {h.riskCategory}
@@ -1178,13 +1178,13 @@ export const EmergencyOperations: React.FC = () => {
               </div>
 
               <div>
-                <h4 className="font-display text-sm font-bold text-[#0f1714] mb-2">
+                <h4 className="font-display text-sm font-bold text-[#0f2420] mb-2">
                   2. Shelter Carrying Capacity Assessment
                 </h4>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#0f1714]/15 text-[#3f4f46]">
+                      <tr className="border-b border-[#0b3b34]/15 text-[#3d5752]">
                         <th className="py-2 px-2">Shelter</th>
                         <th className="py-2 px-2 text-right">Safe Cap</th>
                         <th className="py-2 px-2">Limiting Factor</th>
@@ -1193,18 +1193,18 @@ export const EmergencyOperations: React.FC = () => {
                         <th className="py-2 px-2 text-right">Suitability</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#0f1714]/10">
+                    <tbody className="divide-y divide-[#0b3b34]/10">
                       {shelters.map((s) => (
                         <tr key={s.id}>
-                          <td className="py-2 px-2 font-semibold text-[#0f1714]">{s.name}</td>
+                          <td className="py-2 px-2 font-semibold text-[#0f2420]">{s.name}</td>
                           <td className="py-2 px-2 text-right font-mono tabular-nums">
                             {s.safeOperationalCapacity.toLocaleString()}
                           </td>
-                          <td className="py-2 px-2 text-[#3f4f46]">{s.limitingFactor}</td>
+                          <td className="py-2 px-2 text-[#3d5752]">{s.limitingFactor}</td>
                           <td className="py-2 px-2 text-right font-mono tabular-nums">
                             {s.currentOccupancy.toLocaleString()}
                           </td>
-                          <td className="py-2 px-2 text-right font-mono tabular-nums text-emerald-700 font-semibold">
+                          <td className="py-2 px-2 text-right font-mono tabular-nums text-[#0f766e] font-semibold">
                             {s.availableCapacity.toLocaleString()}
                           </td>
                           <td className="py-2 px-2 text-right font-mono tabular-nums">
@@ -1219,10 +1219,10 @@ export const EmergencyOperations: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <h4 className="font-display text-sm font-bold text-[#0f1714] mb-2">
+                  <h4 className="font-display text-sm font-bold text-[#0f2420] mb-2">
                     3. Min-Cost Max-Flow Allocation Summary
                   </h4>
-                  <ul className="space-y-1.5 text-[#3f4f46]">
+                  <ul className="space-y-1.5 text-[#3d5752]">
                     {mcmfResult.allocations.map((a, idx) => (
                       <li key={idx} className="font-mono text-[11px]">
                         {a.habitationName} → {a.shelterName}: {a.allocatedCount.toLocaleString()} evacuees ({a.routeDistanceKm} km)
@@ -1231,12 +1231,12 @@ export const EmergencyOperations: React.FC = () => {
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-display text-sm font-bold text-[#0f1714] mb-2">
+                  <h4 className="font-display text-sm font-bold text-[#0f2420] mb-2">
                     4. Active Route Optimization Results
                   </h4>
-                  <p className="text-[#3f4f46]">{activeAStarRoute.summary}</p>
+                  <p className="text-[#3d5752]">{activeAStarRoute.summary}</p>
                   {dStarComparison && (
-                    <p className="text-[#47554e] mt-2">{dStarComparison.replanSummary}</p>
+                    <p className="text-[#3d5752] mt-2">{dStarComparison.replanSummary}</p>
                   )}
                 </div>
               </div>
@@ -1257,7 +1257,7 @@ export const EmergencyOperations: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="qr-modal-title"
-            className="fixed inset-0 z-[100] bg-[#0f1714]/45 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] bg-[#06241e]/45 backdrop-blur-sm flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 10 }}
@@ -1269,10 +1269,10 @@ export const EmergencyOperations: React.FC = () => {
             >
               <div className="flex items-center justify-between text-left">
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-700">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0f766e]">
                     KaraiSer Flood Intelligent System
                   </div>
-                  <div id="qr-modal-title" className="text-sm font-semibold text-[#0f1714] mt-0.5">
+                  <div id="qr-modal-title" className="text-sm font-semibold text-[#0f2420] mt-0.5">
                     {activePass.payload.holderName}
                   </div>
                 </div>
@@ -1280,13 +1280,13 @@ export const EmergencyOperations: React.FC = () => {
                   type="button"
                   onClick={() => setQrModalOpen(false)}
                   aria-label="Close QR inspection modal"
-                  className="p-1.5 rounded-lg border border-[#0f1714]/15 bg-white text-[#4a5c53] hover:text-[#0f1714] transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg border border-[#0b3b34]/15 bg-white text-[#5c7671] hover:text-[#0f2420] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="bg-white p-4 rounded-2xl border border-emerald-600/20 inline-block shadow-lg">
+              <div className="bg-white p-4 rounded-2xl border border-[#14967f]/25 inline-block shadow-lg">
                 <img
                   src={activePass.qrDataUrl}
                   alt={`QR Relocation Pass ${activePass.payload.passId}`}
@@ -1294,11 +1294,11 @@ export const EmergencyOperations: React.FC = () => {
                 />
               </div>
 
-              <div className="text-xs text-[#2d3b34] space-y-1">
-                <div className="font-mono font-semibold text-emerald-700">
+              <div className="text-xs text-[#3d5752] space-y-1">
+                <div className="font-mono font-semibold text-[#0f766e]">
                   {activePass.payload.passId}
                 </div>
-                <div className="text-[#4a5c53]">
+                <div className="text-[#5c7671]">
                   {activePass.payload.habitationName} → {activePass.payload.shelterName} ·{' '}
                   {activePass.payload.headcount} person(s)
                 </div>

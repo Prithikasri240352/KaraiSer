@@ -20,7 +20,7 @@ import {
 } from '../data/chennaiData';
 import { SimulationControls } from '../types/aazhisentra';
 import { KaraiSerLogo } from './KaraiSerLogo';
-import { AnimatedCounter, EASE_EXPO_OUT } from './MotionPrimitives';
+import { AnimatedCounter, EASE_EXPO_OUT, RevealOnScroll } from './MotionPrimitives';
 
 interface LandingPageProps {
   onOpenAuth: (initialMode?: 'login' | 'signup') => void;
@@ -131,16 +131,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f9f6] text-[#0f1714] flex flex-col overflow-x-clip">
+    <div className="min-h-screen bg-[#f3f9f7] text-[#0f2420] flex flex-col overflow-x-clip">
       <a
         href="#main-landing-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[150] focus:px-4 focus:py-2 focus:rounded-full focus:bg-emerald-600 focus:text-white focus:text-xs focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[150] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#14967f] focus:text-white focus:text-xs focus:font-semibold"
       >
         Skip to main content
       </a>
 
-      {/* ── Top Navigation Bar (Crisp White PPT Header) ── */}
-      <header className="sticky top-0 z-40 h-16 px-5 sm:px-10 bg-white/92 backdrop-blur-md border-b border-emerald-950/10">
+      {/* ── Top Navigation Bar (Crisp White Corporate Header) ── */}
+      <header className="sticky top-0 z-40 h-16 px-5 sm:px-10 bg-white/95 backdrop-blur-md border-b border-[#0b3b34]/10">
         <div className="max-w-[1320px] mx-auto h-full flex items-center justify-between gap-8">
           <a
             href="#top"
@@ -158,36 +158,37 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
           </a>
 
           <nav
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#2d3b34]"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#3d5752]"
             aria-label="Primary landing navigation"
           >
-            <button
-              type="button"
-              onClick={() => scrollToSection('capabilities')}
-              className="hover:text-emerald-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Capabilities
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('scenario-preview')}
-              className="hover:text-emerald-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Scenario Preview
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('coverage')}
-              className="hover:text-emerald-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Coverage
-            </button>
+            {[
+              { id: 'capabilities', label: 'Capabilities' },
+              { id: 'scenario-preview', label: 'Scenario Preview' },
+              { id: 'coverage', label: 'Coverage' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="relative py-1 hover:text-[#0f766e] transition-colors whitespace-nowrap shrink-0 cursor-pointer group"
+              >
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#2ec4a6] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full"
+                />
+              </button>
+            ))}
             <button
               type="button"
               onClick={() => onOpenAuth('signup')}
-              className="hover:text-emerald-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="relative py-1 hover:text-[#0f766e] transition-colors whitespace-nowrap shrink-0 cursor-pointer group"
             >
-              Create Account
+              <span>Create Account</span>
+              <span
+                aria-hidden="true"
+                className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#2ec4a6] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full"
+              />
             </button>
           </nav>
 
@@ -206,7 +207,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
               aria-expanded={mobileMenuOpen}
               aria-controls="landing-mobile-menu"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden p-2 rounded-xl border border-[#0f1714]/15 text-[#2d3b34] hover:text-emerald-700 hover:border-emerald-600/40 transition-colors"
+              className="md:hidden p-2 rounded-xl border border-[#0b3b34]/15 text-[#3d5752] hover:text-[#0f766e] hover:border-[#14967f]/40 transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -223,26 +224,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18, ease: EASE_EXPO_OUT }}
-              className="md:hidden absolute left-0 right-0 top-16 bg-white border-b border-emerald-950/10 px-5 py-4 space-y-3 shadow-xl"
+              className="md:hidden absolute left-0 right-0 top-16 bg-white border-b border-[#0b3b34]/10 px-5 py-4 space-y-3 shadow-xl"
             >
               <button
                 type="button"
                 onClick={() => scrollToSection('capabilities')}
-                className="block w-full text-left py-2 text-sm font-medium text-[#0f1714] hover:text-emerald-700"
+                className="block w-full text-left py-2 text-sm font-medium text-[#0f2420] hover:text-[#14967f]"
               >
                 Capabilities
               </button>
               <button
                 type="button"
                 onClick={() => scrollToSection('scenario-preview')}
-                className="block w-full text-left py-2 text-sm font-medium text-[#0f1714] hover:text-emerald-700"
+                className="block w-full text-left py-2 text-sm font-medium text-[#0f2420] hover:text-[#14967f]"
               >
                 Scenario Preview
               </button>
               <button
                 type="button"
                 onClick={() => scrollToSection('coverage')}
-                className="block w-full text-left py-2 text-sm font-medium text-[#0f1714] hover:text-emerald-700"
+                className="block w-full text-left py-2 text-sm font-medium text-[#0f2420] hover:text-[#14967f]"
               >
                 Coverage
               </button>
@@ -252,7 +253,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                   setMobileMenuOpen(false);
                   onOpenAuth('signup');
                 }}
-                className="block w-full text-left py-2 text-sm font-medium text-[#0f1714] hover:text-emerald-700"
+                className="block w-full text-left py-2 text-sm font-medium text-[#0f2420] hover:text-[#14967f]"
               >
                 Create Account
               </button>
@@ -275,101 +276,115 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
       </header>
 
       <main id="main-landing-content">
-        {/* ── SECTION 1: LIGHT PPT HERO (Mint-Mist + Emerald Squircle + Rescue Visual) ── */}
+        {/* ── SECTION 1: REFERENCE SLIDE 1 DEEP PINE-TEAL COVER HERO ── */}
         <section
           id="top"
-          className="relative ks-hero-gradient ks-arch-grid py-14 sm:py-20 lg:py-24 px-5 sm:px-10 overflow-hidden"
+          className="relative ks-cover-hero text-white py-14 sm:py-20 lg:py-24 px-5 sm:px-10 overflow-hidden"
         >
+          {/* Reference Slide 1: Diagonal translucent glass ribbons + dot-matrix accents */}
           <div
-            className="pointer-events-none absolute -top-20 left-1/4 w-[520px] h-[520px] rounded-full opacity-25 blur-[130px] ks-ambient-drift"
-            style={{ background: 'radial-gradient(circle, #10b981 0%, transparent 70%)' }}
             aria-hidden="true"
+            className="pointer-events-none absolute -left-24 -top-20 w-[440px] h-[540px] -rotate-[22deg] bg-gradient-to-br from-[#2ec4a6]/18 via-[#14967f]/10 to-transparent border-r border-white/10"
           />
           <div
-            className="hidden xl:block absolute right-10 top-14 w-3 h-14 ks-pill-bar opacity-85 pointer-events-none"
             aria-hidden="true"
+            className="pointer-events-none absolute right-[8%] -bottom-24 w-[420px] h-[420px] rotate-[24deg] bg-gradient-to-tr from-[#06241e]/60 via-[#125e53]/35 to-transparent border-l border-[#2ec4a6]/15"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden sm:block absolute top-10 left-8 w-20 h-28 ks-dot-matrix-dark opacity-75"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden md:block absolute bottom-10 right-10 w-24 h-20 ks-dot-matrix-dark opacity-75"
           />
 
           <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center relative z-10">
             <motion.div
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE_EXPO_OUT }}
-              className="lg:col-span-6 space-y-7"
+              className="lg:col-span-6 space-y-6"
             >
-              <div className="flex items-center gap-3 text-xs font-bold text-emerald-700 uppercase tracking-[0.14em]">
-                <span className="w-8 h-1.5 ks-pill-bar inline-block" aria-hidden="true" />
-                <span>KaraiSer Flood Intelligent System · Chennai District</span>
+              <div className="text-xs font-semibold text-[#c8e6df] uppercase tracking-[0.2em]">
+                Chennai District · Flood Response Platform
               </div>
 
-              <h1 className="font-display font-black uppercase tracking-tight leading-[0.95] text-4xl sm:text-5xl xl:text-[60px] text-[#0f1714]">
-                KaraiSer Flood
-                <span className="block text-emerald-600">Intelligent System</span>
-                <span className="block text-[#2d3b34] text-2xl sm:text-3xl xl:text-[38px] mt-2">
-                  Adaptive Relocation &amp; Command
-                </span>
-              </h1>
+              <div>
+                <h1 className="font-display font-black uppercase tracking-tight leading-[0.95] text-4xl sm:text-5xl xl:text-[58px] text-white">
+                  KaraiSer Flood
+                  <span className="block text-[#2ec4a6]">Intelligent System</span>
+                </h1>
+                {/* Signature Slide 1 thin bright mint horizontal underline */}
+                <div className="mt-4 h-[3px] w-28 rounded-full bg-[#2ec4a6]" aria-hidden="true" />
+              </div>
 
-              <p className="text-base sm:text-lg text-[#2d3b34] leading-relaxed max-w-xl">
-                KaraiSer Flood Intelligent System gives municipal response teams one decisive
-                light-speed command workspace to detect Red Zones early, protect vulnerable
-                households, verify shelter carrying capacity, and guide safe evacuations.
+              <p className="text-base sm:text-lg text-[#c8e6df] leading-relaxed max-w-xl">
+                KaraiSer Flood Intelligent System equips municipal response teams with one decisive
+                command workspace to detect Red Zones early, prioritize vulnerable households,
+                verify shelter carrying capacity, and coordinate safe evacuations.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenAuth('login')}
-                  className="group ks-btn-primary px-7 py-3.5 text-sm inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap"
+                  className="group ks-btn-hero-mint px-7 py-3.5 text-sm inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap"
                 >
                   <span>Access Command Portal</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </button>
                 <button
                   type="button"
                   onClick={() => scrollToSection('scenario-preview')}
-                  className="ks-btn-outline px-6 py-3.5 text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                  className="px-6 py-3.5 rounded-full text-sm font-semibold text-white border border-white/25 bg-white/10 hover:bg-white/18 hover:border-[#2ec4a6]/60 transition-all inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <span>Explore Live Scenarios</span>
                 </button>
               </div>
 
-              <div className="pt-4 border-t border-emerald-950/10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+              <div className="pt-5 border-t border-white/15 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
                 <div>
-                  <div className="font-display font-bold text-2xl text-[#0f1714] tabular-nums">8 Zones</div>
-                  <div className="text-xs text-[#4a5c53]">Continuous flood risk scoring</div>
+                  <div className="font-display font-bold text-2xl text-white tabular-nums">8 Zones</div>
+                  <div className="text-xs text-[#c8e6df]">Continuous flood risk scoring</div>
                 </div>
                 <div>
-                  <div className="font-display font-bold text-2xl text-emerald-700 tabular-nums">5 Shelters</div>
-                  <div className="text-xs text-[#4a5c53]">Water, power &amp; sanitation checked</div>
+                  <div className="font-display font-bold text-2xl text-[#2ec4a6] tabular-nums">
+                    5 Shelters
+                  </div>
+                  <div className="text-xs text-[#c8e6df]">Water, power &amp; sanitation checked</div>
                 </div>
                 <div>
-                  <div className="font-display font-bold text-2xl text-[#0f1714] tabular-nums">Offline QR</div>
-                  <div className="text-xs text-[#4a5c53]">Signed gate verification</div>
+                  <div className="font-display font-bold text-2xl text-white tabular-nums">Offline QR</div>
+                  <div className="text-xs text-[#c8e6df]">Signed gate verification</div>
                 </div>
               </div>
             </motion.div>
 
-            {/* Right Hero Visual — PPT Layered Emerald Squircle + Rescue Visual */}
+            {/* Right Hero Visual — Reference Concentric Mint Frame + Angled Diagonal Ribbon */}
             <motion.div
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1, ease: EASE_EXPO_OUT }}
               className="lg:col-span-6 relative flex items-center justify-center"
             >
-              <div className="relative w-full max-w-[540px] py-6">
+              <div className="relative w-full max-w-[540px] py-4">
+                {/* Diagonal bright teal ribbon behind visual frame */}
                 <div
-                  className="absolute right-2 sm:right-6 top-0 w-56 h-56 sm:w-72 sm:h-72 ks-squircle-emerald opacity-90 pointer-events-none shadow-lg"
+                  className="hidden sm:block absolute -right-4 top-2 w-40 h-72 rotate-[20deg] rounded-3xl bg-gradient-to-b from-[#2ec4a6]/35 to-[#14967f]/10 border border-[#2ec4a6]/25 pointer-events-none"
                   aria-hidden="true"
                 />
                 <div
-                  className="absolute left-0 bottom-2 w-40 h-40 sm:w-52 sm:h-52 ks-squircle-emerald-soft border border-emerald-500/25 pointer-events-none"
+                  className="hidden sm:block absolute -left-4 bottom-6 w-36 h-36 rounded-full border-8 border-[#2ec4a6]/20 pointer-events-none"
                   aria-hidden="true"
                 />
 
                 <div className="relative z-10 flex flex-col gap-4">
-                  <div className="relative overflow-hidden rounded-[22px] border border-emerald-600/20 bg-white/95 backdrop-blur-md shadow-[0_24px_60px_rgba(6,78,59,0.14)] p-3 sm:p-4">
-                    <div className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#eff8f3] to-white flex items-center justify-center">
+                  <div className="relative overflow-hidden rounded-[22px] border border-[#2ec4a6]/30 bg-white/95 backdrop-blur-md shadow-[0_26px_65px_rgba(2,24,20,0.45)] p-3 sm:p-4">
+                    <div className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#e8f5f1] to-white flex items-center justify-center">
                       <img
                         src="/assets/aistudio/Screenshot_2026-12-02_220003_f8541976.png"
                         alt="Emergency flood responders wading through inundated neighborhood"
@@ -378,24 +393,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                       />
                     </div>
                     <div className="mt-3 px-1 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-[#0f1714]">Chennai Basin Rapid Response</span>
-                      <span className="font-mono text-emerald-700 font-semibold tabular-nums">
+                      <span className="font-semibold text-[#0f2420]">Chennai Basin Rapid Response</span>
+                      <span className="font-mono text-[#0f766e] font-semibold tabular-nums">
                         13.0827° N · 80.2707° E
                       </span>
                     </div>
                   </div>
 
-                  <div className="self-end w-full sm:w-[86%] rounded-2xl bg-white/95 backdrop-blur-md border border-emerald-600/25 p-4 shadow-lg flex items-center justify-between gap-4">
+                  <div className="self-end w-full sm:w-[88%] rounded-2xl bg-white/96 backdrop-blur-md border border-[#2ec4a6]/35 p-4 shadow-xl flex items-center justify-between gap-4">
                     <div>
-                      <div className="text-xs text-[#4a5c53]">Active Scenario Readiness</div>
-                      <div className="text-sm font-semibold text-[#0f1714] mt-0.5">
+                      <div className="text-xs text-[#5c7671]">Active Scenario Readiness</div>
+                      <div className="text-sm font-semibold text-[#0f2420] mt-0.5">
                         Zero-Overcapacity Shelter Allocation
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => onOpenAuth('login')}
-                      className="ks-btn-emerald-outline px-3.5 py-1.5 text-xs whitespace-nowrap shrink-0 cursor-pointer"
+                      className="ks-btn-hero-mint px-4 py-1.5 text-xs whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       Open Workspace
                     </button>
@@ -406,87 +421,98 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
           </div>
         </section>
 
-        {/* ── SECTION 2: CAPABILITIES (Crisp White PPT Section) ── */}
+        {/* ── SECTION 2: CAPABILITIES (Slides 3 & 5 Crisp White + Mint-Ice Panels + Hex Icons) ── */}
         <section
           id="capabilities"
-          className="bg-white text-[#0f1714] py-16 sm:py-24 px-5 sm:px-10 relative border-t border-emerald-950/6"
+          className="bg-white text-[#0f2420] py-16 sm:py-24 px-5 sm:px-10 relative overflow-hidden border-t border-[#0b3b34]/8"
           aria-labelledby="capabilities-heading"
         >
-          <div className="max-w-[1320px] mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
-              <div className="lg:col-span-7 space-y-4">
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-1.5 ks-pill-bar inline-block" aria-hidden="true" />
-                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
-                    Core Capabilities
-                  </span>
+          {/* Reference Slide 2/6 diagonal hatched stripe & dot-matrix top-right accent */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden lg:block absolute top-0 right-16 w-28 h-28 ks-dot-matrix opacity-70"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden xl:block absolute -right-12 bottom-10 w-56 h-24 -rotate-[25deg] ks-hatched-teal"
+          />
+
+          <div className="max-w-[1320px] mx-auto relative z-10">
+            <RevealOnScroll className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+              <div className="lg:col-span-7 space-y-3.5">
+                <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#0f766e]">
+                  Core Capabilities
                 </div>
                 <h2
                   id="capabilities-heading"
-                  className="font-display font-black uppercase tracking-tight text-3xl sm:text-5xl text-[#0f1714] leading-[1.0]"
+                  className="font-display font-black uppercase tracking-tight text-3xl sm:text-5xl text-[#0f2420] leading-[1.0]"
                 >
                   Built For Fast,
-                  <span className="block text-emerald-600">Safe Evacuation</span>
+                  <span className="block text-[#14967f]">Safe Evacuation</span>
                 </h2>
+                <div className="ks-heading-rule" aria-hidden="true" />
               </div>
               <div className="lg:col-span-5">
-                <p className="text-sm sm:text-base text-[#3f4f46] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#3d5752] leading-relaxed">
                   Every workflow inside KaraiSer Flood Intelligent System turns rainfall, drainage,
-                  road blockage, and shelter resource data into clear operational decisions for
-                  field commanders.
+                  road blockage, and shelter utility limits into immediate field decisions.
                 </p>
               </div>
-            </div>
+            </RevealOnScroll>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {CAPABILITIES.map((cap, idx) => {
                 const Icon = cap.icon;
                 const isSelected = selectedCapability === cap.index;
                 return (
                   <motion.article
                     key={cap.index}
-                    initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                    initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    whileHover={prefersReduced ? undefined : { y: -4 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.35, delay: idx * 0.05, ease: EASE_EXPO_OUT }}
+                    whileHover={prefersReduced ? undefined : { y: -5 }}
+                    viewport={{ once: true, amount: 0.18 }}
+                    transition={{ duration: 0.35, delay: idx * 0.06, ease: EASE_EXPO_OUT }}
                     onClick={() => setSelectedCapability(cap.index)}
-                    className={`group relative rounded-2xl border p-6 sm:p-7 cursor-pointer transition-all duration-200 ${
+                    className={`group relative rounded-2xl border p-6 flex flex-col justify-between cursor-pointer transition-all duration-200 ${
                       isSelected
-                        ? 'border-emerald-600 bg-white shadow-[0_22px_48px_rgba(6,78,59,0.12)] ring-1 ring-emerald-500/25'
-                        : 'border-[#0f1714]/10 bg-[#f6faf8] hover:border-emerald-600/40 hover:bg-white hover:shadow-[0_18px_40px_rgba(6,78,59,0.08)]'
+                        ? 'border-[#14967f] bg-white shadow-[0_20px_44px_rgba(11,59,52,0.12)] ring-1 ring-[#2ec4a6]/35'
+                        : 'border-[#14967f]/20 bg-[#e8f5f1]/75 hover:border-[#14967f]/45 hover:bg-white hover:shadow-[0_16px_34px_rgba(11,59,52,0.08)]'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-4 mb-5">
-                      <div className="w-12 h-12 rounded-2xl ks-squircle-emerald text-white flex items-center justify-center shadow-md shrink-0 transition-transform duration-200 group-hover:scale-105">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
+                    <div>
+                      {/* Slide 5 Mint-Ice Large Numeral + Slide 3 Hexagonal Jade Icon Badge */}
+                      <div className="flex items-start justify-between gap-4 mb-5">
+                        <div className="w-12 h-11 ks-hex-badge text-white flex items-center justify-center shadow-md shrink-0 transition-transform duration-200 group-hover:scale-105">
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <span className="font-display font-black text-4xl leading-none text-[#0b3b34]/20 group-hover:text-[#14967f]/45 transition-colors tabular-nums">
+                          {cap.index}
+                        </span>
                       </div>
-                      <span className="font-mono text-xs font-semibold text-emerald-700">
-                        {cap.index}
-                      </span>
+
+                      <h3 className="font-display font-bold text-lg text-[#0f2420] mb-2">
+                        {cap.title}
+                      </h3>
+                      <p className="text-sm text-[#3d5752] leading-relaxed mb-5">
+                        {cap.description}
+                      </p>
                     </div>
 
-                    <h3 className="font-display font-bold text-xl text-[#0f1714] mb-2">
-                      {cap.title}
-                    </h3>
-                    <p className="text-sm text-[#3f4f46] leading-relaxed mb-4">
-                      {cap.description}
-                    </p>
-                    <div className="pt-3 border-t border-[#0f1714]/8 text-xs font-semibold text-emerald-700 flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <div>
+                      <div className="pt-3.5 border-t border-[#0b3b34]/10 text-xs font-semibold text-[#0f766e] flex items-start gap-2 mb-3">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{cap.highlight}</span>
-                      </span>
+                      </div>
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           onOpenAuth('login');
                         }}
-                        className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-900 underline underline-offset-4 whitespace-nowrap cursor-pointer"
+                        className="w-full py-2 px-3.5 ks-chevron-strip bg-[#d8efe8] group-hover:bg-[#14967f] text-[#0b3b34] group-hover:text-white text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
                       >
-                        <span>Open Tool</span>
-                        <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                        <span>Open Capability</span>
+                        <ArrowRight className="w-3.5 h-3.5 mr-2" aria-hidden="true" />
                       </button>
                     </div>
                   </motion.article>
@@ -496,39 +522,37 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
           </div>
         </section>
 
-        {/* ── SECTION 3: INTERACTIVE SCENARIO PREVIEW (Soft Mint-Mist Light Section) ── */}
+        {/* ── SECTION 3: INTERACTIVE SCENARIO PREVIEW (Soft Mint-Mist Light Canvas) ── */}
         <section
           id="scenario-preview"
-          className="bg-[#eaf4ee] text-[#0f1714] py-16 sm:py-24 px-5 sm:px-10 relative overflow-hidden border-y border-emerald-950/8"
+          className="bg-[#f3f9f7] text-[#0f2420] py-16 sm:py-24 px-5 sm:px-10 relative overflow-hidden border-y border-[#0b3b34]/8"
           aria-labelledby="scenario-preview-heading"
         >
           <div
             className="pointer-events-none absolute -right-24 top-10 w-[420px] h-[420px] rounded-full opacity-25 blur-[110px]"
-            style={{ background: 'radial-gradient(circle, #10b981 0%, transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, #2ec4a6 0%, transparent 70%)' }}
             aria-hidden="true"
           />
 
           <div className="max-w-[1320px] mx-auto relative z-10">
-            <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+            <RevealOnScroll className="flex flex-wrap items-end justify-between gap-6 mb-10">
               <div className="space-y-3 max-w-2xl">
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-1.5 ks-pill-bar inline-block" aria-hidden="true" />
-                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
-                    Interactive Product Preview
-                  </span>
+                <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#0f766e]">
+                  Interactive Scenario Preview
                 </div>
                 <h2
                   id="scenario-preview-heading"
-                  className="font-display font-black uppercase tracking-tight text-3xl sm:text-5xl text-[#0f1714] leading-[1.0]"
+                  className="font-display font-black uppercase tracking-tight text-3xl sm:text-5xl text-[#0f2420] leading-[1.0]"
                 >
                   Test Storm Conditions
-                  <span className="block text-emerald-600">Before Deployment</span>
+                  <span className="block text-[#14967f]">Before Deployment</span>
                 </h2>
-                <p className="text-sm sm:text-base text-[#2d3b34]">{previewData.summary}</p>
+                <div className="ks-heading-rule" aria-hidden="true" />
+                <p className="text-sm sm:text-base text-[#3d5752]">{previewData.summary}</p>
               </div>
 
               <div
-                className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white border border-emerald-600/20 shadow-sm"
+                className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white border border-[#14967f]/25 shadow-sm"
                 role="group"
                 aria-label="Flood storm scenario preset"
               >
@@ -541,14 +565,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                       aria-pressed={active}
                       onClick={() => setScenario(key)}
                       className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                        active ? 'text-white' : 'text-[#2d3b34] hover:text-emerald-700'
+                        active ? 'text-white' : 'text-[#3d5752] hover:text-[#0f766e]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="landing-scenario-pill"
                           transition={{ duration: 0.22, ease: EASE_EXPO_OUT }}
-                          className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700"
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-[#14967f] to-[#0b3b34]"
                           aria-hidden="true"
                         />
                       )}
@@ -557,60 +581,60 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                   );
                 })}
               </div>
-            </div>
+            </RevealOnScroll>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8" aria-live="polite">
               <div className="ks-glass-card ks-card-interactive p-5">
-                <div className="text-xs text-[#4a5c53] font-medium">Monitored Chennai Zones</div>
-                <div className="font-display font-bold text-3xl text-[#0f1714] tabular-nums mt-1.5">
+                <div className="text-xs text-[#5c7671] font-medium">Monitored Chennai Zones</div>
+                <div className="font-display font-bold text-3xl text-[#0f2420] tabular-nums mt-1.5">
                   <AnimatedCounter value={previewData.totalZones} />
                 </div>
-                <div className="text-xs text-[#4a5c53] mt-1">Adyar, Pallikaranai &amp; Ennore basins</div>
+                <div className="text-xs text-[#5c7671] mt-1">Adyar, Pallikaranai &amp; Ennore basins</div>
               </div>
 
               <div className="ks-glass-card ks-card-interactive p-5">
-                <div className="text-xs text-[#4a5c53] font-medium">Critical Red Zones</div>
+                <div className="text-xs text-[#5c7671] font-medium">Critical Red Zones</div>
                 <div
                   className={`font-display font-bold text-3xl tabular-nums mt-1.5 ${
-                    previewData.redZones > 0 ? 'text-red-600' : 'text-emerald-700'
+                    previewData.redZones > 0 ? 'text-red-600' : 'text-[#0f766e]'
                   }`}
                 >
                   <AnimatedCounter value={previewData.redZones} />
                 </div>
-                <div className="text-xs text-[#4a5c53] mt-1">Risk score 80 or above</div>
+                <div className="text-xs text-[#5c7671] mt-1">Risk score 80 or above</div>
               </div>
 
               <div className="ks-glass-card ks-card-interactive p-5">
-                <div className="text-xs text-[#4a5c53] font-medium">Priority 1 Evacuees</div>
+                <div className="text-xs text-[#5c7671] font-medium">Priority 1 Evacuees</div>
                 <div className="font-display font-bold text-3xl text-amber-700 tabular-nums mt-1.5">
                   <AnimatedCounter value={previewData.priorityOneDemand} />
                 </div>
-                <div className="text-xs text-[#4a5c53] mt-1">Immediate relocation cohort</div>
+                <div className="text-xs text-[#5c7671] mt-1">Immediate relocation cohort</div>
               </div>
 
               <div className="ks-emerald-surface ks-card-interactive p-5">
-                <div className="text-xs text-emerald-50 font-semibold">Available Shelter Slots</div>
+                <div className="text-xs text-[#c8e6df] font-semibold">Available Shelter Slots</div>
                 <div className="font-display font-bold text-3xl text-white tabular-nums mt-1.5">
                   <AnimatedCounter value={previewData.totalAvailableSlots} />
                 </div>
-                <div className="text-xs text-emerald-50/90 mt-1">Safe operational capacity</div>
+                <div className="text-xs text-[#c8e6df] mt-1">Safe operational capacity</div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-7 ks-glass-card overflow-hidden">
-                <div className="px-5 py-4 border-b border-[#0f1714]/8 flex items-center justify-between gap-4 bg-[#f7fbf9]">
+                <div className="px-5 py-4 border-b border-[#0b3b34]/10 flex items-center justify-between gap-4 bg-[#f7fbf9]">
                   <div>
-                    <h3 className="text-base font-bold text-[#0f1714]">Highest-Risk Habitations</h3>
-                    <p className="text-xs text-[#4a5c53]">
+                    <h3 className="text-base font-bold text-[#0f2420]">Highest-Risk Habitations</h3>
+                    <p className="text-xs text-[#5c7671]">
                       Evaluated output for {SCENARIO_PRESETS[scenario].label}
                     </p>
                   </div>
-                  <span className="font-mono text-xs text-emerald-700 font-semibold">
+                  <span className="font-mono text-xs text-[#0f766e] font-semibold">
                     Click zone to inspect
                   </span>
                 </div>
-                <div className="divide-y divide-[#0f1714]/8">
+                <div className="divide-y divide-[#0b3b34]/8">
                   {previewData.topZones.map((hab) => {
                     const isZoneOpen = selectedZoneId === hab.id;
                     return (
@@ -620,19 +644,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                           aria-expanded={isZoneOpen}
                           onClick={() => setSelectedZoneId(hab.id)}
                           className={`w-full text-left px-5 py-3.5 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
-                            isZoneOpen ? 'bg-emerald-50' : 'hover:bg-[#f4f9f6]'
+                            isZoneOpen ? 'bg-[#e8f5f1]' : 'hover:bg-[#f7fbf9]'
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="text-sm font-semibold text-[#0f1714] truncate">
+                            <div className="text-sm font-semibold text-[#0f2420] truncate">
                               {hab.name}{' '}
-                              <span className="font-mono text-xs font-normal text-[#4a5c53]">
+                              <span className="font-mono text-xs font-normal text-[#5c7671]">
                                 {hab.zoneCode}
                               </span>
                             </div>
-                            <div className="text-xs text-[#4a5c53] mt-0.5">
+                            <div className="text-xs text-[#5c7671] mt-0.5">
                               Flood depth {hab.effectiveFloodDepthM.toFixed(2)} m · Demand{' '}
-                              <span className="font-mono tabular-nums text-[#0f1714] font-semibold">
+                              <span className="font-mono tabular-nums text-[#0f2420] font-semibold">
                                 {hab.relocationDemand.toLocaleString()}
                               </span>
                             </div>
@@ -644,12 +668,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                                   ? 'text-red-600'
                                   : hab.riskScore >= 60
                                   ? 'text-orange-600'
-                                  : 'text-emerald-700'
+                                  : 'text-[#0f766e]'
                               }`}
                             >
                               {hab.riskScore}
                             </div>
-                            <div className="text-[11px] text-[#4a5c53]">{hab.riskCategory}</div>
+                            <div className="text-[11px] text-[#5c7671]">{hab.riskCategory}</div>
                           </div>
                         </button>
                         <AnimatePresence initial={false}>
@@ -659,24 +683,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                               animate={{ opacity: 1, height: 'auto' }}
                               exit={{ opacity: 0, height: 0 }}
                               transition={{ duration: 0.2, ease: EASE_EXPO_OUT }}
-                              className="overflow-hidden bg-[#f4faf6] border-t border-emerald-600/15"
+                              className="overflow-hidden bg-[#f3f9f7] border-t border-[#14967f]/15"
                             >
                               <div className="px-5 py-3 grid grid-cols-3 gap-3 text-xs">
                                 <div>
-                                  <div className="text-[#4a5c53]">Water Basin</div>
-                                  <div className="text-[#0f1714] font-semibold truncate">
+                                  <div className="text-[#5c7671]">Water Basin</div>
+                                  <div className="text-[#0f2420] font-semibold truncate">
                                     {hab.primaryWaterBody}
                                   </div>
                                 </div>
                                 <div>
-                                  <div className="text-[#4a5c53]">Vulnerability</div>
-                                  <div className="font-mono text-emerald-700 font-bold tabular-nums">
+                                  <div className="text-[#5c7671]">Vulnerability</div>
+                                  <div className="font-mono text-[#0f766e] font-bold tabular-nums">
                                     {hab.vulnerabilityScore}/100
                                   </div>
                                 </div>
                                 <div>
-                                  <div className="text-[#4a5c53]">Priority Tier</div>
-                                  <div className="text-[#0f1714] font-semibold">
+                                  <div className="text-[#5c7671]">Priority Tier</div>
+                                  <div className="text-[#0f2420] font-semibold">
                                     P{hab.priorityLevel} · {hab.effectiveRainfallMmHr} mm/hr
                                   </div>
                                 </div>
@@ -694,10 +718,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <h3 className="text-base font-bold text-[#0f1714]">Top Ready Shelters</h3>
-                      <p className="text-xs text-[#4a5c53]">Click any center to inspect utilities</p>
+                      <h3 className="text-base font-bold text-[#0f2420]">Top Ready Shelters</h3>
+                      <p className="text-xs text-[#5c7671]">Click any center to inspect utilities</p>
                     </div>
-                    <Building2 className="w-5 h-5 text-emerald-700" aria-hidden="true" />
+                    <div className="w-9 h-8 ks-hex-badge-soft text-[#0f766e] flex items-center justify-center shrink-0">
+                      <Building2 className="w-4 h-4" aria-hidden="true" />
+                    </div>
                   </div>
 
                   <div className="space-y-3">
@@ -711,17 +737,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                           onClick={() => setSelectedShelterId(sh.id)}
                           className={`w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
                             isShOpen
-                              ? 'bg-emerald-50 border-emerald-600/50 shadow-sm'
-                              : 'bg-[#f6faf8] border-[#0f1714]/8 hover:border-emerald-600/35'
+                              ? 'bg-[#e8f5f1] border-[#14967f]/55 shadow-sm'
+                              : 'bg-[#f7fbf9] border-[#0b3b34]/10 hover:border-[#14967f]/35'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-semibold text-[#0f1714] truncate">{sh.name}</span>
-                            <span className="font-mono text-xs font-bold text-emerald-700 tabular-nums shrink-0">
+                            <span className="text-sm font-semibold text-[#0f2420] truncate">
+                              {sh.name}
+                            </span>
+                            <span className="font-mono text-xs font-bold text-[#0f766e] tabular-nums shrink-0">
                               {sh.suitabilityScore}/100
                             </span>
                           </div>
-                          <div className="text-xs text-[#4a5c53] mt-1 flex flex-wrap items-center gap-x-2">
+                          <div className="text-xs text-[#5c7671] mt-1 flex flex-wrap items-center gap-x-2">
                             <span>{sh.availableCapacity.toLocaleString()} slots open</span>
                             <span aria-hidden="true">·</span>
                             <span>Limit: {sh.limitingFactor}</span>
@@ -729,7 +757,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                             <span>{sh.electricityStatus}</span>
                           </div>
                           {isShOpen && (
-                            <div className="mt-2.5 pt-2 border-t border-emerald-600/15 grid grid-cols-3 gap-2 text-[11px] text-[#2d3b34] font-medium">
+                            <div className="mt-2.5 pt-2 border-t border-[#14967f]/20 grid grid-cols-3 gap-2 text-[11px] text-[#0f2420] font-medium">
                               <span>Water: {sh.waterStatus}</span>
                               <span>Sanitation: {sh.sanitationStatus}</span>
                               <span>Food: {sh.foodStockDays} days</span>
@@ -741,8 +769,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#0f1714]/8 flex items-center justify-between gap-4">
-                  <span className="text-xs text-[#4a5c53]">
+                <div className="mt-5 pt-4 border-t border-[#0b3b34]/10 flex items-center justify-between gap-4">
+                  <span className="text-xs text-[#5c7671]">
                     Full interactive map, D* Lite rerouting &amp; QR passes inside the portal.
                   </span>
                   <button
@@ -758,28 +786,28 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
           </div>
         </section>
 
-        {/* ── SECTION 4: DISTRICT COVERAGE & CTA (Crisp White PPT Section) ── */}
+        {/* ── SECTION 4: DISTRICT COVERAGE & CTA (Crisp White Reference Band) ── */}
         <section
           id="coverage"
-          className="bg-white text-[#0f1714] py-16 sm:py-24 px-5 sm:px-10"
+          className="bg-white text-[#0f2420] py-16 sm:py-24 px-5 sm:px-10 relative overflow-hidden"
           aria-labelledby="coverage-heading"
         >
-          <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="flex items-center gap-3">
-                <span className="w-9 h-1.5 ks-pill-bar inline-block" aria-hidden="true" />
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
-                  Chennai District Coverage
-                </span>
+          <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            <RevealOnScroll className="lg:col-span-6 space-y-5">
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#0f766e]">
+                Chennai District Coverage
               </div>
-              <h2
-                id="coverage-heading"
-                className="font-display font-black uppercase tracking-tight text-3xl sm:text-5xl text-[#0f1714] leading-[1.0]"
-              >
-                Built For Field Teams
-                <span className="block text-emerald-600">&amp; Command Centers</span>
-              </h2>
-              <p className="text-sm sm:text-base text-[#3f4f46] leading-relaxed max-w-xl">
+              <div>
+                <h2
+                  id="coverage-heading"
+                  className="font-display font-black uppercase tracking-tight text-3xl sm:text-5xl text-[#0f2420] leading-[1.0]"
+                >
+                  Built For Field Teams
+                  <span className="block text-[#14967f]">&amp; Command Centers</span>
+                </h2>
+                <div className="ks-heading-rule mt-4" aria-hidden="true" />
+              </div>
+              <p className="text-sm sm:text-base text-[#3d5752] leading-relaxed max-w-xl">
                 From Velachery, Pallikaranai, and Mudichur flood basins to high-capacity relief hubs
                 in Guindy, Anna Nagar, and Tambaram, KaraiSer Flood Intelligent System keeps shelter
                 officers and command coordinators aligned from first rainfall alert through gate
@@ -803,7 +831,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                   Register New Officer
                 </button>
               </div>
-            </div>
+            </RevealOnScroll>
 
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
               {[
@@ -838,8 +866,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                   transition={{ duration: 0.3, delay: idx * 0.04, ease: EASE_EXPO_OUT }}
                   className={`rounded-2xl p-5 border transition-shadow ${
                     idx === 0 || idx === 3
-                      ? 'ks-squircle-emerald text-white border-transparent shadow-lg hover:shadow-[0_18px_40px_rgba(5,150,105,0.28)]'
-                      : 'bg-[#f4f9f6] text-[#0f1714] border-[#0f1714]/10 hover:border-emerald-600/35 hover:shadow-md'
+                      ? 'ks-emerald-surface text-white border-transparent'
+                      : 'ks-mint-panel text-[#0f2420]'
                   }`}
                 >
                   <div className="font-display font-black text-3xl sm:text-4xl tabular-nums">
@@ -847,14 +875,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                   </div>
                   <div
                     className={`text-sm font-bold mt-1 ${
-                      idx === 0 || idx === 3 ? 'text-white' : 'text-[#0f1714]'
+                      idx === 0 || idx === 3 ? 'text-white' : 'text-[#0f2420]'
                     }`}
                   >
                     {stat.label}
                   </div>
                   <p
                     className={`text-xs mt-1.5 leading-relaxed ${
-                      idx === 0 || idx === 3 ? 'text-emerald-50/95' : 'text-[#3f4f46]'
+                      idx === 0 || idx === 3 ? 'text-[#c8e6df]' : 'text-[#3d5752]'
                     }`}
                   >
                     {stat.detail}
@@ -866,8 +894,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
         </section>
       </main>
 
-      {/* ── LIGHT PPT FOOTER ── */}
-      <footer className="bg-[#eef6f1] border-t border-emerald-950/10 py-10 px-5 sm:px-10 text-[#0f1714]">
+      {/* ── REFERENCE LIGHT FOOTER ── */}
+      <footer className="bg-[#e8f5f1] border-t border-[#14967f]/18 py-10 px-5 sm:px-10 text-[#0f2420]">
         <div className="max-w-[1320px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-2">
             <KaraiSerLogo
@@ -875,44 +903,44 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
               subtitle="KaraiSer Flood Intelligent System"
               animated={false}
             />
-            <p className="text-xs text-[#4a5c53]">
+            <p className="text-xs text-[#3d5752]">
               KaraiSer Flood Intelligent System · Chennai District, Tamil Nadu
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs text-[#2d3b34]">
+          <div className="flex flex-wrap items-center gap-6 text-xs text-[#3d5752]">
             <button
               type="button"
               onClick={() => scrollToSection('capabilities')}
-              className="hover:text-emerald-700 transition-colors cursor-pointer"
+              className="hover:text-[#0f766e] transition-colors cursor-pointer"
             >
               Capabilities
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('scenario-preview')}
-              className="hover:text-emerald-700 transition-colors cursor-pointer"
+              className="hover:text-[#0f766e] transition-colors cursor-pointer"
             >
               Scenario Preview
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('coverage')}
-              className="hover:text-emerald-700 transition-colors cursor-pointer"
+              className="hover:text-[#0f766e] transition-colors cursor-pointer"
             >
               Coverage
             </button>
             <button
               type="button"
               onClick={() => onOpenAuth('login')}
-              className="text-emerald-700 font-semibold hover:text-emerald-800 transition-colors cursor-pointer"
+              className="text-[#0f766e] font-semibold hover:text-[#0b3b34] transition-colors cursor-pointer"
             >
               Operator Sign In
             </button>
           </div>
         </div>
 
-        <div className="max-w-[1320px] mx-auto mt-8 pt-6 border-t border-emerald-950/10 flex flex-wrap items-center justify-between gap-4 text-xs text-[#4a5c53]">
+        <div className="max-w-[1320px] mx-auto mt-8 pt-6 border-t border-[#14967f]/15 flex flex-wrap items-center justify-between gap-4 text-xs text-[#5c7671]">
           <span>© 2026 KaraiSer Flood Intelligent System. All rights reserved.</span>
           <span>Demonstration planning environment — simulated Chennai District scenario</span>
         </div>

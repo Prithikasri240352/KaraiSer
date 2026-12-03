@@ -3,6 +3,13 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 export const EASE_EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+export const SPRING_SNAPPY = {
+  type: 'spring' as const,
+  stiffness: 380,
+  damping: 28,
+  mass: 0.7,
+};
+
 interface AnimatedCounterProps {
   value: number;
   durationMs?: number;
@@ -74,10 +81,10 @@ export const SectionTransition: React.FC<SectionTransitionProps> = ({
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={sectionKey}
-        initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+        initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
-        transition={{ duration: 0.24, ease: EASE_EXPO_OUT }}
+        transition={{ duration: 0.25, ease: EASE_EXPO_OUT }}
         className={className}
       >
         {children}
@@ -86,31 +93,27 @@ export const SectionTransition: React.FC<SectionTransitionProps> = ({
   );
 };
 
-interface StaggerGridProps {
+interface RevealOnScrollProps {
   children: React.ReactNode;
   className?: string;
-  staggerDelay?: number;
+  delay?: number;
+  yOffset?: number;
 }
 
-export const StaggerGrid: React.FC<StaggerGridProps> = ({
+export const RevealOnScroll: React.FC<RevealOnScrollProps> = ({
   children,
   className = '',
-  staggerDelay = 0.04,
+  delay = 0,
+  yOffset = 20,
 }) => {
   const prefersReduced = useReducedMotion();
 
   return (
     <motion.div
-      initial="hidden"
-      animate="visible"
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: prefersReduced ? 0 : staggerDelay,
-          },
-        },
-      }}
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: yOffset }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: 0.45, delay: prefersReduced ? 0 : delay, ease: EASE_EXPO_OUT }}
       className={className}
     >
       {children}
@@ -118,11 +121,54 @@ export const StaggerGrid: React.FC<StaggerGridProps> = ({
   );
 };
 
-export const SPRING_SNAPPY = {
-  type: 'spring' as const,
-  stiffness: 380,
-  damping: 28,
-  mass: 0.7,
+interface StaggerGridProps {
+  children: React.ReactNode;
+  className?: string;
+  staggerDelay?: number;
+  onViewport?: boolean;
+}
+
+export const StaggerGrid: React.FC<StaggerGridProps> = ({
+  children,
+  className = '',
+  staggerDelay = 0.05,
+  onViewport = false,
+}) => {
+  const prefersReduced = useReducedMotion();
+
+  const variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: prefersReduced ? 0 : staggerDelay,
+      },
+    },
+  };
+
+  if (onViewport) {
+    return (
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={variants}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      variants={variants}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
 };
 
 interface InteractiveCardProps {
@@ -181,11 +227,11 @@ export const StaggerItem: React.FC<StaggerItemProps> = ({ children, className = 
   return (
     <motion.div
       variants={{
-        hidden: prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 },
+        hidden: prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.32, ease: EASE_EXPO_OUT },
+          transition: { duration: 0.36, ease: EASE_EXPO_OUT },
         },
       }}
       className={className}

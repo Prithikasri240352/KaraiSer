@@ -11,7 +11,7 @@ export function getRiskColorHex(category: RiskCategory): string {
     case 'Moderate':
       return '#CA8A04';
     case 'Low':
-      return '#059669';
+      return '#14967F';
   }
 }
 
@@ -26,7 +26,7 @@ export function getRiskTextClass(category: RiskCategory, _onLight = true): strin
     case 'Moderate':
       return 'text-yellow-800';
     case 'Low':
-      return 'text-emerald-700';
+      return 'text-[#0f766e]';
   }
 }
 
@@ -39,7 +39,7 @@ export function getPriorityTextClass(level: PriorityLevel, _onLight = true): str
     case 3:
       return 'text-amber-700';
     case 4:
-      return 'text-emerald-700';
+      return 'text-[#0f766e]';
   }
 }
 
@@ -52,7 +52,7 @@ export function getPriorityBadgeClass(level: PriorityLevel): string {
     case 3:
       return 'bg-amber-50 text-amber-800 border border-amber-200';
     case 4:
-      return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+      return 'bg-[#e8f5f1] text-[#0f766e] border border-[#14967f]/25';
   }
 }
 

@@ -16,13 +16,12 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Favicon -->
     <link rel="icon" type="image/png" href="/assets/karaiser-favicon.png" />
     <link rel="apple-touch-icon" href="/assets/karaiser-favicon.png" />
 
-    <!-- PPT Reference Fonts:
+    <!-- Reference Template Fonts:
          Outfit             — bold geometric uppercase display headings
-         Plus Jakarta Sans  — clean modern product body text
+         Plus Jakarta Sans  — crisp product body & UI navigation
          JetBrains Mono     — coordinates, tabular metrics, pass IDs
     -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,21 +31,19 @@
       rel="stylesheet"
     />
 
-    <!-- Base theme: PPT crisp light mint-white with emerald accent -->
     <style>
-      html { background-color: #f4f9f6; scroll-behavior: smooth; }
+      html { background-color: #f3f9f7; scroll-behavior: smooth; }
       body {
-        background-color: #f4f9f6;
-        color: #0f1714;
+        background-color: #f3f9f7;
+        color: #0f2420;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
-      /* Prevent flash on load */
-      #root { min-height: 100vh; background-color: #f4f9f6; }
+      #root { min-height: 100vh; background-color: #f3f9f7; }
     </style>
   </head>
   <body
-    class="bg-[#f4f9f6] text-[#0f1714] antialiased selection:bg-emerald-500/20 selection:text-[#064e3b]"
+    class="bg-[#f3f9f7] text-[#0f2420] antialiased selection:bg-[#2ec4a6]/25 selection:text-[#0b3b34]"
   >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

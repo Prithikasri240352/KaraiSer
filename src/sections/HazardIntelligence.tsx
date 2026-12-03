@@ -103,24 +103,24 @@ export const HazardIntelligence: React.FC = () => {
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         <div className="xl:col-span-7 ks-glass-card overflow-hidden">
-          <div className="px-4 py-3.5 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9] space-y-3">
+          <div className="px-4 py-3.5 border-b border-[#0b3b34]/10 bg-[#f7fbf9] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
+                <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f2420]">
                   Red Zone Identification &amp; Weighted Risk Matrix
                 </h3>
-                <p className="text-xs text-[#4a5c53]">
+                <p className="text-xs text-[#5c7671]">
                   Click any habitation row to inspect factor contributions and launch evacuation actions
                 </p>
               </div>
-              <div className="text-xs text-emerald-700 font-semibold font-mono tabular-nums">
+              <div className="text-xs text-[#0f766e] font-semibold font-mono tabular-nums">
                 Red Zone Threshold: ≥ 80 / 100
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div
-                className="flex flex-wrap items-center gap-1 rounded-full bg-[#eaf4ee] p-1 border border-[#0f1714]/[0.08]"
+                className="flex flex-wrap items-center gap-1 rounded-full bg-[#e8f5f1] p-1 border border-[#0b3b34]/10"
                 role="group"
                 aria-label="Filter weighted risk matrix by risk tier"
               >
@@ -133,14 +133,14 @@ export const HazardIntelligence: React.FC = () => {
                       aria-pressed={active}
                       onClick={() => setRiskFilter(btn.id)}
                       className={`relative px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        active ? 'text-white' : 'text-[#4a5c53] hover:text-[#0f1714]'
+                        active ? 'text-white' : 'text-[#3d5752] hover:text-[#0f2420]'
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="hazard-risk-filter-pill"
                           transition={{ duration: 0.2, ease: EASE_EXPO_OUT }}
-                          className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700"
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-[#14967f] to-[#0b3b34]"
                           aria-hidden="true"
                         />
                       )}
@@ -151,7 +151,7 @@ export const HazardIntelligence: React.FC = () => {
               </div>
 
               <div className="relative w-full sm:w-52">
-                <Search className="w-3.5 h-3.5 text-[#5b6e64] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-[#5c7671] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -167,7 +167,7 @@ export const HazardIntelligence: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#0f1714]/[0.08] bg-[#f4f9f6] text-[#4a5c53]">
+                <tr className="border-b border-[#0b3b34]/10 bg-[#f3f9f7] text-[#5c7671]">
                   <th className="py-2.5 px-3 font-semibold">Habitation</th>
                   <th className="py-2.5 px-3 font-semibold text-right">Rain (mm/hr)</th>
                   <th className="py-2.5 px-3 font-semibold text-right">Depth (m)</th>
@@ -178,10 +178,10 @@ export const HazardIntelligence: React.FC = () => {
                   <th className="py-2.5 px-3 font-semibold">Priority</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#0f1714]/[0.07]">
+              <tbody className="divide-y divide-[#0b3b34]/8">
                 {filteredHabitations.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-8 text-center text-[#4a5c53]">
+                    <td colSpan={8} className="py-8 text-center text-[#5c7671]">
                       <div>No habitations match this risk filter.</div>
                       <button
                         type="button"
@@ -210,24 +210,24 @@ export const HazardIntelligence: React.FC = () => {
                             setSelectedHabitationId(hab.id);
                           }
                         }}
-                        className={`cursor-pointer transition-colors duration-150 focus:outline-none focus-visible:bg-emerald-50 ${
-                          isSelected ? 'bg-emerald-50' : 'hover:bg-[#f4f9f6]'
+                        className={`cursor-pointer transition-colors duration-150 focus:outline-none focus-visible:bg-[#e8f5f1] ${
+                          isSelected ? 'bg-[#e8f5f1]' : 'hover:bg-[#f7fbf9]'
                         }`}
                       >
                         <td className="py-2.5 px-3">
-                          <div className="font-semibold text-[#0f1714]">{hab.name}</div>
-                          <div className="text-[11px] text-[#5b6e64]">{hab.primaryWaterBody}</div>
+                          <div className="font-semibold text-[#0f2420]">{hab.name}</div>
+                          <div className="text-[11px] text-[#5c7671]">{hab.primaryWaterBody}</div>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#2d3b34]">
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#3d5752]">
                           {hab.effectiveRainfallMmHr}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#2d3b34]">
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#3d5752]">
                           {hab.effectiveFloodDepthM.toFixed(2)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#4a5c53]">
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#5c7671]">
                           {hab.elevationM.toFixed(1)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#4a5c53]">
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#5c7671]">
                           {hab.drainageCondition}/100
                         </td>
                         <td
@@ -266,20 +266,20 @@ export const HazardIntelligence: React.FC = () => {
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="text-xs text-[#47554e] font-mono">
+                      <div className="text-xs text-[#3d5752] font-mono">
                         {selectedHab.zoneCode} · Water proximity {selectedHab.waterBodyProximityKm} km
                       </div>
-                      <h3 className="font-display text-lg font-bold text-[#0f1714] mt-0.5">
+                      <h3 className="font-display text-lg font-bold text-[#0f2420] mt-0.5">
                         {selectedHab.name} Hazard Profile
                       </h3>
                     </div>
                     <div className="text-right">
-                      <div className="text-2xl font-bold font-mono tabular-nums text-[#0f1714]">
+                      <div className="text-2xl font-bold font-mono tabular-nums text-[#0f2420]">
                         <AnimatedCounter value={selectedHab.riskScore} />/100
                       </div>
                       <div
                         className={`text-xs font-semibold ${
-                          selectedHab.isRedZone ? 'text-red-700' : 'text-[#47554e]'
+                          selectedHab.isRedZone ? 'text-red-700' : 'text-[#3d5752]'
                         }`}
                       >
                         {selectedHab.riskCategory}
@@ -287,22 +287,22 @@ export const HazardIntelligence: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-3 mt-4 pt-3 border-t border-[#0f1714]/12 text-xs">
+                  <div className="grid grid-cols-3 gap-3 mt-4 pt-3 border-t border-[#0b3b34]/12 text-xs">
                     <div>
-                      <div className="text-[#47554e]">Population</div>
-                      <div className="font-mono tabular-nums text-[#0f1714] font-semibold mt-0.5">
+                      <div className="text-[#5c7671]">Population</div>
+                      <div className="font-mono tabular-nums text-[#0f2420] font-semibold mt-0.5">
                         {selectedHab.population.toLocaleString()}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#47554e]">Road Egress</div>
-                      <div className="font-mono tabular-nums text-[#0f1714] font-semibold mt-0.5">
+                      <div className="text-[#5c7671]">Road Egress</div>
+                      <div className="font-mono tabular-nums text-[#0f2420] font-semibold mt-0.5">
                         {selectedHab.effectiveRoadAccessibility}/100
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#47554e]">Recommended Shelter</div>
-                      <div className="text-emerald-700 font-semibold mt-0.5 truncate">
+                      <div className="text-[#5c7671]">Recommended Shelter</div>
+                      <div className="text-[#0f766e] font-semibold mt-0.5 truncate">
                         {selectedHab.recommendedShelterId
                           ? shelterLookup.get(selectedHab.recommendedShelterId)?.area ?? 'None'
                           : 'Blocked'}
@@ -317,28 +317,28 @@ export const HazardIntelligence: React.FC = () => {
                         layout="vertical"
                         margin={{ top: 4, right: 16, left: 20, bottom: 0 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,20,0.1)" />
-                        <XAxis type="number" domain={[0, 25]} tick={{ fill: '#47554e', fontSize: 10 }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,59,52,0.1)" />
+                        <XAxis type="number" domain={[0, 25]} tick={{ fill: '#3d5752', fontSize: 10 }} />
                         <YAxis
                           dataKey="factor"
                           type="category"
                           width={118}
-                          tick={{ fill: '#0f1714', fontSize: 10.5 }}
+                          tick={{ fill: '#0f2420', fontSize: 10.5 }}
                         />
                         <Tooltip
                           contentStyle={{
                             backgroundColor: '#ffffff',
-                            borderColor: 'rgba(5,150,105,0.28)',
+                            borderColor: 'rgba(20,150,127,0.3)',
                             borderRadius: '10px',
-                            color: '#0f1714',
-                            boxShadow: '0 8px 24px rgba(15,23,20,0.1)',
+                            color: '#0f2420',
+                            boxShadow: '0 8px 24px rgba(11,59,52,0.1)',
                             fontSize: '12px',
                           }}
                         />
                         <Bar
                           dataKey="points"
                           name="Weighted Points"
-                          fill="#059669"
+                          fill="#14967f"
                           radius={[0, 4, 4, 0]}
                         />
                       </BarChart>
@@ -346,14 +346,14 @@ export const HazardIntelligence: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-3 pt-3 border-t border-[#0f1714]/12 space-y-3">
-                  <div className="text-xs text-[#47554e]">
+                <div className="mt-3 pt-3 border-t border-[#0b3b34]/12 space-y-3">
+                  <div className="text-xs text-[#3d5752]">
                     Historical floods (10 yr):{' '}
-                    <span className="font-mono font-semibold text-[#0f1714]">
+                    <span className="font-mono font-semibold text-[#0f2420]">
                       {selectedHab.historicalFloodFrequency} events
                     </span>{' '}
                     · Density:{' '}
-                    <span className="font-mono font-semibold text-[#0f1714]">
+                    <span className="font-mono font-semibold text-[#0f2420]">
                       {selectedHab.populationDensity.toLocaleString()}/km²
                     </span>
                   </div>
@@ -382,9 +382,9 @@ export const HazardIntelligence: React.FC = () => {
                           shelterId: selectedHab.recommendedShelterId ?? undefined,
                         })
                       }
-                      className="px-3.5 py-2 rounded-full text-xs font-semibold border border-[#0f1714]/25 bg-white text-[#0f1714] hover:border-emerald-600 hover:text-emerald-800 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="ks-btn-outline px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      <QrCode className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                      <QrCode className="w-3.5 h-3.5 text-[#0f766e]" aria-hidden="true" />
                       Prepare QR Pass
                     </motion.button>
                   </div>

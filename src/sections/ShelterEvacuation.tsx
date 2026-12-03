@@ -78,7 +78,7 @@ export const ShelterEvacuation: React.FC = () => {
     <div className="space-y-6">
       <div className="ks-glass-card p-3 flex flex-wrap items-center justify-between gap-4">
         <div
-          className="flex flex-wrap items-center gap-1 rounded-full bg-[#eaf4ee] p-1 border border-[#0f1714]/[0.08]"
+          className="flex flex-wrap items-center gap-1 rounded-full bg-[#e8f5f1] p-1 border border-[#0b3b34]/10"
           role="tablist"
           aria-label="Shelter and evacuation planning modules"
         >
@@ -93,14 +93,14 @@ export const ShelterEvacuation: React.FC = () => {
                 aria-selected={isActive}
                 onClick={() => setSubTab(tab.id)}
                 className={`relative px-4 py-2 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
-                  isActive ? 'text-white' : 'text-[#4a5c53] hover:text-[#0f1714]'
+                  isActive ? 'text-white' : 'text-[#3d5752] hover:text-[#0f2420]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="shelter-subtab-pill"
                     transition={{ duration: 0.22, ease: EASE_EXPO_OUT }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700 shadow-sm"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#14967f] to-[#0b3b34] shadow-sm"
                     aria-hidden="true"
                   />
                 )}
@@ -111,9 +111,9 @@ export const ShelterEvacuation: React.FC = () => {
           })}
         </div>
 
-        <div className="text-xs text-[#4a5c53] font-mono tabular-nums pr-2">
+        <div className="text-xs text-[#5c7671] font-mono tabular-nums pr-2">
           Total Available Safe Slots:{' '}
-          <span className="text-emerald-700 font-bold">
+          <span className="text-[#0f766e] font-bold">
             <AnimatedCounter value={totalAvailableSlots} />
           </span>
         </div>
@@ -123,16 +123,16 @@ export const ShelterEvacuation: React.FC = () => {
         {subTab === 'capacity' && (
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
             <div className="xl:col-span-7 ks-glass-card overflow-hidden">
-              <div className="px-4 py-3.5 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9]">
-                <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
+              <div className="px-4 py-3.5 border-b border-[#0b3b34]/10 bg-[#f7fbf9]">
+                <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f2420]">
                   Shelter Suitability Ranking &amp; Carrying Capacity
                 </h3>
-                <p className="text-xs text-[#4a5c53] mt-0.5">
+                <p className="text-xs text-[#5c7671] mt-0.5">
                   Safe Operational Capacity = min(Physical, Water, Sanitation, Infrastructure). Click any shelter to edit facilities.
                 </p>
               </div>
 
-              <div className="divide-y divide-[#0f1714]/[0.08]">
+              <div className="divide-y divide-[#0b3b34]/10">
                 {shelters.map((sh, index) => {
                   const isSelected = sh.id === selectedShelter?.id;
                   return (
@@ -152,53 +152,58 @@ export const ShelterEvacuation: React.FC = () => {
                           setEditFeedback(null);
                         }
                       }}
-                      className={`p-4 cursor-pointer transition-colors duration-150 focus:outline-none focus-visible:bg-emerald-50 ${
-                        isSelected ? 'bg-emerald-50' : 'hover:bg-[#f7fbf9]'
+                      className={`p-4 cursor-pointer transition-colors duration-150 focus:outline-none focus-visible:bg-[#e8f5f1] ${
+                        isSelected ? 'bg-[#e8f5f1]' : 'hover:bg-[#f7fbf9]'
                       }`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <div className="text-xs text-[#5b6e64] font-mono">
-                            0{index + 1}. {sh.area} · {sh.minDistanceFromRedZoneKm} km from Red Zone
+                          <div className="flex items-center gap-2 text-xs text-[#5c7671] font-mono">
+                            <span className="px-2 py-0.5 rounded bg-[#d8efe8] text-[#0b3b34] font-bold">
+                              0{index + 1}
+                            </span>
+                            <span>
+                              {sh.area} · {sh.minDistanceFromRedZoneKm} km from Red Zone
+                            </span>
                           </div>
-                          <h4 className="font-display text-sm font-bold text-[#0f1714] mt-0.5">{sh.name}</h4>
+                          <h4 className="font-display text-sm font-bold text-[#0f2420] mt-1">{sh.name}</h4>
                         </div>
                         <div className="text-right">
-                          <div className="text-base font-semibold font-mono tabular-nums text-emerald-700">
+                          <div className="text-base font-semibold font-mono tabular-nums text-[#0f766e]">
                             {sh.suitabilityScore}/100
                           </div>
-                          <div className="text-[11px] text-[#5b6e64]">Suitability Index</div>
+                          <div className="text-[11px] text-[#5c7671]">Suitability Index</div>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3 pt-3 border-t border-[#0f1714]/[0.08] text-xs">
+                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3 pt-3 border-t border-[#0b3b34]/10 text-xs">
                         <div>
-                          <div className="text-[#5b6e64]">Physical</div>
-                          <div className="font-mono tabular-nums text-[#2d3b34] font-medium">
+                          <div className="text-[#5c7671]">Physical</div>
+                          <div className="font-mono tabular-nums text-[#3d5752] font-medium">
                             {sh.physicalCapacity.toLocaleString()}
                           </div>
                         </div>
                         <div>
-                          <div className="text-[#5b6e64]">Water Cap</div>
-                          <div className="font-mono tabular-nums text-[#2d3b34] font-medium">
+                          <div className="text-[#5c7671]">Water Cap</div>
+                          <div className="font-mono tabular-nums text-[#3d5752] font-medium">
                             {sh.waterSupportedCapacity.toLocaleString()}
                           </div>
                         </div>
                         <div>
-                          <div className="text-[#5b6e64]">Sanitation Cap</div>
-                          <div className="font-mono tabular-nums text-[#2d3b34] font-medium">
+                          <div className="text-[#5c7671]">Sanitation Cap</div>
+                          <div className="font-mono tabular-nums text-[#3d5752] font-medium">
                             {sh.sanitationSupportedCapacity.toLocaleString()}
                           </div>
                         </div>
                         <div>
-                          <div className="text-[#5b6e64]">Infra Cap</div>
-                          <div className="font-mono tabular-nums text-[#2d3b34] font-medium">
+                          <div className="text-[#5c7671]">Infra Cap</div>
+                          <div className="font-mono tabular-nums text-[#3d5752] font-medium">
                             {sh.infrastructureSupportedCapacity.toLocaleString()}
                           </div>
                         </div>
                         <div>
-                          <div className="text-[#4a5c53] font-semibold">Safe Capacity</div>
-                          <div className="font-mono tabular-nums text-[#0f1714] font-semibold">
+                          <div className="text-[#5c7671] font-semibold">Safe Capacity</div>
+                          <div className="font-mono tabular-nums text-[#0f2420] font-semibold">
                             {sh.safeOperationalCapacity.toLocaleString()} ({sh.limitingFactor})
                           </div>
                         </div>
@@ -206,26 +211,26 @@ export const ShelterEvacuation: React.FC = () => {
 
                       <div className="mt-3">
                         <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="text-[#2d3b34] font-mono tabular-nums">
+                          <span className="text-[#3d5752] font-mono tabular-nums">
                             Occupancy: {sh.currentOccupancy.toLocaleString()} /{' '}
                             {sh.safeOperationalCapacity.toLocaleString()} ({sh.occupancyPercent}%)
                           </span>
                           <span
                             className={`font-mono tabular-nums font-semibold ${
-                              sh.availableCapacity === 0 ? 'text-red-600' : 'text-emerald-700'
+                              sh.availableCapacity === 0 ? 'text-red-600' : 'text-[#0f766e]'
                             }`}
                           >
                             Available: {sh.availableCapacity.toLocaleString()}
                           </span>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-[#e4efe9] overflow-hidden">
+                        <div className="w-full h-2 rounded-full bg-[#d8efe8] overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ease-out ${
                               sh.isOverCapacity || sh.occupancyPercent >= 90
                                 ? 'bg-red-600'
                                 : sh.occupancyPercent >= 70
                                 ? 'bg-amber-500'
-                                : 'bg-emerald-600'
+                                : 'bg-[#14967f]'
                             }`}
                             style={{ width: `${Math.min(100, sh.occupancyPercent)}%` }}
                           />
@@ -253,14 +258,14 @@ export const ShelterEvacuation: React.FC = () => {
 
             {selectedShelter && (
               <div className="xl:col-span-5 ks-glass-card p-5 h-fit">
-                <div className="border-b border-[#0f1714]/[0.08] pb-3 mb-4">
-                  <div className="text-xs uppercase tracking-[0.12em] text-emerald-700 font-semibold">
+                <div className="border-b border-[#0b3b34]/10 pb-3 mb-4">
+                  <div className="text-xs uppercase tracking-[0.12em] text-[#0f766e] font-semibold">
                     Facility &amp; Occupancy Control
                   </div>
-                  <h3 className="font-display text-base font-bold text-[#0f1714] mt-0.5">
+                  <h3 className="font-display text-base font-bold text-[#0f2420] mt-0.5">
                     {selectedShelter.name}
                   </h3>
-                  <p className="text-xs text-[#4a5c53] mt-1">
+                  <p className="text-xs text-[#5c7671] mt-1">
                     Updating resources recalculates Safe Operational Capacity and prevents allocations beyond safe limits.
                   </p>
                 </div>
@@ -285,7 +290,7 @@ export const ShelterEvacuation: React.FC = () => {
                 <div className="space-y-4 text-xs">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="shl-physical-cap" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="shl-physical-cap" className="block text-[#3d5752] font-medium mb-1">
                         Physical Capacity (beds)
                       </label>
                       <input
@@ -304,7 +309,7 @@ export const ShelterEvacuation: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label htmlFor="shl-infra-cap" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="shl-infra-cap" className="block text-[#3d5752] font-medium mb-1">
                         Infrastructure Capacity
                       </label>
                       <input
@@ -326,7 +331,7 @@ export const ShelterEvacuation: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="shl-water-supply" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="shl-water-supply" className="block text-[#3d5752] font-medium mb-1">
                         Water Supply (Litres/day)
                       </label>
                       <input
@@ -345,7 +350,7 @@ export const ShelterEvacuation: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label htmlFor="shl-sanitation-units" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="shl-sanitation-units" className="block text-[#3d5752] font-medium mb-1">
                         Sanitation Units
                       </label>
                       <input
@@ -367,10 +372,10 @@ export const ShelterEvacuation: React.FC = () => {
 
                   <div>
                     <div className="flex justify-between mb-1">
-                      <label htmlFor="shl-occupancy" className="text-[#2d3b34] font-medium">
+                      <label htmlFor="shl-occupancy" className="text-[#3d5752] font-medium">
                         Current Occupancy (capped at Safe Capacity {selectedShelter.safeOperationalCapacity})
                       </label>
-                      <span className="font-mono font-semibold text-[#0f1714] tabular-nums">
+                      <span className="font-mono font-semibold text-[#0f2420] tabular-nums">
                         {selectedShelter.currentOccupancy.toLocaleString()}
                       </span>
                     </div>
@@ -388,7 +393,7 @@ export const ShelterEvacuation: React.FC = () => {
 
                   <div className="grid grid-cols-3 gap-3">
                     <div>
-                      <label htmlFor="shl-water-status" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="shl-water-status" className="block text-[#3d5752] font-medium mb-1">
                         Water Status
                       </label>
                       <select
@@ -407,7 +412,7 @@ export const ShelterEvacuation: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="shl-sanitation-status" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="shl-sanitation-status" className="block text-[#3d5752] font-medium mb-1">
                         Sanitation Status
                       </label>
                       <select
@@ -426,7 +431,7 @@ export const ShelterEvacuation: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="shl-power-status" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="shl-power-status" className="block text-[#3d5752] font-medium mb-1">
                         Power Status
                       </label>
                       <select
@@ -448,7 +453,7 @@ export const ShelterEvacuation: React.FC = () => {
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="shl-food-days" className="block text-[#2d3b34] font-medium mb-1">
+                      <label htmlFor="shl-food-days" className="block text-[#3d5752] font-medium mb-1">
                         Food Reserves (Days)
                       </label>
                       <input
@@ -466,7 +471,7 @@ export const ShelterEvacuation: React.FC = () => {
                       />
                     </div>
                     <div className="flex items-end pb-1">
-                      <label htmlFor="shl-medical" className="flex items-center gap-2 cursor-pointer text-[#2d3b34] font-medium">
+                      <label htmlFor="shl-medical" className="flex items-center gap-2 cursor-pointer text-[#3d5752] font-medium">
                         <input
                           id="shl-medical"
                           type="checkbox"
@@ -476,14 +481,14 @@ export const ShelterEvacuation: React.FC = () => {
                               healthcareAvailable: e.target.checked,
                             })
                           }
-                          className="accent-emerald-600 w-4 h-4 rounded"
+                          className="accent-[#14967f] w-4 h-4 rounded"
                         />
                         Onsite Medical &amp; Triage Unit
                       </label>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[#0f1714]/[0.08] flex flex-wrap items-center gap-2">
+                  <div className="pt-3 border-t border-[#0b3b34]/10 flex flex-wrap items-center gap-2">
                     <motion.button
                       type="button"
                       whileHover={{ scale: 1.02 }}
@@ -506,7 +511,7 @@ export const ShelterEvacuation: React.FC = () => {
                       }
                       className="ks-btn-outline px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      <QrCode className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                      <QrCode className="w-3.5 h-3.5 text-[#0f766e]" aria-hidden="true" />
                       Prepare QR for Shelter
                     </motion.button>
                   </div>
@@ -521,7 +526,7 @@ export const ShelterEvacuation: React.FC = () => {
             <div className="ks-glass-card p-4">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                 <div>
-                  <label htmlFor="route-origin" className="block text-xs text-[#2d3b34] font-medium mb-1">
+                  <label htmlFor="route-origin" className="block text-xs text-[#3d5752] font-medium mb-1">
                     Origin Habitation
                   </label>
                   <select
@@ -538,7 +543,7 @@ export const ShelterEvacuation: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="route-dest" className="block text-xs text-[#2d3b34] font-medium mb-1">
+                  <label htmlFor="route-dest" className="block text-xs text-[#3d5752] font-medium mb-1">
                     Destination Shelter
                   </label>
                   <select
@@ -611,16 +616,16 @@ export const ShelterEvacuation: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.18 }}
-                    className="mt-3 px-3.5 py-2 rounded-xl border border-emerald-600/25 bg-emerald-50 text-xs text-emerald-900 flex items-center justify-between gap-2"
+                    className="mt-3 px-3.5 py-2 rounded-xl border border-[#14967f]/25 bg-[#e8f5f1] text-xs text-[#0b3b34] flex items-center justify-between gap-2"
                   >
                     <span className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0f766e] shrink-0" aria-hidden="true" />
                       {routeFeedback}
                     </span>
                     <button
                       type="button"
                       onClick={() => setRouteFeedback(null)}
-                      className="text-[11px] text-[#4a5c53] hover:text-[#0f1714] cursor-pointer"
+                      className="text-[11px] text-[#5c7671] hover:text-[#0f2420] cursor-pointer"
                     >
                       Dismiss
                     </button>
@@ -633,32 +638,32 @@ export const ShelterEvacuation: React.FC = () => {
               <div className="xl:col-span-5 space-y-4">
                 <div className="ks-glass-card ks-card-interactive p-4">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f1714]">
+                    <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f2420]">
                       A* Weighted Graph Route
                     </h4>
-                    <span className="text-xs font-mono font-semibold text-emerald-700">
+                    <span className="text-xs font-mono font-semibold text-[#0f766e]">
                       {activeAStarRoute.found ? `Cost ${activeAStarRoute.totalCost}` : 'Disconnected'}
                     </span>
                   </div>
-                  <p className="text-xs text-[#2d3b34] mt-1.5">{activeAStarRoute.summary}</p>
+                  <p className="text-xs text-[#3d5752] mt-1.5">{activeAStarRoute.summary}</p>
                   {activeAStarRoute.found && (
-                    <div className="mt-3 pt-3 border-t border-[#0f1714]/[0.08] text-xs space-y-2">
+                    <div className="mt-3 pt-3 border-t border-[#0b3b34]/10 text-xs space-y-2">
                       <div className="flex justify-between">
-                        <span className="text-[#4a5c53]">Distance / Travel Time</span>
-                        <span className="font-mono tabular-nums font-semibold text-[#0f1714]">
+                        <span className="text-[#5c7671]">Distance / Travel Time</span>
+                        <span className="font-mono tabular-nums font-semibold text-[#0f2420]">
                           {activeAStarRoute.totalDistanceKm} km · {activeAStarRoute.totalTravelTimeMin}{' '}
                           min
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#4a5c53]">Average Corridor Flood Risk</span>
+                        <span className="text-[#5c7671]">Average Corridor Flood Risk</span>
                         <span className="font-mono tabular-nums font-semibold text-amber-700">
                           {Math.round(activeAStarRoute.averageFloodRisk * 100)}%
                         </span>
                       </div>
-                      <div className="text-[#4a5c53] pt-1">
+                      <div className="text-[#5c7671] pt-1">
                         Path:{' '}
-                        <span className="text-emerald-700 font-medium">
+                        <span className="text-[#0f766e] font-medium">
                           {activeAStarRoute.pathNodeIds
                             .map((id) => nodeMap.get(id)?.name ?? id)
                             .join(' → ')}
@@ -677,7 +682,7 @@ export const ShelterEvacuation: React.FC = () => {
                           }
                           className="ks-btn-outline px-3 py-1.5 text-[11px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                         >
-                          <QrCode className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                          <QrCode className="w-3.5 h-3.5 text-[#0f766e]" aria-hidden="true" />
                           Prepare QR Pass for This Corridor
                         </motion.button>
                       </div>
@@ -693,36 +698,36 @@ export const ShelterEvacuation: React.FC = () => {
                     className="ks-glass-card ks-card-interactive p-4"
                   >
                     <div className="flex items-center justify-between">
-                      <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f1714]">
+                      <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f2420]">
                         D* Lite Incremental Replanning
                       </h4>
-                      <span className="text-xs font-mono font-semibold text-emerald-700 tabular-nums">
+                      <span className="text-xs font-mono font-semibold text-[#0f766e] tabular-nums">
                         km = {dStarComparison.kmValue}
                       </span>
                     </div>
-                    <p className="text-xs text-[#2d3b34] mt-1.5">
+                    <p className="text-xs text-[#3d5752] mt-1.5">
                       {dStarComparison.replanSummary}
                     </p>
 
-                    <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-[#0f1714]/[0.08] text-xs">
+                    <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-[#0b3b34]/10 text-xs">
                       <div>
-                        <div className="text-[#4a5c53]">Updated Graph Vertices</div>
-                        <div className="font-mono tabular-nums text-[#0f1714] font-semibold">
+                        <div className="text-[#5c7671]">Updated Graph Vertices</div>
+                        <div className="font-mono tabular-nums text-[#0f2420] font-semibold">
                           {dStarComparison.verticesUpdated}
                         </div>
                       </div>
                       <div>
-                        <div className="text-[#4a5c53]">Reused Intact Vertices</div>
-                        <div className="font-mono tabular-nums text-emerald-700 font-semibold">
+                        <div className="text-[#5c7671]">Reused Intact Vertices</div>
+                        <div className="font-mono tabular-nums text-[#0f766e] font-semibold">
                           {dStarComparison.reusedVertices}
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-3 pt-3 border-t border-[#0f1714]/[0.08] space-y-2 text-xs">
+                    <div className="mt-3 pt-3 border-t border-[#0b3b34]/10 space-y-2 text-xs">
                       <div>
-                        <span className="text-[#0f1714] font-semibold">Baseline Old Route: </span>
-                        <span className="text-[#4a5c53]">
+                        <span className="text-[#0f2420] font-semibold">Baseline Old Route: </span>
+                        <span className="text-[#5c7671]">
                           {dStarComparison.oldRoute.found
                             ? `${dStarComparison.oldRoute.pathNodeIds
                                 .map((id) => nodeMap.get(id)?.name ?? id)
@@ -733,8 +738,8 @@ export const ShelterEvacuation: React.FC = () => {
                         </span>
                       </div>
                       <div>
-                        <span className="text-emerald-700 font-semibold">Replanned New Route: </span>
-                        <span className="text-[#2d3b34]">
+                        <span className="text-[#0f766e] font-semibold">Replanned New Route: </span>
+                        <span className="text-[#3d5752]">
                           {dStarComparison.newRoute.found
                             ? `${dStarComparison.newRoute.pathNodeIds
                                 .map((id) => nodeMap.get(id)?.name ?? id)
@@ -763,17 +768,17 @@ export const ShelterEvacuation: React.FC = () => {
             </div>
 
             <div className="ks-glass-card overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-4 py-3 border-b border-[#0b3b34]/10 bg-[#f7fbf9] flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f1714]">
+                  <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f2420]">
                     Chennai Arterial Road Graph ({evaluatedRoads.length} Segments)
                   </h4>
-                  <p className="text-xs text-[#4a5c53]">
+                  <p className="text-xs text-[#5c7671]">
                     Toggle individual road segments to observe dynamic D* Lite route repair and MCMF reallocation
                   </p>
                 </div>
                 <div
-                  className="flex items-center gap-1 rounded-full bg-[#eaf4ee] p-1 border border-[#0f1714]/[0.08]"
+                  className="flex items-center gap-1 rounded-full bg-[#e8f5f1] p-1 border border-[#0b3b34]/10"
                   role="group"
                   aria-label="Filter arterial road segments"
                 >
@@ -782,14 +787,14 @@ export const ShelterEvacuation: React.FC = () => {
                     aria-pressed={roadFilter === 'all'}
                     onClick={() => setRoadFilter('all')}
                     className={`relative px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                      roadFilter === 'all' ? 'text-white' : 'text-[#4a5c53] hover:text-[#0f1714]'
+                      roadFilter === 'all' ? 'text-white' : 'text-[#3d5752] hover:text-[#0f2420]'
                     }`}
                   >
                     {roadFilter === 'all' && (
                       <motion.span
                         layoutId="road-filter-pill"
                         transition={{ duration: 0.2, ease: EASE_EXPO_OUT }}
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700"
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#14967f] to-[#0b3b34]"
                         aria-hidden="true"
                       />
                     )}
@@ -800,7 +805,7 @@ export const ShelterEvacuation: React.FC = () => {
                     aria-pressed={roadFilter === 'blocked'}
                     onClick={() => setRoadFilter('blocked')}
                     className={`relative px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                      roadFilter === 'blocked' ? 'text-white' : 'text-[#4a5c53] hover:text-[#0f1714]'
+                      roadFilter === 'blocked' ? 'text-white' : 'text-[#3d5752] hover:text-[#0f2420]'
                     }`}
                   >
                     {roadFilter === 'blocked' && (
@@ -820,7 +825,7 @@ export const ShelterEvacuation: React.FC = () => {
 
               <div className="max-h-72 overflow-y-auto">
                 <table className="w-full text-left border-collapse text-xs">
-                  <thead className="sticky top-0 bg-[#f4f9f6] border-b border-[#0f1714]/[0.08] text-[#4a5c53]">
+                  <thead className="sticky top-0 bg-[#f3f9f7] border-b border-[#0b3b34]/10 text-[#5c7671]">
                     <tr>
                       <th className="py-2 px-3 font-semibold">Corridor</th>
                       <th className="py-2 px-3 font-semibold">Endpoints</th>
@@ -830,19 +835,19 @@ export const ShelterEvacuation: React.FC = () => {
                       <th className="py-2 px-3 font-semibold text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#0f1714]/[0.07]">
+                  <tbody className="divide-y divide-[#0b3b34]/8">
                     {evaluatedRoads
                       .filter((r) => (roadFilter === 'blocked' ? r.isBlocked : true))
                       .map((road) => (
                         <tr key={road.id} className="hover:bg-[#f7fbf9] transition-colors">
-                          <td className="py-2 px-3 font-semibold text-[#0f1714]">{road.name}</td>
-                          <td className="py-2 px-3 text-[#4a5c53]">
+                          <td className="py-2 px-3 font-semibold text-[#0f2420]">{road.name}</td>
+                          <td className="py-2 px-3 text-[#5c7671]">
                             {nodeMap.get(road.from)?.name} ↔ {nodeMap.get(road.to)?.name}
                           </td>
-                          <td className="py-2 px-3 text-right font-mono tabular-nums text-[#2d3b34]">
+                          <td className="py-2 px-3 text-right font-mono tabular-nums text-[#3d5752]">
                             {road.distanceKm.toFixed(1)}
                           </td>
-                          <td className="py-2 px-3 text-right font-mono tabular-nums text-[#2d3b34]">
+                          <td className="py-2 px-3 text-right font-mono tabular-nums text-[#3d5752]">
                             {Math.round(road.floodRiskPenalty * 100)}%
                           </td>
                           <td
@@ -851,7 +856,7 @@ export const ShelterEvacuation: React.FC = () => {
                                 ? 'text-red-600'
                                 : road.safetyLabel === 'Caution'
                                 ? 'text-amber-700'
-                                : 'text-emerald-700'
+                                : 'text-[#0f766e]'
                             }`}
                           >
                             {road.safetyLabel}
@@ -862,7 +867,7 @@ export const ShelterEvacuation: React.FC = () => {
                               onClick={() => toggleRoadBlockage(road.id)}
                               className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition-colors whitespace-nowrap active:scale-95 cursor-pointer ${
                                 blockedEdgeIds.includes(road.id)
-                                  ? 'border-emerald-600/35 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                                  ? 'border-[#14967f]/35 bg-[#e8f5f1] text-[#0f766e] hover:bg-[#d8efe8]'
                                   : 'border-red-300 bg-red-50 text-red-700 hover:bg-red-100'
                               }`}
                             >
@@ -883,10 +888,10 @@ export const ShelterEvacuation: React.FC = () => {
             <div className="ks-glass-card p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f1714]">
+                  <h3 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f2420]">
                     Min-Cost Max-Flow Evacuation Allocation Network
                   </h3>
-                  <p className="text-xs text-[#4a5c53] mt-0.5">
+                  <p className="text-xs text-[#5c7671] mt-0.5">
                     Source → Habitation → Shelter → Sink flow optimization respecting Priority 1–4 weights, blocked corridors, and strict Safe Operational Capacity caps.
                   </p>
                 </div>
@@ -913,16 +918,16 @@ export const ShelterEvacuation: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.18 }}
-                    className="px-3.5 py-2 rounded-xl border border-emerald-600/25 bg-emerald-50 text-xs text-emerald-900 flex items-center justify-between gap-2"
+                    className="px-3.5 py-2 rounded-xl border border-[#14967f]/25 bg-[#e8f5f1] text-xs text-[#0b3b34] flex items-center justify-between gap-2"
                   >
                     <span className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0f766e] shrink-0" aria-hidden="true" />
                       {mcmfFeedback}
                     </span>
                     <button
                       type="button"
                       onClick={() => setMcmfFeedback(null)}
-                      className="text-[11px] text-[#4a5c53] hover:text-[#0f1714] cursor-pointer"
+                      className="text-[11px] text-[#5c7671] hover:text-[#0f2420] cursor-pointer"
                     >
                       Dismiss
                     </button>
@@ -934,26 +939,26 @@ export const ShelterEvacuation: React.FC = () => {
             <StaggerGrid className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <StaggerItem>
                 <div className="ks-glass-card ks-card-interactive p-4 h-full">
-                  <div className="text-xs text-[#4a5c53] font-medium">Total Relocation Demand</div>
-                  <div className="text-xl font-semibold font-mono tabular-nums text-[#0f1714] mt-1">
+                  <div className="text-xs text-[#5c7671] font-medium">Total Relocation Demand</div>
+                  <div className="text-xl font-semibold font-mono tabular-nums text-[#0f2420] mt-1">
                     <AnimatedCounter value={mcmfResult.totalDemand} />
                   </div>
                 </div>
               </StaggerItem>
               <StaggerItem>
                 <div className="ks-glass-card ks-card-interactive p-4 h-full">
-                  <div className="text-xs text-[#4a5c53] font-medium">Safely Allocated (Max-Flow)</div>
-                  <div className="text-xl font-semibold font-mono tabular-nums text-emerald-700 mt-1">
+                  <div className="text-xs text-[#5c7671] font-medium">Safely Allocated (Max-Flow)</div>
+                  <div className="text-xl font-semibold font-mono tabular-nums text-[#0f766e] mt-1">
                     <AnimatedCounter value={mcmfResult.totalAllocated} />
                   </div>
                 </div>
               </StaggerItem>
               <StaggerItem>
                 <div className="ks-glass-card ks-card-interactive p-4 h-full">
-                  <div className="text-xs text-[#4a5c53] font-medium">Unallocated Remainder</div>
+                  <div className="text-xs text-[#5c7671] font-medium">Unallocated Remainder</div>
                   <div
                     className={`text-xl font-semibold font-mono tabular-nums mt-1 ${
-                      mcmfResult.totalUnallocated > 0 ? 'text-amber-700' : 'text-emerald-700'
+                      mcmfResult.totalUnallocated > 0 ? 'text-amber-700' : 'text-[#0f766e]'
                     }`}
                   >
                     <AnimatedCounter value={mcmfResult.totalUnallocated} />
@@ -961,10 +966,10 @@ export const ShelterEvacuation: React.FC = () => {
                 </div>
               </StaggerItem>
               <StaggerItem>
-                <div className="ks-cream ks-card-interactive p-4 h-full">
-                  <div className="text-xs text-[#47554e] font-medium">Capacity Compliance</div>
-                  <div className="text-sm font-semibold text-[#0f1714] mt-2 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                <div className="ks-mint-panel ks-card-interactive p-4 h-full">
+                  <div className="text-xs text-[#3d5752] font-medium">Capacity Compliance</div>
+                  <div className="text-sm font-semibold text-[#0f2420] mt-2 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#0f766e]" />
                     0 Shelters Over Capacity
                   </div>
                 </div>
@@ -972,15 +977,15 @@ export const ShelterEvacuation: React.FC = () => {
             </StaggerGrid>
 
             <div className="ks-glass-card overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9]">
-                <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f1714]">
+              <div className="px-4 py-3 border-b border-[#0b3b34]/10 bg-[#f7fbf9]">
+                <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f2420]">
                   Computed Habitation-to-Shelter Allocation Flows
                 </h4>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-[#0f1714]/[0.08] bg-[#f4f9f6] text-[#4a5c53]">
+                    <tr className="border-b border-[#0b3b34]/10 bg-[#f3f9f7] text-[#5c7671]">
                       <th className="py-2.5 px-3 font-semibold">Habitation</th>
                       <th className="py-2.5 px-3 font-semibold">Priority</th>
                       <th className="py-2.5 px-3 font-semibold">Assigned Shelter</th>
@@ -990,17 +995,17 @@ export const ShelterEvacuation: React.FC = () => {
                       <th className="py-2.5 px-3 font-semibold text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#0f1714]/[0.07]">
+                  <tbody className="divide-y divide-[#0b3b34]/8">
                     {mcmfResult.allocations.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="py-6 text-center text-[#4a5c53]">
+                        <td colSpan={7} className="py-6 text-center text-[#5c7671]">
                           No feasible evacuation allocations under current demand or blocked road state.
                         </td>
                       </tr>
                     ) : (
                       mcmfResult.allocations.map((flow, idx) => (
                         <tr key={idx} className="hover:bg-[#f7fbf9] transition-colors">
-                          <td className="py-2.5 px-3 font-semibold text-[#0f1714]">
+                          <td className="py-2.5 px-3 font-semibold text-[#0f2420]">
                             {flow.habitationName}
                           </td>
                           <td
@@ -1010,14 +1015,14 @@ export const ShelterEvacuation: React.FC = () => {
                           >
                             {getPriorityShortLabel(flow.priorityLevel)}
                           </td>
-                          <td className="py-2.5 px-3 text-[#2d3b34]">{flow.shelterName}</td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-emerald-700 font-semibold">
+                          <td className="py-2.5 px-3 text-[#3d5752]">{flow.shelterName}</td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#0f766e] font-semibold">
                             {flow.allocatedCount.toLocaleString()}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#4a5c53]">
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#5c7671]">
                             {flow.routeDistanceKm} km
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#4a5c53]">
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#5c7671]">
                             {flow.routeCost}
                           </td>
                           <td className="py-2.5 px-3 text-right">
@@ -1029,7 +1034,7 @@ export const ShelterEvacuation: React.FC = () => {
                                   shelterId: flow.shelterId,
                                 })
                               }
-                              className="px-2.5 py-1 rounded-full border border-emerald-600/35 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap active:scale-95 transition-all cursor-pointer"
+                              className="px-2.5 py-1 rounded-full border border-[#14967f]/35 bg-[#e8f5f1] text-[#0f766e] hover:bg-[#d8efe8] text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap active:scale-95 transition-all cursor-pointer"
                             >
                               <QrCode className="w-3 h-3" aria-hidden="true" />
                               Prepare QR
@@ -1045,49 +1050,49 @@ export const ShelterEvacuation: React.FC = () => {
 
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
               <div className="ks-glass-card overflow-hidden">
-                <div className="px-4 py-3 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9]">
-                  <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f1714]">
+                <div className="px-4 py-3 border-b border-[#0b3b34]/10 bg-[#f7fbf9]">
+                  <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f2420]">
                     Habitation Coverage &amp; Unallocated Reasons
                   </h4>
                 </div>
-                <div className="divide-y divide-[#0f1714]/[0.07] text-xs">
+                <div className="divide-y divide-[#0b3b34]/8 text-xs">
                   {mcmfResult.habitationSummaries.map((hs) => (
                     <div key={hs.habitationId} className="p-3.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[#0f1714]">
+                        <span className="font-semibold text-[#0f2420]">
                           {hs.habitationName}{' '}
                           <span className={`ml-1 ${getPriorityTextClass(hs.priorityLevel)}`}>
                             ({getPriorityShortLabel(hs.priorityLevel)})
                           </span>
                         </span>
-                        <span className="font-mono tabular-nums text-[#2d3b34]">
+                        <span className="font-mono tabular-nums text-[#3d5752]">
                           Allocated {hs.allocated.toLocaleString()} / {hs.demand.toLocaleString()} ·
                           Remaining{' '}
                           <span
                             className={
-                              hs.remaining > 0 ? 'text-amber-700 font-semibold' : 'text-emerald-700 font-semibold'
+                              hs.remaining > 0 ? 'text-amber-700 font-semibold' : 'text-[#0f766e] font-semibold'
                             }
                           >
                             {hs.remaining.toLocaleString()}
                           </span>
                         </span>
                       </div>
-                      <p className="text-[#4a5c53] mt-1">{hs.unallocatedReason}</p>
+                      <p className="text-[#5c7671] mt-1">{hs.unallocatedReason}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div className="ks-glass-card overflow-hidden">
-                <div className="px-4 py-3 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9]">
-                  <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f1714]">
+                <div className="px-4 py-3 border-b border-[#0b3b34]/10 bg-[#f7fbf9]">
+                  <h4 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#0f2420]">
                     Shelter Capacity Integrity Check
                   </h4>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-[#0f1714]/[0.08] bg-[#f4f9f6] text-[#4a5c53]">
+                      <tr className="border-b border-[#0b3b34]/10 bg-[#f3f9f7] text-[#5c7671]">
                         <th className="py-2.5 px-3 font-semibold">Shelter</th>
                         <th className="py-2.5 px-3 font-semibold text-right">Safe Cap</th>
                         <th className="py-2.5 px-3 font-semibold text-right">Before</th>
@@ -1096,23 +1101,23 @@ export const ShelterEvacuation: React.FC = () => {
                         <th className="py-2.5 px-3 font-semibold text-right">Free</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#0f1714]/[0.07]">
+                    <tbody className="divide-y divide-[#0b3b34]/8">
                       {mcmfResult.shelterSummaries.map((ss) => (
                         <tr key={ss.shelterId}>
-                          <td className="py-2.5 px-3 font-medium text-[#2d3b34]">{ss.shelterName}</td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#0f1714]">
+                          <td className="py-2.5 px-3 font-medium text-[#3d5752]">{ss.shelterName}</td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#0f2420]">
                             {ss.safeCapacity.toLocaleString()}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#4a5c53]">
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#5c7671]">
                             {ss.beforeOccupancy.toLocaleString()}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-emerald-700 font-semibold">
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#0f766e] font-semibold">
                             +{ss.newlyAllocated.toLocaleString()}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#0f1714] font-semibold">
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#0f2420] font-semibold">
                             {ss.afterOccupancy.toLocaleString()}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#2d3b34]">
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#3d5752]">
                             {ss.remainingCapacity.toLocaleString()}
                           </td>
                         </tr>

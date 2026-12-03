@@ -49,7 +49,7 @@ export const SimulationBar: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h3 className="text-sm font-bold uppercase tracking-[0.06em] text-[#0f1714]">
+            <h3 className="text-sm font-bold uppercase tracking-[0.06em] text-[#0f2420]">
               Rainfall &amp; Inundation Simulation Controls
             </h3>
             <span
@@ -58,13 +58,13 @@ export const SimulationBar: React.FC = () => {
                   ? 'text-red-600'
                   : redZoneCount > 0
                   ? 'text-amber-700'
-                  : 'text-emerald-700'
+                  : 'text-[#0f766e]'
               }`}
             >
               · {redZoneCount} Active Red Zone{redZoneCount === 1 ? '' : 's'}
             </span>
           </div>
-          <p className="text-xs text-[#4a5c53] mt-0.5">
+          <p className="text-xs text-[#5c7671] mt-0.5">
             Adjusting conditions recalculates Red Zones, vulnerability, relocation priority, road risk, and shelter recommendations.
           </p>
         </div>
@@ -121,11 +121,11 @@ export const SimulationBar: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="group">
           <div className="flex items-center justify-between text-xs mb-1.5">
-            <label htmlFor="sim-rainfall-mult" className="text-[#2d3b34] font-medium flex items-center gap-1.5 cursor-pointer">
-              <CloudRain className="w-3.5 h-3.5 text-emerald-600 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+            <label htmlFor="sim-rainfall-mult" className="text-[#3d5752] font-medium flex items-center gap-1.5 cursor-pointer">
+              <CloudRain className="w-3.5 h-3.5 text-[#14967f] transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
               Rainfall Intensity Multiplier
             </label>
-            <span className="font-mono text-[#0f1714] font-semibold tabular-nums">
+            <span className="font-mono text-[#0f2420] font-semibold tabular-nums">
               {simControls.rainfallMultiplier.toFixed(2)}x
             </span>
           </div>
@@ -142,9 +142,9 @@ export const SimulationBar: React.FC = () => {
                 rainfallMultiplier: parseFloat(e.target.value),
               }))
             }
-            className="w-full accent-emerald-600 cursor-pointer"
+            className="w-full accent-[#14967f] cursor-pointer"
           />
-          <div className="flex justify-between text-[11px] text-[#5b6e64] mt-1 font-mono tabular-nums">
+          <div className="flex justify-between text-[11px] text-[#5c7671] mt-1 font-mono tabular-nums">
             <span>0.5x</span>
             <span>1.0x Base</span>
             <span>2.2x</span>
@@ -153,11 +153,11 @@ export const SimulationBar: React.FC = () => {
 
         <div className="group">
           <div className="flex items-center justify-between text-xs mb-1.5">
-            <label htmlFor="sim-rainfall-offset" className="text-[#2d3b34] font-medium flex items-center gap-1.5 cursor-pointer">
-              <CloudRain className="w-3.5 h-3.5 text-emerald-600 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+            <label htmlFor="sim-rainfall-offset" className="text-[#3d5752] font-medium flex items-center gap-1.5 cursor-pointer">
+              <CloudRain className="w-3.5 h-3.5 text-[#14967f] transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
               Rainfall Anomaly Offset
             </label>
-            <span className="font-mono text-[#0f1714] font-semibold tabular-nums">
+            <span className="font-mono text-[#0f2420] font-semibold tabular-nums">
               {simControls.additionalRainfallMmHr >= 0 ? '+' : ''}
               {simControls.additionalRainfallMmHr} mm/hr
             </span>
@@ -175,9 +175,9 @@ export const SimulationBar: React.FC = () => {
                 additionalRainfallMmHr: parseInt(e.target.value, 10),
               }))
             }
-            className="w-full accent-emerald-600 cursor-pointer"
+            className="w-full accent-[#14967f] cursor-pointer"
           />
-          <div className="flex justify-between text-[11px] text-[#5b6e64] mt-1 font-mono tabular-nums">
+          <div className="flex justify-between text-[11px] text-[#5c7671] mt-1 font-mono tabular-nums">
             <span>-30 mm/hr</span>
             <span>0</span>
             <span>+90 mm/hr</span>
@@ -186,11 +186,11 @@ export const SimulationBar: React.FC = () => {
 
         <div className="group">
           <div className="flex items-center justify-between text-xs mb-1.5">
-            <label htmlFor="sim-flood-depth" className="text-[#2d3b34] font-medium flex items-center gap-1.5 cursor-pointer">
-              <Waves className="w-3.5 h-3.5 text-emerald-600 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+            <label htmlFor="sim-flood-depth" className="text-[#3d5752] font-medium flex items-center gap-1.5 cursor-pointer">
+              <Waves className="w-3.5 h-3.5 text-[#14967f] transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
               Flood Depth Surge Offset
             </label>
-            <span className="font-mono text-[#0f1714] font-semibold tabular-nums">
+            <span className="font-mono text-[#0f2420] font-semibold tabular-nums">
               {simControls.additionalFloodDepthM >= 0 ? '+' : ''}
               {simControls.additionalFloodDepthM.toFixed(2)} m
             </span>
@@ -208,9 +208,9 @@ export const SimulationBar: React.FC = () => {
                 additionalFloodDepthM: parseFloat(e.target.value),
               }))
             }
-            className="w-full accent-emerald-600 cursor-pointer"
+            className="w-full accent-[#14967f] cursor-pointer"
           />
-          <div className="flex justify-between text-[11px] text-[#5b6e64] mt-1 font-mono tabular-nums">
+          <div className="flex justify-between text-[11px] text-[#5c7671] mt-1 font-mono tabular-nums">
             <span>-0.40 m</span>
             <span>0.00 m</span>
             <span>+1.50 m</span>

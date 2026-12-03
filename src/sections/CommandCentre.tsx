@@ -67,7 +67,7 @@ export const CommandCentre: React.FC = () => {
       { label: 'Very High', fill: '#F97316' },
       { label: 'High', fill: '#F59E0B' },
       { label: 'Moderate', fill: '#EAB308' },
-      { label: 'Low', fill: '#10B981' },
+      { label: 'Low', fill: '#14967F' },
     ];
     return cats.map((c) => ({
       category: c.label === 'Critical / Red Zone' ? 'Red Zone' : c.label,
@@ -112,20 +112,20 @@ export const CommandCentre: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Interactive Staggered KPI Strip — click any KPI card to drill into its module */}
+      {/* Interactive Staggered KPI Strip — Reference Mint-Ice + White + Pine-Teal Featured Card */}
       <StaggerGrid className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">
         <StaggerItem>
           <InteractiveCard
             onClick={() => setActiveSection('hazard-intelligence')}
-            className="ks-cream p-4 h-full block"
+            className="ks-mint-panel p-4 h-full block"
           >
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#47554e] font-semibold">
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#3d5752] font-semibold">
               Monitored Zones
             </div>
-            <div className="text-2xl font-bold text-[#0f1714] font-mono tabular-nums mt-1.5">
+            <div className="text-2xl font-bold text-[#0f2420] font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.totalHabitations} />
             </div>
-            <div className="text-[11px] text-[#47554e] mt-1">Chennai District →</div>
+            <div className="text-[11px] text-[#0f766e] font-medium mt-1">Chennai District →</div>
           </InteractiveCard>
         </StaggerItem>
 
@@ -134,17 +134,17 @@ export const CommandCentre: React.FC = () => {
             onClick={() => setActiveSection('hazard-intelligence')}
             className="ks-glass-card p-4 h-full block"
           >
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#4a5c53] font-semibold">
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#5c7671] font-semibold">
               Critical Red Zones
             </div>
             <div
               className={`text-2xl font-bold font-mono tabular-nums mt-1.5 ${
-                metrics.criticalRedZones > 0 ? 'text-red-600' : 'text-emerald-700'
+                metrics.criticalRedZones > 0 ? 'text-red-600' : 'text-[#0f766e]'
               }`}
             >
               <AnimatedCounter value={metrics.criticalRedZones} />
             </div>
-            <div className="text-[11px] text-[#5b6e64] mt-1">Risk Score 80–100</div>
+            <div className="text-[11px] text-[#5c7671] mt-1">Risk Score 80–100</div>
           </InteractiveCard>
         </StaggerItem>
 
@@ -153,13 +153,13 @@ export const CommandCentre: React.FC = () => {
             onClick={() => setActiveSection('relocation-assessment')}
             className="ks-glass-card p-4 h-full block"
           >
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#4a5c53] font-semibold">
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#5c7671] font-semibold">
               Exposed Population
             </div>
-            <div className="text-2xl font-bold text-[#0f1714] font-mono tabular-nums mt-1.5">
+            <div className="text-2xl font-bold text-[#0f2420] font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.exposedPopulation} />
             </div>
-            <div className="text-[11px] text-[#5b6e64] mt-1">High to Critical Zones</div>
+            <div className="text-[11px] text-[#5c7671] mt-1">High to Critical Zones</div>
           </InteractiveCard>
         </StaggerItem>
 
@@ -168,13 +168,13 @@ export const CommandCentre: React.FC = () => {
             onClick={() => setActiveSection('relocation-assessment')}
             className="ks-glass-card p-4 h-full block"
           >
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#4a5c53] font-semibold">
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#5c7671] font-semibold">
               Immediate Evacuees
             </div>
             <div className="text-2xl font-bold text-red-600 font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.immediateRelocationPop} />
             </div>
-            <div className="text-[11px] text-[#5b6e64] mt-1">Priority 1 Demand</div>
+            <div className="text-[11px] text-[#5c7671] mt-1">Priority 1 Demand</div>
           </InteractiveCard>
         </StaggerItem>
 
@@ -183,13 +183,13 @@ export const CommandCentre: React.FC = () => {
             onClick={() => setActiveSection('shelter-evacuation')}
             className="ks-glass-card p-4 h-full block"
           >
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#4a5c53] font-semibold">
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#5c7671] font-semibold">
               Safe Capacity
             </div>
-            <div className="text-2xl font-bold text-[#0f1714] font-mono tabular-nums mt-1.5">
+            <div className="text-2xl font-bold text-[#0f2420] font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.totalSafeCapacity} />
             </div>
-            <div className="text-[11px] text-[#5b6e64] mt-1">5 Active Shelters</div>
+            <div className="text-[11px] text-[#5c7671] mt-1">5 Active Shelters</div>
           </InteractiveCard>
         </StaggerItem>
 
@@ -198,13 +198,13 @@ export const CommandCentre: React.FC = () => {
             onClick={() => setActiveSection('shelter-evacuation')}
             className="ks-glass-card p-4 h-full block"
           >
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#4a5c53] font-semibold">
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#5c7671] font-semibold">
               Shelter Occupancy
             </div>
-            <div className="text-2xl font-bold text-[#2d3b34] font-mono tabular-nums mt-1.5">
+            <div className="text-2xl font-bold text-[#3d5752] font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.totalOccupancy} />
             </div>
-            <div className="text-[11px] text-[#5b6e64] mt-1 font-mono tabular-nums">
+            <div className="text-[11px] text-[#5c7671] mt-1 font-mono tabular-nums">
               <AnimatedCounter value={utilizationPercent} />% utilized
             </div>
           </InteractiveCard>
@@ -215,13 +215,13 @@ export const CommandCentre: React.FC = () => {
             onClick={() => setActiveSection('shelter-evacuation')}
             className="ks-emerald-surface p-4 h-full block text-white"
           >
-            <div className="text-[11px] uppercase tracking-[0.08em] text-emerald-100 font-semibold">
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#c8e6df] font-semibold">
               Allocated Flow
             </div>
             <div className="text-2xl font-bold text-white font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.allocatedPop} />
             </div>
-            <div className="text-[11px] text-emerald-100/90 mt-1 font-mono tabular-nums">
+            <div className="text-[11px] text-[#c8e6df] mt-1 font-mono tabular-nums">
               MCMF of <AnimatedCounter value={mcmfResult.totalDemand} /> demand
             </div>
           </InteractiveCard>
@@ -242,33 +242,33 @@ export const CommandCentre: React.FC = () => {
         </div>
 
         <div className="xl:col-span-4 ks-glass-card flex flex-col overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9]">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-[#0b3b34]/10 bg-[#f7fbf9]">
             <div>
-              <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
+              <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f2420]">
                 Relocation Priority Queue
               </h3>
-              <p className="text-xs text-[#4a5c53]">
+              <p className="text-xs text-[#5c7671]">
                 {blockedEdgeIds.length} road segment(s) blocked · click zone to focus
               </p>
             </div>
             <button
               type="button"
               onClick={() => setActiveSection('relocation-assessment')}
-              className="group text-xs text-emerald-700 hover:text-emerald-800 font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 underline underline-offset-4 transition-colors cursor-pointer"
+              className="group text-xs text-[#0f766e] hover:text-[#0b3b34] font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 underline underline-offset-4 transition-colors cursor-pointer"
             >
               Full Assessment
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="divide-y divide-[#0f1714]/[0.07] flex-1 overflow-y-auto">
+          <div className="divide-y divide-[#0b3b34]/8 flex-1 overflow-y-auto">
             {rankedHabitations.map((hab) => {
               const isSelected = selectedHabitationId === hab.id;
               return (
                 <div
                   key={hab.id}
                   className={`transition-colors duration-150 ${
-                    isSelected ? 'bg-emerald-50' : 'hover:bg-[#f4f9f6]'
+                    isSelected ? 'bg-[#e8f5f1]' : 'hover:bg-[#f7fbf9]'
                   }`}
                 >
                   <button
@@ -278,11 +278,13 @@ export const CommandCentre: React.FC = () => {
                     className="w-full text-left px-4 py-3 flex items-center justify-between gap-3 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-sm font-semibold text-[#0f1714]">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-[#0f2420]">
                         <span>{hab.name}</span>
-                        <span className="text-xs font-mono text-[#5b6e64] font-normal">{hab.zoneCode}</span>
+                        <span className="text-xs font-mono text-[#5c7671] font-normal">
+                          {hab.zoneCode}
+                        </span>
                       </div>
-                      <div className="text-xs text-[#4a5c53] mt-0.5 flex flex-wrap items-center gap-x-2">
+                      <div className="text-xs text-[#5c7671] mt-0.5 flex flex-wrap items-center gap-x-2">
                         <span className={getPriorityTextClass(hab.priorityLevel)}>
                           {getPriorityShortLabel(hab.priorityLevel)}
                         </span>
@@ -304,7 +306,7 @@ export const CommandCentre: React.FC = () => {
                       >
                         <AnimatedCounter value={hab.riskScore} />
                       </div>
-                      <div className="text-[11px] text-[#5b6e64]">Risk / 100</div>
+                      <div className="text-[11px] text-[#5c7671]">Risk / 100</div>
                     </div>
                   </button>
 
@@ -317,7 +319,7 @@ export const CommandCentre: React.FC = () => {
                         transition={{ duration: 0.18, ease: EASE_EXPO_OUT }}
                         className="overflow-hidden px-4 pb-3"
                       >
-                        <div className="pt-2 border-t border-emerald-600/20 flex flex-wrap items-center gap-2">
+                        <div className="pt-2 border-t border-[#14967f]/20 flex flex-wrap items-center gap-2">
                           <button
                             type="button"
                             onClick={() => setActiveSection('hazard-intelligence')}
@@ -359,27 +361,27 @@ export const CommandCentre: React.FC = () => {
         </div>
       </div>
 
-      {/* Analytics Charts Row with Subtle Hover Lift */}
+      {/* Analytics Charts Row Harmonized to Reference Pine-Teal & Mint-Ice Palette */}
       <StaggerGrid className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <StaggerItem>
           <div className="ks-glass-card ks-card-interactive p-5 h-full">
-            <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
+            <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f2420]">
               Flood Risk Category Distribution
             </h3>
-            <p className="text-xs text-[#4a5c53] mb-4">Habitation count across severity tiers</p>
+            <p className="text-xs text-[#5c7671] mb-4">Habitation count across severity tiers</p>
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={riskDistData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,20,0.08)" />
-                  <XAxis dataKey="category" tick={{ fill: '#4a5c53', fontSize: 11 }} />
-                  <YAxis allowDecimals={false} tick={{ fill: '#4a5c53', fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,59,52,0.08)" />
+                  <XAxis dataKey="category" tick={{ fill: '#5c7671', fontSize: 11 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: '#5c7671', fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#ffffff',
-                      borderColor: 'rgba(5,150,105,0.28)',
+                      borderColor: 'rgba(20,150,127,0.3)',
                       borderRadius: '10px',
-                      color: '#0f1714',
-                      boxShadow: '0 8px 24px rgba(15,23,20,0.1)',
+                      color: '#0f2420',
+                      boxShadow: '0 8px 24px rgba(11,59,52,0.1)',
                       fontSize: '12px',
                     }}
                   />
@@ -396,32 +398,32 @@ export const CommandCentre: React.FC = () => {
 
         <StaggerItem>
           <div className="ks-cream ks-card-interactive p-5 h-full">
-            <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
+            <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f2420]">
               Hazard Risk vs. Vulnerability
             </h3>
-            <p className="text-xs text-[#47554e] mb-4">Normalized 0–100 index by habitation</p>
+            <p className="text-xs text-[#3d5752] mb-4">Normalized 0–100 index by habitation</p>
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={vulnerabilityChartData}
                   margin={{ top: 8, right: 12, left: -16, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,20,0.08)" />
-                  <XAxis dataKey="name" tick={{ fill: '#47554e', fontSize: 10 }} />
-                  <YAxis domain={[0, 100]} tick={{ fill: '#47554e', fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,59,52,0.08)" />
+                  <XAxis dataKey="name" tick={{ fill: '#3d5752', fontSize: 10 }} />
+                  <YAxis domain={[0, 100]} tick={{ fill: '#3d5752', fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#ffffff',
-                      borderColor: 'rgba(5,150,105,0.28)',
+                      borderColor: 'rgba(20,150,127,0.3)',
                       borderRadius: '10px',
-                      color: '#0f1714',
-                      boxShadow: '0 8px 24px rgba(15,23,20,0.1)',
+                      color: '#0f2420',
+                      boxShadow: '0 8px 24px rgba(11,59,52,0.1)',
                       fontSize: '12px',
                     }}
                   />
-                  <Legend wrapperStyle={{ fontSize: '11px', color: '#0f1714' }} />
-                  <Bar dataKey="Risk" fill="#059669" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Vulnerability" fill="#1e2924" radius={[4, 4, 0, 0]} />
+                  <Legend wrapperStyle={{ fontSize: '11px', color: '#0f2420' }} />
+                  <Bar dataKey="Risk" fill="#14967f" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Vulnerability" fill="#0b3b34" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -430,31 +432,31 @@ export const CommandCentre: React.FC = () => {
 
         <StaggerItem>
           <div className="ks-glass-card ks-card-interactive p-5 h-full">
-            <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
+            <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f2420]">
               Shelter Occupancy vs. Safe Capacity
             </h3>
-            <p className="text-xs text-[#4a5c53] mb-4">
+            <p className="text-xs text-[#5c7671] mb-4">
               Constrained by physical, water, sanitation &amp; power limits
             </p>
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={shelterChartData} margin={{ top: 8, right: 12, left: -8, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,20,0.08)" />
-                  <XAxis dataKey="name" tick={{ fill: '#4a5c53', fontSize: 11 }} />
-                  <YAxis tick={{ fill: '#4a5c53', fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,59,52,0.08)" />
+                  <XAxis dataKey="name" tick={{ fill: '#5c7671', fontSize: 11 }} />
+                  <YAxis tick={{ fill: '#5c7671', fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: '#ffffff',
-                      borderColor: 'rgba(5,150,105,0.28)',
+                      borderColor: 'rgba(20,150,127,0.3)',
                       borderRadius: '10px',
-                      color: '#0f1714',
-                      boxShadow: '0 8px 24px rgba(15,23,20,0.1)',
+                      color: '#0f2420',
+                      boxShadow: '0 8px 24px rgba(11,59,52,0.1)',
                       fontSize: '12px',
                     }}
                   />
-                  <Legend wrapperStyle={{ fontSize: '11px', color: '#2d3b34' }} />
-                  <Bar dataKey="Occupancy" stackId="a" fill="#94a39b" />
-                  <Bar dataKey="Available" stackId="a" fill="#059669" radius={[4, 4, 0, 0]} />
+                  <Legend wrapperStyle={{ fontSize: '11px', color: '#3d5752' }} />
+                  <Bar dataKey="Occupancy" stackId="a" fill="#89a6a0" />
+                  <Bar dataKey="Available" stackId="a" fill="#14967f" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
