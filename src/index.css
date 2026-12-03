@@ -1,0 +1,528 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   KARAISER — PPT REFERENCE DESIGN SYSTEM
+   Primary: Electric Orange #F97316 / #EA580C
+   Base:    Deep Black #111111 / #1A1A1A
+   Text:    White #FFFFFF / Muted #A3A3A3
+   Ref:     Zonar web template + Black/White portfolio slides
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* ── Core Palette ── */
+    --ks-black:        #0d0d0d;
+    --ks-black-deep:   #080808;
+    --ks-surface:      #111111;
+    --ks-surface-mid:  #1a1a1a;
+    --ks-surface-high: #222222;
+    --ks-surface-card: #1e1e1e;
+    --ks-border:       rgba(249, 115, 22, 0.18);
+    --ks-border-subtle:rgba(255, 255, 255, 0.08);
+
+    /* ── Orange Accent (PRIMARY — Zonar ref) ── */
+    --ks-orange:       #f97316;
+    --ks-orange-dark:  #ea580c;
+    --ks-orange-light: #fb923c;
+    --ks-orange-glow:  rgba(249, 115, 22, 0.25);
+    --ks-orange-dim:   rgba(249, 115, 22, 0.12);
+
+    /* ── Typography ── */
+    --ks-white:        #ffffff;
+    --ks-text:         #e5e5e5;
+    --ks-text-muted:   #a3a3a3;
+    --ks-text-dim:     #525252;
+
+    /* ── Fonts ── */
+    --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+    --font-sans:    'Inter', 'Outfit', system-ui, sans-serif;
+    --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+    /* ── Easing ── */
+    --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--ks-black);
+    color: var(--ks-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--ks-white);
+  }
+
+  h3, h4, h5 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+    color: var(--ks-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ks-orange);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.3);
+    color: #ffffff;
+  }
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.font-display  { font-family: var(--font-display); }
+.font-mono     { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tabular-nums  { font-variant-numeric: tabular-nums; }
+
+/* Zonar-style uppercase mono label */
+.ks-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ks-text-muted);
+}
+
+/* Orange highlight text (Zonar hero accent words) */
+.ks-text-orange { color: var(--ks-orange); }
+
+/* Large ghost number behind sections — Zonar motif */
+.ks-ghost-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(6rem, 20vw, 14rem);
+  line-height: 1;
+  color: rgba(249, 115, 22, 0.06);
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+}
+
+/* ============================================================
+   BACKGROUND & GRADIENTS
+   ============================================================ */
+
+/* Deep black base with subtle orange radial — Zonar hero bg */
+.ks-hero-gradient {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 15%, rgba(249, 115, 22, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 85% 90%, rgba(249, 115, 22, 0.05) 0%, transparent 55%),
+    linear-gradient(160deg, #141414 0%, #0d0d0d 50%, #0a0a0a 100%);
+}
+
+/* Pure black for portfolio slide sections */
+.ks-black-surface {
+  background-color: var(--ks-black);
+}
+
+/* Subtle grid — refined version of Zonar dark texture */
+.ks-arch-grid {
+  background-image:
+    linear-gradient(to right,  rgba(249, 115, 22, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(249, 115, 22, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ============================================================
+   CARD STYLES — matching Zonar dark panels + portfolio slides
+   ============================================================ */
+
+/* Primary dark card */
+.ks-card {
+  background-color: var(--ks-surface-card);
+  border: 1px solid var(--ks-border-subtle);
+  border-radius: 2px;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms var(--ease-expo-out);
+}
+
+.ks-card:hover {
+  border-color: rgba(249, 115, 22, 0.35);
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.12),
+              0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Orange-accented card — Zonar panel style */
+.ks-card-orange {
+  background-color: var(--ks-surface-card);
+  border: 1px solid var(--ks-border);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 0px var(--ks-orange);
+  transition: all 200ms var(--ease-expo-out);
+}
+
+.ks-card-orange:hover {
+  border-color: rgba(249, 115, 22, 0.55);
+  box-shadow: 4px 0 0 0 var(--ks-orange),
+              0 20px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* Glassmorphism for auth/overlay panels */
+.ks-glass {
+  background: rgba(17, 17, 17, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  border-radius: 2px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* White surface card — portfolio slide white sections */
+.ks-cream {
+  background: #ffffff;
+  color: #0d0d0d;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 200ms var(--ease-expo-out);
+}
+
+.ks-cream h1,
+.ks-cream h2,
+.ks-cream h3,
+.ks-cream h4 {
+  color: #0d0d0d;
+}
+
+.ks-cream:hover {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4),
+              4px 0 0 0 var(--ks-orange);
+}
+
+/* Legacy alias — used in existing sections */
+.ks-glass-card {
+  background: rgba(26, 26, 26, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(249, 115, 22, 0.14);
+  border-radius: 2px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+  transition: all 180ms var(--ease-expo-out);
+}
+
+.ks-glass-card:hover {
+  border-color: rgba(249, 115, 22, 0.32);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.ks-card-interactive:hover {
+  transform: translateY(-2px);
+}
+
+.ks-cream-inset {
+  background-color: #f5f5f5;
+  color: #0d0d0d;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+}
+
+/* ============================================================
+   BUTTONS — Zonar orange CTA style
+   ============================================================ */
+
+/* Primary: Orange filled (Zonar "MY PORTFOLIO" button) */
+.ks-btn-primary {
+  background-color: var(--ks-orange);
+  color: #ffffff;
+  border: 2px solid var(--ks-orange);
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms var(--ease-expo-out),
+    box-shadow 150ms ease;
+}
+
+.ks-btn-primary:hover:not(:disabled) {
+  background-color: var(--ks-orange-dark);
+  border-color: var(--ks-orange-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4);
+}
+
+.ks-btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Secondary: White outlined */
+.ks-btn-outline {
+  background-color: transparent;
+  color: var(--ks-white);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms var(--ease-expo-out);
+}
+
+.ks-btn-outline:hover:not(:disabled) {
+  background-color: var(--ks-white);
+  color: var(--ks-black);
+  border-color: var(--ks-white);
+  transform: translateY(-1px);
+}
+
+.ks-btn-outline:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Orange outlined variant */
+.ks-btn-orange-outline {
+  background-color: transparent;
+  color: var(--ks-orange);
+  border: 2px solid var(--ks-orange);
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 150ms var(--ease-expo-out);
+}
+
+.ks-btn-orange-outline:hover:not(:disabled) {
+  background-color: var(--ks-orange);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35);
+}
+
+/* Legacy slate button (white bg on dark) */
+.ks-btn-slate {
+  background-color: var(--ks-white);
+  color: var(--ks-black);
+  border: 2px solid var(--ks-white);
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 150ms var(--ease-expo-out);
+}
+
+.ks-btn-slate:hover:not(:disabled) {
+  background-color: var(--ks-orange);
+  border-color: var(--ks-orange);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35);
+}
+
+/* ============================================================
+   FORM INPUTS
+   ============================================================ */
+.ks-input {
+  background-color: rgba(26, 26, 26, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  color: var(--ks-white);
+  font-family: var(--font-sans);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ks-input::placeholder {
+  color: var(--ks-text-dim);
+}
+
+.ks-input:hover:not(:focus) {
+  border-color: rgba(249, 115, 22, 0.3);
+}
+
+.ks-input:focus {
+  outline: none;
+  border-color: var(--ks-orange);
+  background-color: rgba(30, 30, 30, 0.95);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+.ks-field-group:focus-within .ks-field-icon {
+  color: var(--ks-orange);
+  transform: scale(1.06);
+}
+
+.ks-field-icon {
+  transition: color 150ms ease, transform 150ms var(--ease-expo-out);
+  color: var(--ks-text-dim);
+}
+
+/* ============================================================
+   NAVIGATION — Zonar sidebar rail style
+   ============================================================ */
+
+/* Active nav item — orange left-border indicator */
+.ks-nav-step-active {
+  background-color: var(--ks-orange);
+  color: #ffffff;
+  position: relative;
+}
+
+.ks-nav-step-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: #ffffff;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ============================================================
+   ORANGE ACCENT GEOMETRY — Zonar angular motifs
+   ============================================================ */
+
+/* Top-right orange corner clip (Zonar "HOME SLIDER" box) */
+.ks-orange-clip {
+  background-color: var(--ks-orange);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%);
+}
+
+/* Orange left-border accent line */
+.ks-orange-bar {
+  border-left: 3px solid var(--ks-orange);
+  padding-left: 0.75rem;
+}
+
+/* Zonar circle motif */
+.ks-circle-motif {
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  border-radius: 50%;
+}
+
+/* Orange underline on headings — portfolio slide style */
+.ks-heading-accent::after {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  background-color: var(--ks-orange);
+  margin-top: 0.5rem;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes ksFloatSlow {
+  0%, 100% { transform: translate3d(0, 0px, 0) scale(1); }
+  50%       { transform: translate3d(0, -10px, 0) scale(1.012); }
+}
+
+@keyframes ksAmbientDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%       { transform: translate3d(12px, -8px, 0) rotate(0.5deg); }
+}
+
+@keyframes ksOrangePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+  50%       { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0.08); }
+}
+
+@keyframes ksScanLine {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(400%); }
+}
+
+.ks-float-slow    { animation: ksFloatSlow 11s ease-in-out infinite; will-change: transform; }
+.ks-ambient-drift { animation: ksAmbientDrift 18s ease-in-out infinite; will-change: transform; }
+.ks-orange-pulse  { animation: ksOrangePulse 2.4s ease-in-out infinite; }
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0d0d0d; }
+::-webkit-scrollbar-thumb { background: rgba(249, 115, 22, 0.35); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--ks-orange); }
+
+/* ============================================================
+   LEAFLET — dark map integration
+   ============================================================ */
+.leaflet-container {
+  background-color: #0d0d0d;
+  font-family: var(--font-sans);
+}
+
+.aazhi-dark-tiles .leaflet-tile-pane {
+  filter: invert(100%) sepia(14%) saturate(45%) hue-rotate(175deg) brightness(86%) contrast(98%);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: #1a1a1a;
+  color: #e5e5e5;
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  border-radius: 2px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+}
+
+.leaflet-control-attribution {
+  background: rgba(10, 10, 10, 0.9) !important;
+  color: #525252 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a { color: var(--ks-orange) !important; }
+
+/* ============================================================
+   SECTION TRANSITION UTILITY (used by MotionPrimitives)
+   ============================================================ */
+.ks-section-enter  { opacity: 0; transform: translateY(12px); }
+.ks-section-active { opacity: 1; transform: translateY(0);
+                     transition: opacity 280ms var(--ease-expo-out),
+                                 transform 280ms var(--ease-expo-out); }
+
+/* ============================================================
+   PRINT + REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .ks-float-slow,
+  .ks-ambient-drift,
+  .ks-orange-pulse {
+    animation: none !important;
+  }
+  .ks-card, .ks-glass-card, .ks-cream,
+  .ks-btn-primary, .ks-btn-slate, .ks-btn-outline, .ks-input {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  body { background: #ffffff !important; color: #0d0d0d !important; }
+  .no-print { display: none !important; }
+}
