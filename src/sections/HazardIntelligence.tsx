@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { ArrowRight, Navigation, QrCode, Search } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Bar,
@@ -15,18 +16,51 @@ import { SimulationBar } from '../components/SimulationBar';
 import { useAazhisentra } from '../context/AazhisentraContext';
 import { getPriorityShortLabel, getPriorityTextClass, getRiskTextClass } from '../utils/riskStyles';
 
+type RiskFilter = 'all' | 'Critical / Red Zone' | 'Very High' | 'High' | 'Moderate';
+
 export const HazardIntelligence: React.FC = () => {
-  const { habitations, shelters } = useAazhisentra();
-  const [selectedHabId, setSelectedHabId] = useState<string>(habitations[0]?.id ?? 'hab-velachery');
+  const {
+    habitations,
+    shelters,
+    selectedHabitationId,
+    setSelectedHabitationId,
+    navigateToRoutePlanner,
+    navigateToPassGenerator,
+  } = useAazhisentra();
+
+  const [riskFilter, setRiskFilter] = useState<RiskFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const sortedHabitations = useMemo(
     () => [...habitations].sort((a, b) => b.riskScore - a.riskScore),
     [habitations]
   );
 
+  const filteredHabitations = useMemo(() => {
+    return sortedHabitations.filter((h) => {
+      if (riskFilter === 'Moderate') {
+        if (h.riskCategory !== 'Moderate' && h.riskCategory !== 'Low') return false;
+      } else if (riskFilter !== 'all' && h.riskCategory !== riskFilter) {
+        return false;
+      }
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        return (
+          h.name.toLowerCase().includes(q) ||
+          h.zoneCode.toLowerCase().includes(q) ||
+          h.primaryWaterBody.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    });
+  }, [sortedHabitations, riskFilter, searchQuery]);
+
   const selectedHab = useMemo(
-    () => habitations.find((h) => h.id === selectedHabId) ?? sortedHabitations[0],
-    [habitations, selectedHabId, sortedHabitations]
+    () =>
+      habitations.find((h) => h.id === selectedHabitationId) ??
+      filteredHabitations[0] ??
+      sortedHabitations[0],
+    [habitations, selectedHabitationId, filteredHabitations, sortedHabitations]
   );
 
   const factorChartData = useMemo(() => {
@@ -44,83 +78,175 @@ export const HazardIntelligence: React.FC = () => {
 
   const shelterLookup = useMemo(() => new Map(shelters.map((s) => [s.id, s])), [shelters]);
 
+  const categoryCounts = useMemo(
+    () => ({
+      all: habitations.length,
+      red: habitations.filter((h) => h.riskCategory === 'Critical / Red Zone').length,
+      veryHigh: habitations.filter((h) => h.riskCategory === 'Very High').length,
+      high: habitations.filter((h) => h.riskCategory === 'High').length,
+      mod: habitations.filter((h) => h.riskCategory === 'Moderate' || h.riskCategory === 'Low').length,
+    }),
+    [habitations]
+  );
+
+  const filterButtons: { id: RiskFilter; label: string }[] = [
+    { id: 'all', label: `All (${categoryCounts.all})` },
+    { id: 'Critical / Red Zone', label: `Red Zone (${categoryCounts.red})` },
+    { id: 'Very High', label: `Very High (${categoryCounts.veryHigh})` },
+    { id: 'High', label: `High (${categoryCounts.high})` },
+    { id: 'Moderate', label: `Mod/Low (${categoryCounts.mod})` },
+  ];
+
   return (
     <div className="space-y-6">
       <SimulationBar />
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         <div className="xl:col-span-7 ks-glass-card overflow-hidden">
-          <div className="px-4 py-3.5 border-b border-[#E8DCCF]/14 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#F4EDE4]">
-                Red Zone Identification &amp; Weighted Risk Matrix
-              </h3>
-              <p className="text-xs text-[#AFA59B]">
-                Click any habitation row to inspect factor contributions and shelter pairing
-              </p>
+          <div className="px-4 py-3.5 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9] space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
+                  Red Zone Identification &amp; Weighted Risk Matrix
+                </h3>
+                <p className="text-xs text-[#4a5c53]">
+                  Click any habitation row to inspect factor contributions and launch evacuation actions
+                </p>
+              </div>
+              <div className="text-xs text-emerald-700 font-semibold font-mono tabular-nums">
+                Red Zone Threshold: ≥ 80 / 100
+              </div>
             </div>
-            <div className="text-xs text-[#E8DCCF] font-mono tabular-nums">
-              Red Zone Threshold: ≥ 80 / 100
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div
+                className="flex flex-wrap items-center gap-1 rounded-full bg-[#eaf4ee] p-1 border border-[#0f1714]/[0.08]"
+                role="group"
+                aria-label="Filter weighted risk matrix by risk tier"
+              >
+                {filterButtons.map((btn) => {
+                  const active = riskFilter === btn.id;
+                  return (
+                    <button
+                      key={btn.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setRiskFilter(btn.id)}
+                      className={`relative px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        active ? 'text-white' : 'text-[#4a5c53] hover:text-[#0f1714]'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="hazard-risk-filter-pill"
+                          transition={{ duration: 0.2, ease: EASE_EXPO_OUT }}
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="relative z-10">{btn.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="relative w-full sm:w-52">
+                <Search className="w-3.5 h-3.5 text-[#5b6e64] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search zone or basin..."
+                  aria-label="Search habitations by name, zone code, or water body"
+                  className="ks-input w-full pl-8 pr-3 py-1.5 text-xs"
+                />
+              </div>
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-[#E8DCCF]/14 bg-[#182028] text-[#AFA59B]">
-                  <th className="py-2.5 px-3 font-medium">Habitation</th>
-                  <th className="py-2.5 px-3 font-medium text-right">Rain (mm/hr)</th>
-                  <th className="py-2.5 px-3 font-medium text-right">Depth (m)</th>
-                  <th className="py-2.5 px-3 font-medium text-right">Elev (m)</th>
-                  <th className="py-2.5 px-3 font-medium text-right">Drainage</th>
-                  <th className="py-2.5 px-3 font-medium text-right">Risk Score</th>
-                  <th className="py-2.5 px-3 font-medium">Category</th>
-                  <th className="py-2.5 px-3 font-medium">Priority</th>
+                <tr className="border-b border-[#0f1714]/[0.08] bg-[#f4f9f6] text-[#4a5c53]">
+                  <th className="py-2.5 px-3 font-semibold">Habitation</th>
+                  <th className="py-2.5 px-3 font-semibold text-right">Rain (mm/hr)</th>
+                  <th className="py-2.5 px-3 font-semibold text-right">Depth (m)</th>
+                  <th className="py-2.5 px-3 font-semibold text-right">Elev (m)</th>
+                  <th className="py-2.5 px-3 font-semibold text-right">Drainage</th>
+                  <th className="py-2.5 px-3 font-semibold text-right">Risk Score</th>
+                  <th className="py-2.5 px-3 font-semibold">Category</th>
+                  <th className="py-2.5 px-3 font-semibold">Priority</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8DCCF]/10">
-                {sortedHabitations.map((hab) => {
-                  const isSelected = hab.id === selectedHab?.id;
-                  return (
-                    <tr
-                      key={hab.id}
-                      onClick={() => setSelectedHabId(hab.id)}
-                      className={`cursor-pointer transition-colors duration-150 ${
-                        isSelected ? 'bg-[#E8DCCF]/14' : 'hover:bg-[#E8DCCF]/6'
-                      }`}
-                    >
-                      <td className="py-2.5 px-3">
-                        <div className="font-medium text-[#F4EDE4]">{hab.name}</div>
-                        <div className="text-[11px] text-[#8F867D]">{hab.primaryWaterBody}</div>
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#E8DCCF]">
-                        {hab.effectiveRainfallMmHr}
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#E8DCCF]">
-                        {hab.effectiveFloodDepthM.toFixed(2)}
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#C9BEB2]">
-                        {hab.elevationM.toFixed(1)}
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#C9BEB2]">
-                        {hab.drainageCondition}/100
-                      </td>
-                      <td
-                        className={`py-2.5 px-3 text-right font-mono font-semibold tabular-nums ${getRiskTextClass(
-                          hab.riskCategory
-                        )}`}
+              <tbody className="divide-y divide-[#0f1714]/[0.07]">
+                {filteredHabitations.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="py-8 text-center text-[#4a5c53]">
+                      <div>No habitations match this risk filter.</div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRiskFilter('all');
+                          setSearchQuery('');
+                        }}
+                        className="ks-btn-outline mt-3 px-3.5 py-1.5 text-xs"
                       >
-                        {hab.riskScore}
-                      </td>
-                      <td className={`py-2.5 px-3 font-medium ${getRiskTextClass(hab.riskCategory)}`}>
-                        {hab.riskCategory}
-                      </td>
-                      <td className={`py-2.5 px-3 font-medium ${getPriorityTextClass(hab.priorityLevel)}`}>
-                        {getPriorityShortLabel(hab.priorityLevel)}
-                      </td>
-                    </tr>
-                  );
-                })}
+                        Reset Risk Filters
+                      </button>
+                    </td>
+                  </tr>
+                ) : (
+                  filteredHabitations.map((hab) => {
+                    const isSelected = hab.id === selectedHab?.id;
+                    return (
+                      <tr
+                        key={hab.id}
+                        tabIndex={0}
+                        aria-selected={isSelected}
+                        onClick={() => setSelectedHabitationId(hab.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setSelectedHabitationId(hab.id);
+                          }
+                        }}
+                        className={`cursor-pointer transition-colors duration-150 focus:outline-none focus-visible:bg-emerald-50 ${
+                          isSelected ? 'bg-emerald-50' : 'hover:bg-[#f4f9f6]'
+                        }`}
+                      >
+                        <td className="py-2.5 px-3">
+                          <div className="font-semibold text-[#0f1714]">{hab.name}</div>
+                          <div className="text-[11px] text-[#5b6e64]">{hab.primaryWaterBody}</div>
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#2d3b34]">
+                          {hab.effectiveRainfallMmHr}
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#2d3b34]">
+                          {hab.effectiveFloodDepthM.toFixed(2)}
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#4a5c53]">
+                          {hab.elevationM.toFixed(1)}
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#4a5c53]">
+                          {hab.drainageCondition}/100
+                        </td>
+                        <td
+                          className={`py-2.5 px-3 text-right font-mono font-semibold tabular-nums ${getRiskTextClass(
+                            hab.riskCategory
+                          )}`}
+                        >
+                          {hab.riskScore}
+                        </td>
+                        <td className={`py-2.5 px-3 font-medium ${getRiskTextClass(hab.riskCategory)}`}>
+                          {hab.riskCategory}
+                        </td>
+                        <td className={`py-2.5 px-3 font-medium ${getPriorityTextClass(hab.priorityLevel)}`}>
+                          {getPriorityShortLabel(hab.priorityLevel)}
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </table>
           </div>
@@ -140,20 +266,20 @@ export const HazardIntelligence: React.FC = () => {
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="text-xs text-[#5C554E] font-mono">
+                      <div className="text-xs text-[#47554e] font-mono">
                         {selectedHab.zoneCode} · Water proximity {selectedHab.waterBodyProximityKm} km
                       </div>
-                      <h3 className="text-lg font-semibold text-[#1E262E] mt-0.5">
+                      <h3 className="font-display text-lg font-bold text-[#0f1714] mt-0.5">
                         {selectedHab.name} Hazard Profile
                       </h3>
                     </div>
                     <div className="text-right">
-                      <div className="text-2xl font-semibold font-mono tabular-nums text-[#1E262E]">
+                      <div className="text-2xl font-bold font-mono tabular-nums text-[#0f1714]">
                         <AnimatedCounter value={selectedHab.riskScore} />/100
                       </div>
                       <div
                         className={`text-xs font-semibold ${
-                          selectedHab.isRedZone ? 'text-red-700' : 'text-[#5C554E]'
+                          selectedHab.isRedZone ? 'text-red-700' : 'text-[#47554e]'
                         }`}
                       >
                         {selectedHab.riskCategory}
@@ -161,22 +287,22 @@ export const HazardIntelligence: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-3 mt-4 pt-3 border-t border-[#1E262E]/14 text-xs">
+                  <div className="grid grid-cols-3 gap-3 mt-4 pt-3 border-t border-[#0f1714]/12 text-xs">
                     <div>
-                      <div className="text-[#5C554E]">Population</div>
-                      <div className="font-mono tabular-nums text-[#1E262E] font-semibold mt-0.5">
+                      <div className="text-[#47554e]">Population</div>
+                      <div className="font-mono tabular-nums text-[#0f1714] font-semibold mt-0.5">
                         {selectedHab.population.toLocaleString()}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#5C554E]">Road Egress</div>
-                      <div className="font-mono tabular-nums text-[#1E262E] font-semibold mt-0.5">
+                      <div className="text-[#47554e]">Road Egress</div>
+                      <div className="font-mono tabular-nums text-[#0f1714] font-semibold mt-0.5">
                         {selectedHab.effectiveRoadAccessibility}/100
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#5C554E]">Recommended Shelter</div>
-                      <div className="text-[#1E262E] font-semibold mt-0.5 truncate">
+                      <div className="text-[#47554e]">Recommended Shelter</div>
+                      <div className="text-emerald-700 font-semibold mt-0.5 truncate">
                         {selectedHab.recommendedShelterId
                           ? shelterLookup.get(selectedHab.recommendedShelterId)?.area ?? 'None'
                           : 'Blocked'}
@@ -184,34 +310,35 @@ export const HazardIntelligence: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-4 h-56">
+                  <div className="mt-4 h-52">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart
                         data={factorChartData}
                         layout="vertical"
                         margin={{ top: 4, right: 16, left: 20, bottom: 0 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(30,38,46,0.12)" />
-                        <XAxis type="number" domain={[0, 25]} tick={{ fill: '#3A424A', fontSize: 10 }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,20,0.1)" />
+                        <XAxis type="number" domain={[0, 25]} tick={{ fill: '#47554e', fontSize: 10 }} />
                         <YAxis
                           dataKey="factor"
                           type="category"
                           width={118}
-                          tick={{ fill: '#1E262E', fontSize: 10.5 }}
+                          tick={{ fill: '#0f1714', fontSize: 10.5 }}
                         />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: '#1C252E',
-                            borderColor: 'rgba(232,220,207,0.22)',
+                            backgroundColor: '#ffffff',
+                            borderColor: 'rgba(5,150,105,0.28)',
                             borderRadius: '10px',
-                            color: '#F4EDE4',
+                            color: '#0f1714',
+                            boxShadow: '0 8px 24px rgba(15,23,20,0.1)',
                             fontSize: '12px',
                           }}
                         />
                         <Bar
                           dataKey="points"
                           name="Weighted Points"
-                          fill="#1E262E"
+                          fill="#059669"
                           radius={[0, 4, 4, 0]}
                         />
                       </BarChart>
@@ -219,15 +346,48 @@ export const HazardIntelligence: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-3 pt-3 border-t border-[#1E262E]/14 text-xs text-[#5C554E]">
-                  Historical floods (10 yr):{' '}
-                  <span className="font-mono font-semibold text-[#1E262E]">
-                    {selectedHab.historicalFloodFrequency} events
-                  </span>{' '}
-                  · Density:{' '}
-                  <span className="font-mono font-semibold text-[#1E262E]">
-                    {selectedHab.populationDensity.toLocaleString()}/km²
-                  </span>
+                <div className="mt-3 pt-3 border-t border-[#0f1714]/12 space-y-3">
+                  <div className="text-xs text-[#47554e]">
+                    Historical floods (10 yr):{' '}
+                    <span className="font-mono font-semibold text-[#0f1714]">
+                      {selectedHab.historicalFloodFrequency} events
+                    </span>{' '}
+                    · Density:{' '}
+                    <span className="font-mono font-semibold text-[#0f1714]">
+                      {selectedHab.populationDensity.toLocaleString()}/km²
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() =>
+                        navigateToRoutePlanner(selectedHab.id, selectedHab.recommendedShelterId)
+                      }
+                      className="ks-btn-primary px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
+                      Plan Evacuation Route
+                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    </motion.button>
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() =>
+                        navigateToPassGenerator({
+                          habitationId: selectedHab.id,
+                          shelterId: selectedHab.recommendedShelterId ?? undefined,
+                        })
+                      }
+                      className="px-3.5 py-2 rounded-full text-xs font-semibold border border-[#0f1714]/25 bg-white text-[#0f1714] hover:border-emerald-600 hover:text-emerald-800 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <QrCode className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                      Prepare QR Pass
+                    </motion.button>
+                  </div>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -235,7 +395,11 @@ export const HazardIntelligence: React.FC = () => {
         )}
       </div>
 
-      <ChennaiMap heightClass="h-[400px]" onSelectHabitation={(id) => setSelectedHabId(id)} />
+      <ChennaiMap
+        heightClass="h-[400px]"
+        highlightedHabitationId={selectedHab?.id}
+        onSelectHabitation={(id) => setSelectedHabitationId(id)}
+      />
     </div>
   );
 };

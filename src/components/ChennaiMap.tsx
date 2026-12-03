@@ -9,6 +9,7 @@ import { EASE_EXPO_OUT } from './MotionPrimitives';
 interface ChennaiMapProps {
   heightClass?: string;
   showDStarOldRoute?: boolean;
+  highlightedHabitationId?: string;
   onSelectHabitation?: (habitationId: string) => void;
   onSelectShelter?: (shelterId: string) => void;
 }
@@ -16,6 +17,7 @@ interface ChennaiMapProps {
 export const ChennaiMap: React.FC<ChennaiMapProps> = ({
   heightClass = 'h-[440px]',
   showDStarOldRoute = false,
+  highlightedHabitationId,
   onSelectHabitation,
   onSelectShelter,
 }) => {
@@ -24,9 +26,11 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
     shelters,
     roadNodes,
     evaluatedRoads,
+    blockedEdgeIds,
     activeAStarRoute,
     dStarComparison,
     toggleRoadBlockage,
+    clearRoadBlockages,
   } = useAazhisentra();
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -109,11 +113,11 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
         dashArray = '6, 6';
         opacity = 0.95;
       } else if (isActive) {
-        color = '#22C55E';
+        color = '#10B981';
         weight = 5;
         opacity = 1;
       } else if (isOld) {
-        color = '#E8DCCF';
+        color = '#A7F3D0';
         weight = 3.5;
         dashArray = '5, 5';
         opacity = 0.92;
@@ -143,8 +147,8 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
       if (node.kind !== 'junction') continue;
       L.circleMarker([node.lat, node.lng], {
         radius: 3.5,
-        color: '#8F867D',
-        fillColor: '#1C252E',
+        color: '#475569',
+        fillColor: '#ffffff',
         fillOpacity: 1,
         weight: 1.5,
       })
@@ -169,22 +173,33 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
 
     for (const hab of habitations) {
       const hex = getRiskColorHex(hab.riskCategory);
+      const isHighlighted = highlightedHabitationId === hab.id;
+      if (isHighlighted) {
+        L.circleMarker([hab.lat, hab.lng], {
+          radius: 15,
+          color: '#34d399',
+          weight: 2.5,
+          dashArray: '4, 4',
+          fillColor: '#10b981',
+          fillOpacity: 0.14,
+        }).addTo(group);
+      }
       const marker = L.circleMarker([hab.lat, hab.lng], {
-        radius: hab.isRedZone ? 9.5 : 8,
-        color: '#1C252E',
-        weight: 2,
+        radius: hab.isRedZone || isHighlighted ? 9.5 : 8,
+        color: isHighlighted ? '#047857' : '#ffffff',
+        weight: isHighlighted ? 3 : 2,
         fillColor: hex,
         fillOpacity: 0.95,
       });
 
       marker.bindPopup(`
-        <div style="min-width:210px;font-size:12px;line-height:1.45;">
-          <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:#F4EDE4;">${hab.name} (${hab.zoneCode})</div>
-          <div style="color:${hex};font-weight:600;margin-bottom:6px;">${hab.riskCategory} · Risk ${hab.riskScore}/100</div>
-          <div>Flood Depth: <strong>${hab.effectiveFloodDepthM.toFixed(2)} m</strong> · Rain: <strong>${hab.effectiveRainfallMmHr} mm/hr</strong></div>
-          <div>Vulnerability: <strong>${hab.vulnerabilityScore}/100</strong></div>
-          <div>Priority: <strong>${hab.priorityLabel}</strong></div>
-          <div>Relocation Demand: <strong>${hab.relocationDemand.toLocaleString()}</strong></div>
+        <div style="min-width:210px;font-size:12px;line-height:1.45;color:#2d3b34;">
+          <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:#0f1714;">${hab.name} (${hab.zoneCode})</div>
+          <div style="color:${hex};font-weight:700;margin-bottom:6px;">${hab.riskCategory} · Risk ${hab.riskScore}/100</div>
+          <div>Flood Depth: <strong style="color:#0f1714;">${hab.effectiveFloodDepthM.toFixed(2)} m</strong> · Rain: <strong style="color:#0f1714;">${hab.effectiveRainfallMmHr} mm/hr</strong></div>
+          <div>Vulnerability: <strong style="color:#0f1714;">${hab.vulnerabilityScore}/100</strong></div>
+          <div>Priority: <strong style="color:#0f1714;">${hab.priorityLabel}</strong></div>
+          <div>Relocation Demand: <strong style="color:#0f1714;">${hab.relocationDemand.toLocaleString()}</strong></div>
         </div>
       `);
       marker.on('click', () => onSelectHabitation?.(hab.id));
@@ -194,18 +209,18 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
     for (const sh of shelters) {
       const icon = L.divIcon({
         className: '',
-        html: `<div style="width:21px;height:21px;border-radius:6px;background:#E8DCCF;border:2px solid #1E262E;display:flex;align-items:center;justify-content:center;color:#1E262E;font-weight:700;font-size:11px;box-shadow:0 2px 6px rgba(0,0,0,0.65);">S</div>`,
+        html: `<div style="width:21px;height:21px;border-radius:6px;background:#059669;border:2px solid #ffffff;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:700;font-size:11px;box-shadow:0 2px 8px rgba(15,23,20,0.28);">S</div>`,
         iconSize: [21, 21],
         iconAnchor: [10, 10],
       });
 
       const marker = L.marker([sh.lat, sh.lng], { icon });
       marker.bindPopup(`
-        <div style="min-width:220px;font-size:12px;line-height:1.45;">
-          <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:#F4EDE4;">${sh.name}</div>
-          <div>Safe Capacity: <strong>${sh.safeOperationalCapacity.toLocaleString()}</strong> (Limiting: ${sh.limitingFactor})</div>
-          <div>Occupancy: <strong>${sh.currentOccupancy.toLocaleString()}</strong> · Available: <strong>${sh.availableCapacity.toLocaleString()}</strong></div>
-          <div>Suitability: <strong>${sh.suitabilityScore}/100</strong> · Water: ${sh.waterStatus}</div>
+        <div style="min-width:220px;font-size:12px;line-height:1.45;color:#2d3b34;">
+          <div style="font-weight:700;font-size:13px;margin-bottom:4px;color:#0f1714;">${sh.name}</div>
+          <div>Safe Capacity: <strong style="color:#0f1714;">${sh.safeOperationalCapacity.toLocaleString()}</strong> (Limiting: ${sh.limitingFactor})</div>
+          <div>Occupancy: <strong style="color:#0f1714;">${sh.currentOccupancy.toLocaleString()}</strong> · Available: <strong style="color:#047857;">${sh.availableCapacity.toLocaleString()}</strong></div>
+          <div>Suitability: <strong style="color:#0f1714;">${sh.suitabilityScore}/100</strong> · Water: ${sh.waterStatus}</div>
         </div>
       `);
       marker.on('click', () => onSelectShelter?.(sh.id));
@@ -220,6 +235,7 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
     activeAStarRoute,
     dStarComparison,
     showDStarOldRoute,
+    highlightedHabitationId,
     toggleRoadBlockage,
     onSelectHabitation,
     onSelectShelter,
@@ -256,51 +272,68 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
 
   return (
     <div className="ks-glass-card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[#E8DCCF]/14 bg-[#182028]/90">
-        <div className="flex items-center gap-2 text-xs text-[#D8CCC0]">
-          <MapPin className="w-3.5 h-3.5 text-[#E8DCCF]" />
-          <span className="font-semibold text-[#F4EDE4] uppercase tracking-[0.06em]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9]">
+        <div className="flex items-center gap-2 text-xs text-[#2d3b34]">
+          <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="font-bold text-[#0f1714] uppercase tracking-[0.06em]">
             Chennai District Flood &amp; Evacuation Map
           </span>
-          <span className="text-[#7D746B]" aria-hidden="true">·</span>
-          <span className="text-[#AFA59B]">Click any road segment to toggle flood blockage</span>
+          <span className="text-[#73857b]" aria-hidden="true">·</span>
+          <span className="text-[#4a5c53]">Click any road segment to toggle flood blockage</span>
         </div>
-        <div className="flex items-center gap-1 rounded-lg bg-[#141A21] p-1 border border-[#E8DCCF]/14">
-          <button
-            type="button"
-            onClick={() => setViewMode('leaflet')}
-            className={`relative px-2.5 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-              viewMode === 'leaflet' ? 'text-[#1E262E]' : 'text-[#AFA59B] hover:text-[#F4EDE4]'
-            }`}
+        <div className="flex flex-wrap items-center gap-2">
+          {blockedEdgeIds.length > 0 && (
+            <button
+              type="button"
+              onClick={clearRoadBlockages}
+              className="px-3 py-1 rounded-full text-[11px] font-semibold bg-red-50 border border-red-300 text-red-700 hover:bg-red-100 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              Reset {blockedEdgeIds.length} Blocked Road{blockedEdgeIds.length === 1 ? '' : 's'}
+            </button>
+          )}
+          <div
+            className="flex items-center gap-1 rounded-full bg-[#eaf4ee] p-1 border border-[#0f1714]/[0.08]"
+            role="group"
+            aria-label="Map display mode"
           >
-            {viewMode === 'leaflet' && (
-              <motion.span
-                layoutId="map-mode-pill"
-                transition={{ duration: 0.22, ease: EASE_EXPO_OUT }}
-                className="absolute inset-0 rounded-md bg-[#E8DCCF]"
-                aria-hidden="true"
-              />
-            )}
-            <span className="relative z-10">OSM Leaflet</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode('schematic')}
-            className={`relative px-2.5 py-1 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
-              viewMode === 'schematic' ? 'text-[#1E262E]' : 'text-[#AFA59B] hover:text-[#F4EDE4]'
-            }`}
-          >
-            {viewMode === 'schematic' && (
-              <motion.span
-                layoutId="map-mode-pill"
-                transition={{ duration: 0.22, ease: EASE_EXPO_OUT }}
-                className="absolute inset-0 rounded-md bg-[#E8DCCF]"
-                aria-hidden="true"
-              />
-            )}
-            <Layers className="relative z-10 w-3 h-3" />
-            <span className="relative z-10">Vector Schematic</span>
-          </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === 'leaflet'}
+              onClick={() => setViewMode('leaflet')}
+              className={`relative px-3 py-1 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                viewMode === 'leaflet' ? 'text-white' : 'text-[#4a5c53] hover:text-[#0f1714]'
+              }`}
+            >
+              {viewMode === 'leaflet' && (
+                <motion.span
+                  layoutId="map-mode-pill"
+                  transition={{ duration: 0.22, ease: EASE_EXPO_OUT }}
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="relative z-10">OSM Leaflet</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === 'schematic'}
+              onClick={() => setViewMode('schematic')}
+              className={`relative px-3 py-1 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                viewMode === 'schematic' ? 'text-white' : 'text-[#4a5c53] hover:text-[#0f1714]'
+              }`}
+            >
+              {viewMode === 'schematic' && (
+                <motion.span
+                  layoutId="map-mode-pill"
+                  transition={{ duration: 0.22, ease: EASE_EXPO_OUT }}
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700"
+                  aria-hidden="true"
+                />
+              )}
+              <Layers className="relative z-10 w-3 h-3" aria-hidden="true" />
+              <span className="relative z-10">Vector Schematic</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -312,12 +345,12 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className={`relative w-full ${heightClass} aazhi-dark-tiles`}
+            className={`relative w-full ${heightClass} bg-[#eef5f1]`}
           >
             <div ref={mapContainerRef} className="w-full h-full z-0" />
             {tileErrorCount > 0 && (
-              <div className="absolute top-2 right-2 z-[500] rounded-lg bg-[#1C252E]/95 border border-[#E8DCCF]/25 px-2.5 py-1 text-xs text-[#F4EDE4] flex items-center gap-1.5">
-                <ShieldAlert className="w-3.5 h-3.5" />
+              <div className="absolute top-2 right-2 z-[500] rounded-xl bg-white/95 border border-emerald-600/25 shadow-sm px-3 py-1.5 text-xs text-[#0f1714] flex items-center gap-1.5">
+                <ShieldAlert className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Map tiles limited — Vector Schematic available</span>
               </div>
             )}
@@ -329,37 +362,37 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className={`relative w-full ${heightClass} bg-[#182028] overflow-hidden`}
+            className={`relative w-full ${heightClass} bg-[#f2f8f4] overflow-hidden`}
           >
             <svg viewBox="0 0 820 460" className="w-full h-full select-none">
               <path
                 d="M 650 0 L 820 0 L 820 460 L 635 460 Q 655 320 675 215 Q 690 120 715 0 Z"
-                fill="#222E3A"
-                opacity="0.9"
+                fill="#d8efe4"
+                opacity="0.95"
               />
               <path
                 d="M 635 460 Q 655 320 675 215 Q 690 120 715 0"
                 fill="none"
-                stroke="rgba(232,220,207,0.28)"
+                stroke="rgba(5,150,105,0.45)"
                 strokeWidth="1.5"
               />
-              <text x="725" y="235" fill="#C9BEB2" fontSize="10.5" opacity="0.65" fontWeight="600">
+              <text x="722" y="235" fill="#047857" fontSize="10.5" opacity="0.75" fontWeight="700">
                 BAY OF BENGAL
               </text>
 
               <path
                 d="M 70 395 Q 260 365 440 318 Q 560 285 655 292"
                 fill="none"
-                stroke="#5C6670"
+                stroke="#cbd8d1"
                 strokeWidth="2.5"
-                opacity="0.55"
+                opacity="0.8"
               />
               <path
                 d="M 140 85 Q 350 92 520 72 Q 615 62 695 52"
                 fill="none"
-                stroke="#5C6670"
+                stroke="#cbd8d1"
                 strokeWidth="2.2"
-                opacity="0.55"
+                opacity="0.8"
               />
 
               {evaluatedRoads.map((edge) => {
@@ -371,30 +404,39 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
                 const isActive = activeRouteEdgeSet.has(edge.id);
                 const isOld = oldRouteEdgeSet.has(edge.id);
 
-                let stroke = '#495460';
+                let stroke = '#8da197';
                 let strokeWidth = 2;
                 let dash: string | undefined;
                 if (edge.isBlocked) {
-                  stroke = '#EF4444';
+                  stroke = '#DC2626';
                   strokeWidth = 3;
                   dash = '6 5';
                 } else if (isActive) {
-                  stroke = '#22C55E';
+                  stroke = '#059669';
                   strokeWidth = 4.5;
                 } else if (isOld) {
-                  stroke = '#E8DCCF';
+                  stroke = '#10B981';
                   strokeWidth = 3;
                   dash = '4 4';
                 } else if (edge.safetyLabel === 'Caution') {
-                  stroke = '#F59E0B';
+                  stroke = '#D97706';
                   strokeWidth = 2.4;
                 }
 
                 return (
                   <g
                     key={edge.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${edge.name} (${edge.safetyLabel}) — toggle flood blockage`}
                     onClick={() => toggleRoadBlockage(edge.id)}
-                    className="cursor-pointer transition-opacity hover:opacity-80"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleRoadBlockage(edge.id);
+                      }
+                    }}
+                    className="cursor-pointer transition-opacity hover:opacity-80 focus:outline-none"
                   >
                     <line
                       x1={p1.x}
@@ -405,6 +447,7 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
                       strokeWidth={strokeWidth}
                       strokeDasharray={dash}
                       strokeLinecap="round"
+                      className={isActive && !edge.isBlocked ? 'ks-route-flow' : undefined}
                     />
                     <title>{`${edge.name} (${edge.distanceKm} km · ${edge.safetyLabel}) — Click to toggle blockage`}</title>
                   </g>
@@ -421,8 +464,8 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
                       cx={pt.x}
                       cy={pt.y}
                       r={3.5}
-                      fill="#1C252E"
-                      stroke="#8F867D"
+                      fill="#ffffff"
+                      stroke="#4a5c53"
                       strokeWidth={1.5}
                     >
                       <title>{n.name}</title>
@@ -433,11 +476,21 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
               {habitations.map((hab) => {
                 const pt = project(hab.lat, hab.lng);
                 const hex = getRiskColorHex(hab.riskCategory);
+                const isHighlighted = highlightedHabitationId === hab.id;
                 return (
                   <g
                     key={hab.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${hab.name}, risk score ${hab.riskScore}`}
                     onClick={() => onSelectHabitation?.(hab.id)}
-                    className="cursor-pointer"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onSelectHabitation?.(hab.id);
+                      }
+                    }}
+                    className="cursor-pointer focus:outline-none"
                   >
                     {(hab.isRedZone || hab.riskScore >= 60) && (
                       <circle
@@ -445,19 +498,40 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
                         cy={pt.y}
                         r={hab.isRedZone ? 30 : 21}
                         fill={hex}
-                        fillOpacity={hab.isRedZone ? 0.18 : 0.1}
+                        fillOpacity={hab.isRedZone ? 0.16 : 0.1}
                         stroke={hex}
                         strokeOpacity={0.55}
                         strokeWidth={1}
                       />
                     )}
-                    <circle cx={pt.x} cy={pt.y} r={7.5} fill={hex} stroke="#1C252E" strokeWidth={2} />
+                    {isHighlighted && (
+                      <circle
+                        cx={pt.x}
+                        cy={pt.y}
+                        r={15}
+                        fill="rgba(5,150,105,0.14)"
+                        stroke="#059669"
+                        strokeWidth={2}
+                        strokeDasharray="4 3"
+                      />
+                    )}
+                    <circle
+                      cx={pt.x}
+                      cy={pt.y}
+                      r={isHighlighted ? 9 : 7.5}
+                      fill={hex}
+                      stroke={isHighlighted ? '#047857' : '#ffffff'}
+                      strokeWidth={2}
+                    />
                     <text
                       x={pt.x + 11}
                       y={pt.y + 4}
-                      fill="#F4EDE4"
+                      fill={isHighlighted ? '#047857' : '#0f1714'}
+                      stroke="#f2f8f4"
+                      strokeWidth={3}
+                      paintOrder="stroke"
                       fontSize="11"
-                      fontWeight="600"
+                      fontWeight={isHighlighted ? '700' : '600'}
                     >
                       {hab.name} ({hab.riskScore})
                     </text>
@@ -470,8 +544,17 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
                 return (
                   <g
                     key={sh.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${sh.name}, ${sh.availableCapacity} available slots`}
                     onClick={() => onSelectShelter?.(sh.id)}
-                    className="cursor-pointer"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onSelectShelter?.(sh.id);
+                      }
+                    }}
+                    className="cursor-pointer focus:outline-none"
                   >
                     <rect
                       x={pt.x - 8}
@@ -479,21 +562,30 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
                       width={16}
                       height={16}
                       rx={4}
-                      fill="#E8DCCF"
-                      stroke="#1E262E"
+                      fill="#059669"
+                      stroke="#ffffff"
                       strokeWidth={1.5}
                     />
                     <text
                       x={pt.x}
                       y={pt.y + 3.5}
                       textAnchor="middle"
-                      fill="#1E262E"
+                      fill="#ffffff"
                       fontSize="9.5"
                       fontWeight="700"
                     >
                       S
                     </text>
-                    <text x={pt.x + 12} y={pt.y + 4} fill="#DFD2C3" fontSize="10.5" fontWeight="500">
+                    <text
+                      x={pt.x + 12}
+                      y={pt.y + 4}
+                      fill="#047857"
+                      stroke="#f2f8f4"
+                      strokeWidth={3}
+                      paintOrder="stroke"
+                      fontSize="10.5"
+                      fontWeight="600"
+                    >
                       {sh.area} Shelter
                     </text>
                   </g>
@@ -504,33 +596,33 @@ export const ChennaiMap: React.FC<ChennaiMapProps> = ({
         )}
       </AnimatePresence>
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 border-t border-[#E8DCCF]/14 bg-[#182028]/90 text-xs text-[#D8CCC0]">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5 border-t border-[#0f1714]/[0.08] bg-[#f7fbf9] text-xs text-[#2d3b34]">
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-red-600 inline-block" />
           Critical Red Zone (80–100)
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-orange-600 inline-block" />
           Very High / High (40–79)
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
           Moderate (20–39)
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block" />
           Low (0–19)
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-[#E8DCCF] border border-[#1E262E] inline-block" />
+          <span className="w-3 h-3 rounded bg-emerald-600 border border-white shadow-sm inline-block" />
           Safe Shelter
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-4 h-0.5 bg-emerald-400 inline-block" />
+          <span className="w-4 h-0.5 bg-emerald-600 inline-block" />
           Active Safe Route
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-4 h-0.5 bg-red-500 inline-block border-b border-dashed border-red-400" />
+          <span className="w-4 h-0.5 bg-red-600 inline-block border-b border-dashed border-red-500" />
           Blocked / Flooded Road
         </span>
       </div>

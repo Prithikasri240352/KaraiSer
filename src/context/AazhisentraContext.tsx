@@ -82,9 +82,30 @@ function loadPersistedState(): PersistedState {
   }
 }
 
+export interface PassDraftSeed {
+  holderName?: string;
+  headcount?: number;
+  habitationId: string;
+  shelterId?: string;
+  nonce: number;
+}
+
 interface AazhisentraContextValue {
   activeSection: NavSection;
   setActiveSection: (s: NavSection) => void;
+  shelterSubTab: 'capacity' | 'routing' | 'mcmf';
+  setShelterSubTab: (tab: 'capacity' | 'routing' | 'mcmf') => void;
+  selectedHabitationId: string;
+  setSelectedHabitationId: (id: string) => void;
+  passDraft: PassDraftSeed | null;
+  clearPassDraft: () => void;
+  navigateToPassGenerator: (draft: {
+    holderName?: string;
+    headcount?: number;
+    habitationId: string;
+    shelterId?: string;
+  }) => void;
+  navigateToRoutePlanner: (originHabId: string, destShelterId?: string | null) => void;
   simControls: SimulationControls;
   setSimControls: React.Dispatch<React.SetStateAction<SimulationControls>>;
   habitations: ComputedHabitation[];
@@ -132,6 +153,9 @@ export const AazhisentraProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const initial = useMemo(() => loadPersistedState(), []);
 
   const [activeSection, setActiveSection] = useState<NavSection>('command-centre');
+  const [shelterSubTab, setShelterSubTab] = useState<'capacity' | 'routing' | 'mcmf'>('capacity');
+  const [selectedHabitationId, setSelectedHabitationId] = useState<string>('hab-velachery');
+  const [passDraft, setPassDraft] = useState<PassDraftSeed | null>(null);
   const [simControls, setSimControls] = useState<SimulationControls>(initial.simControls);
   const [shelterBaseList, setShelterBaseList] = useState<ShelterBase[]>(initial.shelters);
   const [blockedEdgeIds, setBlockedEdgeIds] = useState<string[]>(initial.blockedEdgeIds);
@@ -318,6 +342,36 @@ export const AazhisentraProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const runDStarReplannerNow = useCallback(() => setManualRouteRunCounter((c) => c + 1), []);
   const runMCMFNow = useCallback(() => setManualMcmfCounter((c) => c + 1), []);
 
+  const clearPassDraft = useCallback(() => setPassDraft(null), []);
+
+  const navigateToPassGenerator = useCallback(
+    (draft: {
+      holderName?: string;
+      headcount?: number;
+      habitationId: string;
+      shelterId?: string;
+    }) => {
+      setSelectedHabitationId(draft.habitationId);
+      setPassDraft({ ...draft, nonce: Date.now() });
+      setActiveSection('emergency-operations');
+    },
+    []
+  );
+
+  const navigateToRoutePlanner = useCallback(
+    (originHabId: string, destShelterId?: string | null) => {
+      setSelectedHabitationId(originHabId);
+      setRouteOriginId(originHabId);
+      if (destShelterId) {
+        setRouteDestinationId(destShelterId);
+      }
+      setManualRouteRunCounter((c) => c + 1);
+      setShelterSubTab('routing');
+      setActiveSection('shelter-evacuation');
+    },
+    []
+  );
+
   const issuePass = useCallback(
     async (params: {
       holderName: string;
@@ -487,6 +541,14 @@ export const AazhisentraProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const value: AazhisentraContextValue = {
     activeSection,
     setActiveSection,
+    shelterSubTab,
+    setShelterSubTab,
+    selectedHabitationId,
+    setSelectedHabitationId,
+    passDraft,
+    clearPassDraft,
+    navigateToPassGenerator,
+    navigateToRoutePlanner,
     simControls,
     setSimControls,
     habitations,

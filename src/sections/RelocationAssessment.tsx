@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Activity, ArrowUpDown, Navigation, QrCode } from 'lucide-react';
 import { motion } from 'motion/react';
 import { AnimatedCounter, EASE_EXPO_OUT, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import { SimulationBar } from '../components/SimulationBar';
@@ -6,21 +7,37 @@ import { useAazhisentra } from '../context/AazhisentraContext';
 import { PriorityLevel } from '../types/aazhisentra';
 import { getPriorityTextClass, getRiskTextClass } from '../utils/riskStyles';
 
+type SortMode = 'priority' | 'risk' | 'vulnerability' | 'demand';
+
 export const RelocationAssessment: React.FC = () => {
-  const { habitations, shelters } = useAazhisentra();
+  const {
+    habitations,
+    shelters,
+    setSelectedHabitationId,
+    setActiveSection,
+    navigateToRoutePlanner,
+    navigateToPassGenerator,
+  } = useAazhisentra();
   const [priorityFilter, setPriorityFilter] = useState<'all' | PriorityLevel>('all');
+  const [sortBy, setSortBy] = useState<SortMode>('priority');
   const [searchTerm, setSearchTerm] = useState('');
 
   const shelterMap = useMemo(() => new Map(shelters.map((s) => [s.id, s])), [shelters]);
 
   const filtered = useMemo(() => {
     return [...habitations]
-      .sort(
-        (a, b) =>
+      .sort((a, b) => {
+        if (sortBy === 'risk') return b.riskScore - a.riskScore || a.priorityLevel - b.priorityLevel;
+        if (sortBy === 'vulnerability') {
+          return b.vulnerabilityScore - a.vulnerabilityScore || b.riskScore - a.riskScore;
+        }
+        if (sortBy === 'demand') return b.relocationDemand - a.relocationDemand;
+        return (
           a.priorityLevel - b.priorityLevel ||
           b.vulnerabilityScore - a.vulnerabilityScore ||
           b.riskScore - a.riskScore
-      )
+        );
+      })
       .filter((h) => {
         if (priorityFilter !== 'all' && h.priorityLevel !== priorityFilter) return false;
         if (searchTerm.trim()) {
@@ -29,7 +46,7 @@ export const RelocationAssessment: React.FC = () => {
         }
         return true;
       });
-  }, [habitations, priorityFilter, searchTerm]);
+  }, [habitations, priorityFilter, searchTerm, sortBy]);
 
   const priorityCounts = useMemo(
     () => ({
@@ -42,11 +59,11 @@ export const RelocationAssessment: React.FC = () => {
   );
 
   const filterOptions: { id: 'all' | PriorityLevel; label: string; hoverClass: string }[] = [
-    { id: 'all', label: `All (${habitations.length})`, hoverClass: 'hover:text-[#F4EDE4]' },
-    { id: 1, label: `P1 Immediate (${priorityCounts.p1})`, hoverClass: 'hover:text-red-300' },
-    { id: 2, label: `P2 Urgent (${priorityCounts.p2})`, hoverClass: 'hover:text-orange-300' },
-    { id: 3, label: `P3 Planned (${priorityCounts.p3})`, hoverClass: 'hover:text-amber-300' },
-    { id: 4, label: `P4 Monitoring (${priorityCounts.p4})`, hoverClass: 'hover:text-emerald-300' },
+    { id: 'all', label: `All (${habitations.length})`, hoverClass: 'hover:text-[#0f1714]' },
+    { id: 1, label: `P1 Immediate (${priorityCounts.p1})`, hoverClass: 'hover:text-red-700' },
+    { id: 2, label: `P2 Urgent (${priorityCounts.p2})`, hoverClass: 'hover:text-orange-700' },
+    { id: 3, label: `P3 Planned (${priorityCounts.p3})`, hoverClass: 'hover:text-amber-700' },
+    { id: 4, label: `P4 Monitoring (${priorityCounts.p4})`, hoverClass: 'hover:text-emerald-700' },
   ];
 
   return (
@@ -54,23 +71,28 @@ export const RelocationAssessment: React.FC = () => {
       <SimulationBar />
 
       <div className="ks-glass-card p-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-1 rounded-xl bg-[#141A21] p-1 border border-[#E8DCCF]/14">
+        <div
+          className="flex flex-wrap items-center gap-1 rounded-full bg-[#eaf4ee] p-1 border border-[#0f1714]/[0.08]"
+          role="group"
+          aria-label="Filter habitations by relocation priority"
+        >
           {filterOptions.map((opt) => {
             const active = priorityFilter === opt.id;
             return (
               <button
                 key={String(opt.id)}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setPriorityFilter(opt.id)}
-                className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  active ? 'text-[#1E262E]' : `text-[#AFA59B] ${opt.hoverClass}`
+                className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  active ? 'text-white' : `text-[#4a5c53] ${opt.hoverClass}`
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="priority-filter-pill"
                     transition={{ duration: 0.22, ease: EASE_EXPO_OUT }}
-                    className="absolute inset-0 rounded-lg bg-[#E8DCCF] shadow-sm"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-700 shadow-sm"
                     aria-hidden="true"
                   />
                 )}
@@ -80,13 +102,45 @@ export const RelocationAssessment: React.FC = () => {
           })}
         </div>
 
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Filter by habitation or zone code..."
-          className="ks-input px-3 py-1.5 text-xs w-full sm:w-64"
-        />
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 rounded-full bg-[#f4f9f6] px-3 py-1.5 border border-[#0f1714]/12">
+            <ArrowUpDown className="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
+            <label htmlFor="reloc-sort" className="text-[11px] text-[#4a5c53] whitespace-nowrap">
+              Sort:
+            </label>
+            <select
+              id="reloc-sort"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortMode)}
+              className="bg-transparent text-xs font-medium text-[#0f1714] focus:outline-none cursor-pointer"
+            >
+              <option value="priority" className="bg-white text-[#0f1714]">
+                Priority Tier
+              </option>
+              <option value="risk" className="bg-white text-[#0f1714]">
+                Highest Risk Score
+              </option>
+              <option value="vulnerability" className="bg-white text-[#0f1714]">
+                Vulnerability Score
+              </option>
+              <option value="demand" className="bg-white text-[#0f1714]">
+                Evacuee Demand
+              </option>
+            </select>
+          </div>
+
+          <label htmlFor="reloc-search" className="sr-only">
+            Filter habitations by name or zone code
+          </label>
+          <input
+            id="reloc-search"
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Filter by habitation or zone code..."
+            className="ks-input px-3.5 py-2 text-xs w-full sm:w-60"
+          />
+        </div>
       </div>
 
       {filtered.length === 0 ? (
@@ -95,8 +149,8 @@ export const RelocationAssessment: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="ks-glass-card p-8 text-center"
         >
-          <div className="text-sm font-medium text-[#F4EDE4]">No habitations match this filter</div>
-          <p className="text-xs text-[#AFA59B] mt-1">
+          <div className="text-sm font-medium text-[#0f1714]">No habitations match this filter</div>
+          <p className="text-xs text-[#4a5c53] mt-1">
             Clear the search filter or select All Priorities to inspect all 8 Chennai habitations.
           </p>
           <button
@@ -105,15 +159,15 @@ export const RelocationAssessment: React.FC = () => {
               setPriorityFilter('all');
               setSearchTerm('');
             }}
-            className="ks-btn-primary mt-4 px-4 py-2 text-xs font-semibold"
+            className="ks-btn-primary mt-4 px-5 py-2 text-xs font-semibold"
           >
             Reset Filters
           </button>
         </motion.div>
       ) : (
         <StaggerGrid
-          key={`${priorityFilter}-${searchTerm}`}
-          className="ks-glass-card divide-y divide-[#E8DCCF]/12 overflow-hidden"
+          key={`${priorityFilter}-${sortBy}-${searchTerm}`}
+          className="ks-glass-card divide-y divide-[#0f1714]/[0.08] overflow-hidden"
           staggerDelay={0.03}
         >
           {filtered.map((hab, idx) => {
@@ -123,27 +177,27 @@ export const RelocationAssessment: React.FC = () => {
 
             return (
               <StaggerItem key={hab.id}>
-                <div className="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start transition-colors duration-150 hover:bg-[#E8DCCF]/[0.03]">
+                <div className="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start transition-colors duration-150 hover:bg-[#f7fbf9]">
                   <div className="lg:col-span-4">
-                    <div className="text-xs text-[#AFA59B] font-mono tabular-nums">
+                    <div className="text-xs text-[#5b6e64] font-mono tabular-nums">
                       0{idx + 1}. {hab.zoneCode}
                     </div>
                     <div className="flex items-baseline justify-between gap-2 mt-1">
-                      <h4 className="text-base font-semibold text-[#F4EDE4]">{hab.name}</h4>
+                      <h4 className="font-display text-base font-bold text-[#0f1714]">{hab.name}</h4>
                       <span className={`text-xs font-semibold ${getPriorityTextClass(hab.priorityLevel)}`}>
                         {hab.priorityLabel}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-[#E8DCCF]/12 text-xs">
+                    <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-[#0f1714]/[0.08] text-xs">
                       <div>
-                        <div className="text-[#AFA59B]">Vulnerability</div>
-                        <div className="text-sm font-semibold font-mono tabular-nums text-[#F4EDE4] mt-0.5">
+                        <div className="text-[#4a5c53]">Vulnerability</div>
+                        <div className="text-sm font-semibold font-mono tabular-nums text-[#0f1714] mt-0.5">
                           <AnimatedCounter value={hab.vulnerabilityScore} />/100
                         </div>
                       </div>
                       <div>
-                        <div className="text-[#AFA59B]">Hazard Risk</div>
+                        <div className="text-[#4a5c53]">Hazard Risk</div>
                         <div
                           className={`text-sm font-semibold font-mono tabular-nums mt-0.5 ${getRiskTextClass(
                             hab.riskCategory
@@ -153,8 +207,8 @@ export const RelocationAssessment: React.FC = () => {
                         </div>
                       </div>
                       <div>
-                        <div className="text-[#AFA59B]">Evacuee Demand</div>
-                        <div className="text-sm font-semibold font-mono tabular-nums text-[#F4EDE4] mt-0.5">
+                        <div className="text-[#4a5c53]">Evacuee Demand</div>
+                        <div className="text-sm font-semibold font-mono tabular-nums text-emerald-700 mt-0.5">
                           <AnimatedCounter value={hab.relocationDemand} />
                         </div>
                       </div>
@@ -163,59 +217,102 @@ export const RelocationAssessment: React.FC = () => {
 
                   <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2.5 text-xs">
                     <div>
-                      <div className="text-[#AFA59B]">Flood Exposure</div>
-                      <div className="font-mono tabular-nums text-[#F4EDE4] font-medium">
+                      <div className="text-[#5b6e64]">Flood Exposure</div>
+                      <div className="font-mono tabular-nums text-[#0f1714] font-medium">
                         {hab.effectiveFloodDepthM.toFixed(2)} m
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#AFA59B]">Pop. Density</div>
-                      <div className="font-mono tabular-nums text-[#F4EDE4] font-medium">
+                      <div className="text-[#5b6e64]">Pop. Density</div>
+                      <div className="font-mono tabular-nums text-[#0f1714] font-medium">
                         {hab.populationDensity.toLocaleString()}/km²
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#AFA59B]">Elderly Cohort</div>
-                      <div className="font-mono tabular-nums text-[#F4EDE4] font-medium">
+                      <div className="text-[#5b6e64]">Elderly Cohort</div>
+                      <div className="font-mono tabular-nums text-[#0f1714] font-medium">
                         {hab.vulnerableCounts.elderly.toLocaleString()}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#AFA59B]">Children Cohort</div>
-                      <div className="font-mono tabular-nums text-[#F4EDE4] font-medium">
+                      <div className="text-[#5b6e64]">Children Cohort</div>
+                      <div className="font-mono tabular-nums text-[#0f1714] font-medium">
                         {hab.vulnerableCounts.children.toLocaleString()}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#AFA59B]">Persons w/ Disab.</div>
-                      <div className="font-mono tabular-nums text-[#F4EDE4] font-medium">
+                      <div className="text-[#5b6e64]">Persons w/ Disab.</div>
+                      <div className="font-mono tabular-nums text-[#0f1714] font-medium">
                         {hab.vulnerableCounts.pwd.toLocaleString()}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#AFA59B]">Road / EMS Access</div>
-                      <div className="font-mono tabular-nums text-[#F4EDE4] font-medium">
+                      <div className="text-[#5b6e64]">Road / EMS Access</div>
+                      <div className="font-mono tabular-nums text-[#0f1714] font-medium">
                         {hab.effectiveRoadAccessibility} / {hab.emergencyAccessibility}
                       </div>
                     </div>
                   </div>
 
-                  <div className="lg:col-span-4 ks-cream-inset p-3.5">
-                    <div className="text-xs font-semibold text-[#1E262E] mb-1.5">
-                      Why Relocation Decision Triggered
+                  <div className="lg:col-span-4 ks-cream-inset p-3.5 space-y-2.5">
+                    <div>
+                      <div className="text-xs font-semibold text-[#0f1714] mb-1.5">
+                        Why Relocation Decision Triggered
+                      </div>
+                      <ul className="space-y-1 text-xs text-[#3f4f46] list-disc pl-4">
+                        {hab.priorityReasons.map((reason, rIdx) => (
+                          <li key={rIdx}>{reason}</li>
+                        ))}
+                      </ul>
+                      <div className="mt-2.5 pt-2 border-t border-[#0f1714]/10 text-xs text-[#47554e]">
+                        Primary Shelter Target:{' '}
+                        <span className="text-emerald-700 font-semibold">
+                          {recShelter
+                            ? `${recShelter.name} (${recShelter.availableCapacity.toLocaleString()} slots free)`
+                            : 'No reachable shelter with open capacity'}
+                        </span>
+                      </div>
                     </div>
-                    <ul className="space-y-1 text-xs text-[#4C4640] list-disc pl-4">
-                      {hab.priorityReasons.map((reason, rIdx) => (
-                        <li key={rIdx}>{reason}</li>
-                      ))}
-                    </ul>
-                    <div className="mt-2.5 pt-2 border-t border-[#1E262E]/12 text-xs text-[#5C554E]">
-                      Primary Shelter Target:{' '}
-                      <span className="text-[#1E262E] font-semibold">
-                        {recShelter
-                          ? `${recShelter.name} (${recShelter.availableCapacity.toLocaleString()} slots free)`
-                          : 'No reachable shelter with open capacity'}
-                      </span>
+
+                    <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#0f1714]/10">
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.97 }}
+                        onClick={() => navigateToRoutePlanner(hab.id, hab.recommendedShelterId)}
+                        className="px-2.5 py-1.5 rounded-full bg-emerald-600 text-white hover:bg-emerald-700 text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                      >
+                        <Navigation className="w-3 h-3" aria-hidden="true" />
+                        Plan Route
+                      </motion.button>
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.97 }}
+                        onClick={() =>
+                          navigateToPassGenerator({
+                            habitationId: hab.id,
+                            shelterId: hab.recommendedShelterId ?? undefined,
+                          })
+                        }
+                        className="px-2.5 py-1.5 rounded-full bg-white border border-[#0f1714]/20 text-[#0f1714] hover:border-emerald-600 hover:text-emerald-800 text-[11px] font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                      >
+                        <QrCode className="w-3 h-3 text-emerald-700" aria-hidden="true" />
+                        Prepare QR
+                      </motion.button>
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.97 }}
+                        onClick={() => {
+                          setSelectedHabitationId(hab.id);
+                          setActiveSection('hazard-intelligence');
+                        }}
+                        className="px-2.5 py-1.5 rounded-full bg-transparent text-[#3f4f46] hover:text-[#0f1714] hover:bg-[#0f1714]/5 text-[11px] font-medium inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                      >
+                        <Activity className="w-3 h-3" aria-hidden="true" />
+                        Hazard Profile
+                      </motion.button>
                     </div>
                   </div>
                 </div>

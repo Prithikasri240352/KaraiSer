@@ -1,4 +1,15 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import {
+  browserLocalPersistence,
+  browserSessionPersistence,
+  onAuthStateChanged,
+  setPersistence,
+  signInWithPopup,
+  signOut,
+  type User as FirebaseUser,
+} from 'firebase/auth';
+import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+import { OperationType, auth, db, googleProvider, handleFirestoreError } from '../firebase';
 
 export interface KaraiSerUser {
   id: string;
@@ -17,16 +28,26 @@ export interface AuthSession {
   username: string;
   role: string;
   signedInAt: string;
+  authProvider?: 'local' | 'google';
+  photoUrl?: string;
+}
+
+export interface GoogleLoginResult {
+  ok: boolean;
+  cancelled?: boolean;
+  error?: string;
 }
 
 interface AuthContextValue {
   session: AuthSession | null;
+  authReady: boolean;
   rememberedEmail: string;
   login: (params: {
     identifier: string;
     password: string;
     rememberMe: boolean;
   }) => Promise<{ ok: boolean; error?: string }>;
+  loginWithGoogle: (rememberMe?: boolean) => Promise<GoogleLoginResult>;
   signup: (params: {
     fullName: string;
     email: string;
@@ -45,7 +66,7 @@ interface AuthContextValue {
     code: string;
     newPassword: string;
   }) => { ok: boolean; error?: string };
-  logout: () => void;
+  logout: () => Promise<void>;
 }
 
 const USERS_KEY = 'karaiser_users_v1';
@@ -90,11 +111,74 @@ function loadSession(): AuthSession | null {
   }
 }
 
+async function syncGoogleUserProfile(fbUser: FirebaseUser): Promise<string> {
+  const defaultRole = 'Chennai District Operations Officer';
+  if (!fbUser.email || !fbUser.emailVerified) {
+    return defaultRole;
+  }
+
+  const userPath = `users/${fbUser.uid}`;
+  const userRef = doc(db, 'users', fbUser.uid);
+
+  try {
+    const snap = await getDoc(userRef);
+    const cleanName = (fbUser.displayName?.trim() || fbUser.email.split('@')[0] || 'KaraiSer Operator').slice(0, 120);
+    const cleanEmail = fbUser.email.trim().slice(0, 180);
+    const cleanPhoto = fbUser.photoURL?.trim().slice(0, 512);
+
+    if (!snap.exists()) {
+      await setDoc(userRef, {
+        uid: fbUser.uid,
+        fullName: cleanName,
+        email: cleanEmail,
+        role: defaultRole,
+        ...(cleanPhoto ? { photoUrl: cleanPhoto } : {}),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      return defaultRole;
+    }
+
+    const existingData = snap.data() as { role?: string };
+    const resolvedRole = existingData.role?.trim() || defaultRole;
+    await updateDoc(userRef, {
+      fullName: cleanName,
+      ...(cleanPhoto ? { photoUrl: cleanPhoto } : {}),
+      updatedAt: serverTimestamp(),
+    });
+    return resolvedRole;
+  } catch (error) {
+    // Log structured Firestore error per security diagnostics; never block verified Google session
+    try {
+      handleFirestoreError(error, OperationType.WRITE, userPath);
+    } catch {
+      // Structured error logged in console
+    }
+    return defaultRole;
+  }
+}
+
+function buildFirebaseSession(fbUser: FirebaseUser, role: string): AuthSession {
+  const email = fbUser.email ?? '';
+  const username = email.includes('@') ? email.split('@')[0] : fbUser.uid.slice(0, 10);
+  return {
+    userId: fbUser.uid,
+    fullName: fbUser.displayName?.trim() || username || 'KaraiSer Operator',
+    email,
+    username,
+    role,
+    signedInAt: new Date().toISOString(),
+    authProvider: 'google',
+    photoUrl: fbUser.photoURL ?? undefined,
+  };
+}
+
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [users, setUsers] = useState<KaraiSerUser[]>(() => loadUsers());
   const [session, setSession] = useState<AuthSession | null>(() => loadSession());
+  const [authReady, setAuthReady] = useState(false);
   const [rememberedEmail, setRememberedEmail] = useState<string>(() => {
     try {
       return localStorage.getItem(REMEMBER_EMAIL_KEY) ?? 'operator@karaiser.in';
@@ -112,22 +196,41 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [users]);
 
-  const persistSession = useCallback((nextSession: AuthSession, rememberMe: boolean, email: string) => {
-    setSession(nextSession);
-    try {
-      if (rememberMe) {
-        localStorage.setItem(SESSION_KEY, JSON.stringify(nextSession));
-        localStorage.setItem(REMEMBER_EMAIL_KEY, email);
-        sessionStorage.removeItem(SESSION_TEMP_KEY);
-        setRememberedEmail(email);
-      } else {
-        sessionStorage.setItem(SESSION_TEMP_KEY, JSON.stringify(nextSession));
-        localStorage.removeItem(SESSION_KEY);
-        localStorage.removeItem(REMEMBER_EMAIL_KEY);
+  const persistSession = useCallback(
+    (nextSession: AuthSession, rememberMe: boolean, email: string) => {
+      setSession(nextSession);
+      try {
+        if (rememberMe) {
+          localStorage.setItem(SESSION_KEY, JSON.stringify(nextSession));
+          if (email) {
+            localStorage.setItem(REMEMBER_EMAIL_KEY, email);
+            setRememberedEmail(email);
+          }
+          sessionStorage.removeItem(SESSION_TEMP_KEY);
+        } else {
+          sessionStorage.setItem(SESSION_TEMP_KEY, JSON.stringify(nextSession));
+          localStorage.removeItem(SESSION_KEY);
+        }
+      } catch {
+        // Ignore storage errors
       }
-    } catch {
-      // Ignore storage errors
-    }
+    },
+    []
+  );
+
+  // Sync Firebase Auth state (for Google OAuth persistence across reloads)
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+      if (fbUser) {
+        const role = await syncGoogleUserProfile(fbUser);
+        const nextSession = buildFirebaseSession(fbUser, role);
+        setSession(nextSession);
+      } else {
+        setSession((prev) => (prev?.authProvider === 'google' ? null : prev));
+      }
+      setAuthReady(true);
+    });
+    return () => unsubscribe();
   }, []);
 
   const login = useCallback(
@@ -140,7 +243,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       password: string;
       rememberMe: boolean;
     }) => {
-      await new Promise((r) => setTimeout(r, 380));
+      await new Promise((r) => setTimeout(r, 340));
       const cleanId = identifier.trim().toLowerCase();
       if (!cleanId || !password) {
         return { ok: false, error: 'Please enter both your email/username and password.' };
@@ -163,11 +266,75 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         username: matched.username,
         role: matched.role,
         signedInAt: new Date().toISOString(),
+        authProvider: 'local',
       };
       persistSession(nextSession, rememberMe, matched.email);
       return { ok: true };
     },
     [users, persistSession]
+  );
+
+  const loginWithGoogle = useCallback(
+    async (rememberMe = true): Promise<GoogleLoginResult> => {
+      try {
+        await setPersistence(
+          auth,
+          rememberMe ? browserLocalPersistence : browserSessionPersistence
+        );
+        const credential = await signInWithPopup(auth, googleProvider);
+        const fbUser = credential.user;
+        const role = await syncGoogleUserProfile(fbUser);
+        const nextSession = buildFirebaseSession(fbUser, role);
+        persistSession(nextSession, rememberMe, nextSession.email);
+        return { ok: true };
+      } catch (err: unknown) {
+        const code =
+          typeof err === 'object' && err !== null && 'code' in err
+            ? String((err as { code?: unknown }).code)
+            : '';
+
+        if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+          return {
+            ok: false,
+            cancelled: true,
+            error: 'Google sign-in was cancelled before completion.',
+          };
+        }
+        if (code === 'auth/popup-blocked') {
+          return {
+            ok: false,
+            error: 'Sign-in pop-up was blocked by your browser. Please allow pop-ups and try again.',
+          };
+        }
+        if (code === 'auth/unauthorized-domain') {
+          return {
+            ok: false,
+            error:
+              'This preview domain is not yet authorized in Firebase Authentication settings.',
+          };
+        }
+        if (code === 'auth/operation-not-allowed') {
+          return {
+            ok: false,
+            error:
+              'Google Sign-In is not enabled in the configured Firebase project yet.',
+          };
+        }
+        if (code === 'auth/network-request-failed') {
+          return {
+            ok: false,
+            error: 'Network connection error while contacting Google Authentication.',
+          };
+        }
+
+        const message =
+          err instanceof Error && err.message
+            ? err.message
+            : 'Unable to complete Google sign-in right now.';
+        return { ok: false, error: message };
+      }
+    },
+    [persistSession]
   );
 
   const signup = useCallback(
@@ -184,7 +351,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       password: string;
       rememberMe: boolean;
     }) => {
-      await new Promise((r) => setTimeout(r, 420));
+      await new Promise((r) => setTimeout(r, 380));
       const cleanEmail = email.trim().toLowerCase();
       const cleanName = fullName.trim();
 
@@ -218,6 +385,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         username: newUser.username,
         role: newUser.role,
         signedInAt: new Date().toISOString(),
+        authProvider: 'local',
       };
       persistSession(nextSession, rememberMe, newUser.email);
       return { ok: true };
@@ -282,7 +450,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [users, pendingResetCodes]
   );
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
     setSession(null);
     try {
       localStorage.removeItem(SESSION_KEY);
@@ -290,14 +458,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {
       // Ignore storage errors
     }
+    if (auth.currentUser) {
+      try {
+        await signOut(auth);
+      } catch {
+        // Ignore signOut cleanup errors
+      }
+    }
   }, []);
 
   return (
     <AuthContext.Provider
       value={{
         session,
+        authReady,
         rememberedEmail,
         login,
+        loginWithGoogle,
         signup,
         requestPasswordReset,
         completePasswordReset,

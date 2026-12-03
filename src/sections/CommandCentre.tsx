@@ -10,15 +10,32 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Navigation, QrCode } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ChennaiMap } from '../components/ChennaiMap';
-import { AnimatedCounter, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
+import {
+  AnimatedCounter,
+  EASE_EXPO_OUT,
+  InteractiveCard,
+  StaggerGrid,
+  StaggerItem,
+} from '../components/MotionPrimitives';
 import { SimulationBar } from '../components/SimulationBar';
 import { useAazhisentra } from '../context/AazhisentraContext';
 import { getPriorityShortLabel, getPriorityTextClass, getRiskTextClass } from '../utils/riskStyles';
 
 export const CommandCentre: React.FC = () => {
-  const { habitations, shelters, mcmfResult, setActiveSection, blockedEdgeIds } = useAazhisentra();
+  const {
+    habitations,
+    shelters,
+    mcmfResult,
+    setActiveSection,
+    blockedEdgeIds,
+    selectedHabitationId,
+    setSelectedHabitationId,
+    navigateToRoutePlanner,
+    navigateToPassGenerator,
+  } = useAazhisentra();
 
   const metrics = useMemo(() => {
     const totalHabitations = habitations.length;
@@ -50,7 +67,7 @@ export const CommandCentre: React.FC = () => {
       { label: 'Very High', fill: '#F97316' },
       { label: 'High', fill: '#F59E0B' },
       { label: 'Moderate', fill: '#EAB308' },
-      { label: 'Low', fill: '#22C55E' },
+      { label: 'Low', fill: '#10B981' },
     ];
     return cats.map((c) => ({
       category: c.label === 'Critical / Red Zone' ? 'Red Zone' : c.label,
@@ -95,98 +112,119 @@ export const CommandCentre: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Staggered KPI Strip with Animated Counters & Hover Lift */}
+      {/* Interactive Staggered KPI Strip — click any KPI card to drill into its module */}
       <StaggerGrid className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">
         <StaggerItem>
-          <div className="ks-cream ks-card-interactive p-4 h-full">
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#5C554E] font-medium">
+          <InteractiveCard
+            onClick={() => setActiveSection('hazard-intelligence')}
+            className="ks-cream p-4 h-full block"
+          >
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#47554e] font-semibold">
               Monitored Zones
             </div>
-            <div className="text-2xl font-semibold text-[#1E262E] font-mono tabular-nums mt-1.5">
+            <div className="text-2xl font-bold text-[#0f1714] font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.totalHabitations} />
             </div>
-            <div className="text-[11px] text-[#5C554E] mt-1">Chennai District</div>
-          </div>
+            <div className="text-[11px] text-[#47554e] mt-1">Chennai District →</div>
+          </InteractiveCard>
         </StaggerItem>
 
         <StaggerItem>
-          <div className="ks-glass-card ks-card-interactive p-4 h-full">
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#AFA59B]">
+          <InteractiveCard
+            onClick={() => setActiveSection('hazard-intelligence')}
+            className="ks-glass-card p-4 h-full block"
+          >
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#4a5c53] font-semibold">
               Critical Red Zones
             </div>
             <div
-              className={`text-2xl font-semibold font-mono tabular-nums mt-1.5 ${
-                metrics.criticalRedZones > 0 ? 'text-red-400' : 'text-emerald-400'
+              className={`text-2xl font-bold font-mono tabular-nums mt-1.5 ${
+                metrics.criticalRedZones > 0 ? 'text-red-600' : 'text-emerald-700'
               }`}
             >
               <AnimatedCounter value={metrics.criticalRedZones} />
             </div>
-            <div className="text-[11px] text-[#8F867D] mt-1">Risk Score 80–100</div>
-          </div>
+            <div className="text-[11px] text-[#5b6e64] mt-1">Risk Score 80–100</div>
+          </InteractiveCard>
         </StaggerItem>
 
         <StaggerItem>
-          <div className="ks-glass-card ks-card-interactive p-4 h-full">
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#AFA59B]">
+          <InteractiveCard
+            onClick={() => setActiveSection('relocation-assessment')}
+            className="ks-glass-card p-4 h-full block"
+          >
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#4a5c53] font-semibold">
               Exposed Population
             </div>
-            <div className="text-2xl font-semibold text-[#F4EDE4] font-mono tabular-nums mt-1.5">
+            <div className="text-2xl font-bold text-[#0f1714] font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.exposedPopulation} />
             </div>
-            <div className="text-[11px] text-[#8F867D] mt-1">High to Critical Zones</div>
-          </div>
+            <div className="text-[11px] text-[#5b6e64] mt-1">High to Critical Zones</div>
+          </InteractiveCard>
         </StaggerItem>
 
         <StaggerItem>
-          <div className="ks-glass-card ks-card-interactive p-4 h-full">
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#AFA59B]">
+          <InteractiveCard
+            onClick={() => setActiveSection('relocation-assessment')}
+            className="ks-glass-card p-4 h-full block"
+          >
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#4a5c53] font-semibold">
               Immediate Evacuees
             </div>
-            <div className="text-2xl font-semibold text-red-400 font-mono tabular-nums mt-1.5">
+            <div className="text-2xl font-bold text-red-600 font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.immediateRelocationPop} />
             </div>
-            <div className="text-[11px] text-[#8F867D] mt-1">Priority 1 Demand</div>
-          </div>
+            <div className="text-[11px] text-[#5b6e64] mt-1">Priority 1 Demand</div>
+          </InteractiveCard>
         </StaggerItem>
 
         <StaggerItem>
-          <div className="ks-glass-card ks-card-interactive p-4 h-full">
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#AFA59B]">
+          <InteractiveCard
+            onClick={() => setActiveSection('shelter-evacuation')}
+            className="ks-glass-card p-4 h-full block"
+          >
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#4a5c53] font-semibold">
               Safe Capacity
             </div>
-            <div className="text-2xl font-semibold text-[#F4EDE4] font-mono tabular-nums mt-1.5">
+            <div className="text-2xl font-bold text-[#0f1714] font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.totalSafeCapacity} />
             </div>
-            <div className="text-[11px] text-[#8F867D] mt-1">5 Active Shelters</div>
-          </div>
+            <div className="text-[11px] text-[#5b6e64] mt-1">5 Active Shelters</div>
+          </InteractiveCard>
         </StaggerItem>
 
         <StaggerItem>
-          <div className="ks-glass-card ks-card-interactive p-4 h-full">
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#AFA59B]">
+          <InteractiveCard
+            onClick={() => setActiveSection('shelter-evacuation')}
+            className="ks-glass-card p-4 h-full block"
+          >
+            <div className="text-[11px] uppercase tracking-[0.08em] text-[#4a5c53] font-semibold">
               Shelter Occupancy
             </div>
-            <div className="text-2xl font-semibold text-[#E8DCCF] font-mono tabular-nums mt-1.5">
+            <div className="text-2xl font-bold text-[#2d3b34] font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.totalOccupancy} />
             </div>
-            <div className="text-[11px] text-[#8F867D] mt-1 font-mono tabular-nums">
+            <div className="text-[11px] text-[#5b6e64] mt-1 font-mono tabular-nums">
               <AnimatedCounter value={utilizationPercent} />% utilized
             </div>
-          </div>
+          </InteractiveCard>
         </StaggerItem>
 
         <StaggerItem>
-          <div className="ks-cream ks-card-interactive p-4 h-full">
-            <div className="text-[11px] uppercase tracking-[0.08em] text-[#5C554E] font-medium">
+          <InteractiveCard
+            onClick={() => setActiveSection('shelter-evacuation')}
+            className="ks-emerald-surface p-4 h-full block text-white"
+          >
+            <div className="text-[11px] uppercase tracking-[0.08em] text-emerald-100 font-semibold">
               Allocated Flow
             </div>
-            <div className="text-2xl font-semibold text-emerald-800 font-mono tabular-nums mt-1.5">
+            <div className="text-2xl font-bold text-white font-mono tabular-nums mt-1.5">
               <AnimatedCounter value={metrics.allocatedPop} />
             </div>
-            <div className="text-[11px] text-[#5C554E] mt-1 font-mono tabular-nums">
+            <div className="text-[11px] text-emerald-100/90 mt-1 font-mono tabular-nums">
               MCMF of <AnimatedCounter value={mcmfResult.totalDemand} /> demand
             </div>
-          </div>
+          </InteractiveCard>
         </StaggerItem>
       </StaggerGrid>
 
@@ -196,68 +234,127 @@ export const CommandCentre: React.FC = () => {
       {/* Primary Visual Anchor: Map + Interactive Priority Watchlist */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
         <div className="xl:col-span-8">
-          <ChennaiMap heightClass="h-[460px]" />
+          <ChennaiMap
+            heightClass="h-[460px]"
+            highlightedHabitationId={selectedHabitationId}
+            onSelectHabitation={(id) => setSelectedHabitationId(id)}
+          />
         </div>
 
         <div className="xl:col-span-4 ks-glass-card flex flex-col overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E8DCCF]/14">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-[#0f1714]/[0.08] bg-[#f7fbf9]">
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#F4EDE4]">
+              <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
                 Relocation Priority Queue
               </h3>
-              <p className="text-xs text-[#AFA59B]">
-                {blockedEdgeIds.length} road segment(s) blocked
+              <p className="text-xs text-[#4a5c53]">
+                {blockedEdgeIds.length} road segment(s) blocked · click zone to focus
               </p>
             </div>
             <button
               type="button"
               onClick={() => setActiveSection('relocation-assessment')}
-              className="group text-xs text-[#E8DCCF] hover:text-[#F4EDE4] font-medium flex items-center gap-1 whitespace-nowrap shrink-0 underline underline-offset-4 transition-colors"
+              className="group text-xs text-emerald-700 hover:text-emerald-800 font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 underline underline-offset-4 transition-colors cursor-pointer"
             >
               Full Assessment
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="divide-y divide-[#E8DCCF]/10 flex-1 overflow-y-auto">
-            {rankedHabitations.map((hab) => (
-              <button
-                key={hab.id}
-                type="button"
-                onClick={() => setActiveSection('hazard-intelligence')}
-                className="w-full text-left px-4 py-3 flex items-center justify-between gap-3 transition-colors duration-150 hover:bg-[#E8DCCF]/[0.06] cursor-pointer"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-sm font-medium text-[#F4EDE4]">
-                    <span>{hab.name}</span>
-                    <span className="text-xs font-mono text-[#8F867D]">{hab.zoneCode}</span>
-                  </div>
-                  <div className="text-xs text-[#AFA59B] mt-0.5 flex flex-wrap items-center gap-x-2">
-                    <span className={getPriorityTextClass(hab.priorityLevel)}>
-                      {getPriorityShortLabel(hab.priorityLevel)}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">
-                      Depth {hab.effectiveFloodDepthM.toFixed(2)}m
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">
-                      Demand {hab.relocationDemand.toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <div
-                    className={`text-base font-semibold font-mono tabular-nums ${getRiskTextClass(
-                      hab.riskCategory
-                    )}`}
+          <div className="divide-y divide-[#0f1714]/[0.07] flex-1 overflow-y-auto">
+            {rankedHabitations.map((hab) => {
+              const isSelected = selectedHabitationId === hab.id;
+              return (
+                <div
+                  key={hab.id}
+                  className={`transition-colors duration-150 ${
+                    isSelected ? 'bg-emerald-50' : 'hover:bg-[#f4f9f6]'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedHabitationId(hab.id)}
+                    className="w-full text-left px-4 py-3 flex items-center justify-between gap-3 cursor-pointer"
                   >
-                    <AnimatedCounter value={hab.riskScore} />
-                  </div>
-                  <div className="text-[11px] text-[#8F867D]">Risk / 100</div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-[#0f1714]">
+                        <span>{hab.name}</span>
+                        <span className="text-xs font-mono text-[#5b6e64] font-normal">{hab.zoneCode}</span>
+                      </div>
+                      <div className="text-xs text-[#4a5c53] mt-0.5 flex flex-wrap items-center gap-x-2">
+                        <span className={getPriorityTextClass(hab.priorityLevel)}>
+                          {getPriorityShortLabel(hab.priorityLevel)}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums">
+                          Depth {hab.effectiveFloodDepthM.toFixed(2)}m
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums">
+                          Demand {hab.relocationDemand.toLocaleString()}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div
+                        className={`text-base font-semibold font-mono tabular-nums ${getRiskTextClass(
+                          hab.riskCategory
+                        )}`}
+                      >
+                        <AnimatedCounter value={hab.riskScore} />
+                      </div>
+                      <div className="text-[11px] text-[#5b6e64]">Risk / 100</div>
+                    </div>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isSelected && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.18, ease: EASE_EXPO_OUT }}
+                        className="overflow-hidden px-4 pb-3"
+                      >
+                        <div className="pt-2 border-t border-emerald-600/20 flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setActiveSection('hazard-intelligence')}
+                            className="ks-btn-outline px-2.5 py-1 text-[11px] cursor-pointer"
+                          >
+                            Hazard Details
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              navigateToRoutePlanner(hab.id, hab.recommendedShelterId)
+                            }
+                            className="ks-btn-emerald-outline px-2.5 py-1 text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <Navigation className="w-3 h-3" aria-hidden="true" />
+                            <span>Route</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              navigateToPassGenerator({
+                                habitationId: hab.id,
+                                shelterId: hab.recommendedShelterId ?? undefined,
+                              })
+                            }
+                            className="ks-btn-primary px-2.5 py-1 text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <QrCode className="w-3 h-3" aria-hidden="true" />
+                            <span>Prepare QR</span>
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              </button>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
@@ -266,22 +363,23 @@ export const CommandCentre: React.FC = () => {
       <StaggerGrid className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <StaggerItem>
           <div className="ks-glass-card ks-card-interactive p-5 h-full">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#F4EDE4]">
+            <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
               Flood Risk Category Distribution
             </h3>
-            <p className="text-xs text-[#AFA59B] mb-4">Habitation count across severity tiers</p>
+            <p className="text-xs text-[#4a5c53] mb-4">Habitation count across severity tiers</p>
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={riskDistData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(232,220,207,0.09)" />
-                  <XAxis dataKey="category" tick={{ fill: '#AFA59B', fontSize: 11 }} />
-                  <YAxis allowDecimals={false} tick={{ fill: '#AFA59B', fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,20,0.08)" />
+                  <XAxis dataKey="category" tick={{ fill: '#4a5c53', fontSize: 11 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: '#4a5c53', fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#1C252E',
-                      borderColor: 'rgba(232,220,207,0.22)',
+                      backgroundColor: '#ffffff',
+                      borderColor: 'rgba(5,150,105,0.28)',
                       borderRadius: '10px',
-                      color: '#F4EDE4',
+                      color: '#0f1714',
+                      boxShadow: '0 8px 24px rgba(15,23,20,0.1)',
                       fontSize: '12px',
                     }}
                   />
@@ -298,31 +396,32 @@ export const CommandCentre: React.FC = () => {
 
         <StaggerItem>
           <div className="ks-cream ks-card-interactive p-5 h-full">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#1E262E]">
+            <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
               Hazard Risk vs. Vulnerability
             </h3>
-            <p className="text-xs text-[#5C554E] mb-4">Normalized 0–100 index by habitation</p>
+            <p className="text-xs text-[#47554e] mb-4">Normalized 0–100 index by habitation</p>
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={vulnerabilityChartData}
                   margin={{ top: 8, right: 12, left: -16, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(30,38,46,0.12)" />
-                  <XAxis dataKey="name" tick={{ fill: '#3A424A', fontSize: 10 }} />
-                  <YAxis domain={[0, 100]} tick={{ fill: '#3A424A', fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,20,0.08)" />
+                  <XAxis dataKey="name" tick={{ fill: '#47554e', fontSize: 10 }} />
+                  <YAxis domain={[0, 100]} tick={{ fill: '#47554e', fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#1C252E',
-                      borderColor: 'rgba(232,220,207,0.22)',
+                      backgroundColor: '#ffffff',
+                      borderColor: 'rgba(5,150,105,0.28)',
                       borderRadius: '10px',
-                      color: '#F4EDE4',
+                      color: '#0f1714',
+                      boxShadow: '0 8px 24px rgba(15,23,20,0.1)',
                       fontSize: '12px',
                     }}
                   />
-                  <Legend wrapperStyle={{ fontSize: '11px', color: '#1E262E' }} />
-                  <Bar dataKey="Risk" fill="#1E262E" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Vulnerability" fill="#7D746B" radius={[4, 4, 0, 0]} />
+                  <Legend wrapperStyle={{ fontSize: '11px', color: '#0f1714' }} />
+                  <Bar dataKey="Risk" fill="#059669" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Vulnerability" fill="#1e2924" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -331,30 +430,31 @@ export const CommandCentre: React.FC = () => {
 
         <StaggerItem>
           <div className="ks-glass-card ks-card-interactive p-5 h-full">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#F4EDE4]">
+            <h3 className="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#0f1714]">
               Shelter Occupancy vs. Safe Capacity
             </h3>
-            <p className="text-xs text-[#AFA59B] mb-4">
+            <p className="text-xs text-[#4a5c53] mb-4">
               Constrained by physical, water, sanitation &amp; power limits
             </p>
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={shelterChartData} margin={{ top: 8, right: 12, left: -8, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(232,220,207,0.09)" />
-                  <XAxis dataKey="name" tick={{ fill: '#AFA59B', fontSize: 11 }} />
-                  <YAxis tick={{ fill: '#AFA59B', fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,20,0.08)" />
+                  <XAxis dataKey="name" tick={{ fill: '#4a5c53', fontSize: 11 }} />
+                  <YAxis tick={{ fill: '#4a5c53', fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#1C252E',
-                      borderColor: 'rgba(232,220,207,0.22)',
+                      backgroundColor: '#ffffff',
+                      borderColor: 'rgba(5,150,105,0.28)',
                       borderRadius: '10px',
-                      color: '#F4EDE4',
+                      color: '#0f1714',
+                      boxShadow: '0 8px 24px rgba(15,23,20,0.1)',
                       fontSize: '12px',
                     }}
                   />
-                  <Legend wrapperStyle={{ fontSize: '11px', color: '#E8DCCF' }} />
-                  <Bar dataKey="Occupancy" stackId="a" fill="#7D746B" />
-                  <Bar dataKey="Available" stackId="a" fill="#E8DCCF" radius={[4, 4, 0, 0]} />
+                  <Legend wrapperStyle={{ fontSize: '11px', color: '#2d3b34' }} />
+                  <Bar dataKey="Occupancy" stackId="a" fill="#94a39b" />
+                  <Bar dataKey="Available" stackId="a" fill="#059669" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

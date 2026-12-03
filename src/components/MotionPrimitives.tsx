@@ -118,6 +118,58 @@ export const StaggerGrid: React.FC<StaggerGridProps> = ({
   );
 };
 
+export const SPRING_SNAPPY = {
+  type: 'spring' as const,
+  stiffness: 380,
+  damping: 28,
+  mass: 0.7,
+};
+
+interface InteractiveCardProps {
+  children: React.ReactNode;
+  className?: string;
+  onClick?: () => void;
+  ariaPressed?: boolean;
+  ariaLabel?: string;
+}
+
+export const InteractiveCard: React.FC<InteractiveCardProps> = ({
+  children,
+  className = '',
+  onClick,
+  ariaPressed,
+  ariaLabel,
+}) => {
+  const prefersReduced = useReducedMotion();
+
+  if (onClick) {
+    return (
+      <motion.button
+        type="button"
+        onClick={onClick}
+        aria-pressed={ariaPressed}
+        aria-label={ariaLabel}
+        whileHover={prefersReduced ? undefined : { y: -3, scale: 1.01 }}
+        whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+        transition={SPRING_SNAPPY}
+        className={`text-left w-full cursor-pointer ${className}`}
+      >
+        {children}
+      </motion.button>
+    );
+  }
+
+  return (
+    <motion.div
+      whileHover={prefersReduced ? undefined : { y: -2 }}
+      transition={SPRING_SNAPPY}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
 interface StaggerItemProps {
   children: React.ReactNode;
   className?: string;

@@ -3,69 +3,56 @@ import { PriorityLevel, RiskCategory } from '../types/aazhisentra';
 export function getRiskColorHex(category: RiskCategory): string {
   switch (category) {
     case 'Critical / Red Zone':
-      return '#EF4444';
+      return '#DC2626';
     case 'Very High':
-      return '#F97316';
+      return '#EA580C';
     case 'High':
-      return '#F59E0B';
+      return '#D97706';
     case 'Moderate':
-      return '#EAB308';
+      return '#CA8A04';
     case 'Low':
-      return '#22C55E';
+      return '#059669';
   }
 }
 
-export function getRiskTextClass(category: RiskCategory, onLight = false): string {
-  if (onLight) {
-    switch (category) {
-      case 'Critical / Red Zone':
-        return 'text-red-700';
-      case 'Very High':
-        return 'text-orange-700';
-      case 'High':
-        return 'text-amber-700';
-      case 'Moderate':
-        return 'text-yellow-800';
-      case 'Low':
-        return 'text-emerald-700';
-    }
-  }
+export function getRiskTextClass(category: RiskCategory, _onLight = true): string {
   switch (category) {
     case 'Critical / Red Zone':
-      return 'text-red-400';
+      return 'text-red-700';
     case 'Very High':
-      return 'text-orange-400';
+      return 'text-orange-700';
     case 'High':
-      return 'text-amber-400';
+      return 'text-amber-700';
     case 'Moderate':
-      return 'text-yellow-300';
+      return 'text-yellow-800';
     case 'Low':
-      return 'text-emerald-400';
+      return 'text-emerald-700';
   }
 }
 
-export function getPriorityTextClass(level: PriorityLevel, onLight = false): string {
-  if (onLight) {
-    switch (level) {
-      case 1:
-        return 'text-red-700';
-      case 2:
-        return 'text-orange-700';
-      case 3:
-        return 'text-amber-700';
-      case 4:
-        return 'text-emerald-700';
-    }
-  }
+export function getPriorityTextClass(level: PriorityLevel, _onLight = true): string {
   switch (level) {
     case 1:
-      return 'text-red-400';
+      return 'text-red-700';
     case 2:
-      return 'text-orange-400';
+      return 'text-orange-700';
     case 3:
-      return 'text-yellow-300';
+      return 'text-amber-700';
     case 4:
-      return 'text-emerald-400';
+      return 'text-emerald-700';
+  }
+}
+
+export function getPriorityBadgeClass(level: PriorityLevel): string {
+  switch (level) {
+    case 1:
+      return 'bg-red-50 text-red-700 border border-red-200';
+    case 2:
+      return 'bg-orange-50 text-orange-700 border border-orange-200';
+    case 3:
+      return 'bg-amber-50 text-amber-800 border border-amber-200';
+    case 4:
+      return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
   }
 }
 
